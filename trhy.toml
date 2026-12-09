@@ -1,0 +1,612 @@
+# Jediný zdroj pravdy pro 3tržní systém vydávání volných děl (Apple Books, Book Package 5.2).
+# Finální Top 3 trhy dle srovnani-trhu.md (24 storefrontů / 21 jazykových bloků):
+#   1. Němčina (de / DE+AT+CH / EUR)
+#   2. Portugalština (pt / BR+PT / BRL)
+#   3. Dánština (da / DK / DKK)
+#
+# Cenové úrovně (price_tiers) jsou ověřeny z oficiálního ceníkového reportu Apple Books:
+#   jiujirka2/reporty/ceny/JiriVolf_PUBLICATION_PRICING.ltmhuesr.txt (stav 1. 12. 2026).
+
+[ucet]
+apple_id = "jiujirka@seznam.cz"
+provider = "JiriVolf105181411221"
+keychain_service = "volf-itms-jiujirka"
+imprint = "Libri Perennes"
+vendor_prefix = "LP"  # např. LP_DE_0001, LP_PT_0001, LP_DA_0001
+drm_free = false
+datum_vydani = "2026-12-05"
+
+[nastroje]
+pil_python = "/Users/jirivolfy/Documents/volfEditions.com/books-ownership/3-obalka/.venv/bin/python"
+java_bin = "/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/java"
+epubcheck_jar = "/Users/jirivolfy/Documents/volfEditions.com/books-ownership/4-formatovani-knihy/nastroje/epubcheck-5.4.0/epubcheck.jar"
+transporter = "/Applications/Transporter.app/Contents/itms/bin/iTMSTransporter"
+fonts_dir = "/Users/jirivolfy/Documents/volfEditions.com/books-ownership/4.5-automatize-nahravani-knih/jiujirka2/pisma"
+eb_garamond = "/Users/jirivolfy/Documents/volfEditions.com/books-ownership/3-obalka/assets/fonts/EBGaramond.ttf"
+
+# Všech 51 území Apple Books (ISO 3166-1 alpha-2), shodně s nastaveni.toml.
+uzemi = [
+  "US", "CA",
+  "AR", "BO", "BR", "CL", "CO", "CR", "DO", "EC", "SV", "GT", "HN", "MX", "NI", "PA", "PY", "PE", "VE",
+  "AT", "BE", "BG", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU",
+  "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "CH", "GB",
+  "AU", "JP", "NZ",
+]
+
+# =============================================================================
+# NĚMČINA (de / DE + AT + CH / EUR)
+# =============================================================================
+[trhy.de]
+name = "Germany (DE/AT/CH)"
+native_name = "Deutsch"
+country = "de"
+territory = "DE"
+currency = "EUR"
+bcp47 = "de"
+apple_lang = "ger"  # ISO 639-2/B pro Book Package 5.2 (<language type="main">)
+vendor_code = "DE"
+min_tier = 2  # minimum 0,99 EUR pro edici s redakčním aparátem
+cover_subtitle = "Mit Einleitung, Autorenporträt und Nachwort"
+
+# Cenová úroveň (price_tier) podle délky díla v počtu slov:
+# 0,99 / 1,49 / 1,49 / 1,99 / 1,99 EUR (v CH 1,00–2,00 CHF)
+[trhy.de.tiers_by_words]
+do_5000 = 2
+do_25000 = 3
+do_60000 = 3
+do_110000 = 4
+vic = 4
+
+# Oficiální ceník Apple Books pro DE v EUR (JiriVolf_PUBLICATION_PRICING.ltmhuesr.txt)
+[trhy.de.price_tiers]
+"1" = 0.49
+"2" = 0.99
+"3" = 1.49
+"4" = 1.99
+"5" = 2.49
+"6" = 2.99
+"7" = 3.49
+"8" = 3.99
+"9" = 4.49
+"10" = 4.99
+
+[trhy.de.labels]
+toc = "Inhalt"
+title_page = "Titelseite"
+colophon = "Impressum"
+editorial_intro = "Einleitung"
+afterword = "Nachwort"
+author_bio = "Über den Autor"
+chronology = "Zeittafel"
+reading_guide = "Leseleitfaden und Glossar"
+
+# =============================================================================
+# PORTUGALŠTINA (pt / BR + PT / BRL)
+# =============================================================================
+[trhy.pt]
+name = "Portuguese (BR/PT)"
+native_name = "Português"
+country = "br"
+territory = "BR"
+currency = "BRL"
+bcp47 = "pt"
+apple_lang = "por"  # ISO 639-2/B pro Book Package 5.2 (<language type="main">)
+vendor_code = "PT"
+min_tier = 3  # minimum 2,90 BRL pro edici s redakčním aparátem
+cover_subtitle = "Com introdução, retrato do autor e posfácio"
+
+# Cenová úroveň (price_tier) podle délky díla v počtu slov:
+# 2,90 / 3,90 / 4,90 / 5,90 / 5,90 BRL (v PT 1,49–2,99 EUR)
+[trhy.pt.tiers_by_words]
+do_5000 = 3
+do_25000 = 4
+do_60000 = 5
+do_110000 = 6
+vic = 6
+
+# Oficiální ceník Apple Books pro BR v BRL (JiriVolf_PUBLICATION_PRICING.ltmhuesr.txt)
+[trhy.pt.price_tiers]
+"1" = 0.90
+"2" = 1.90
+"3" = 2.90
+"4" = 3.90
+"5" = 4.90
+"6" = 5.90
+"7" = 6.90
+"8" = 7.90
+"9" = 8.90
+"10" = 9.90
+"11" = 10.90
+"12" = 12.90
+"13" = 14.90
+
+[trhy.pt.labels]
+toc = "Sumário"
+title_page = "Folha de rosto"
+colophon = "Ficha técnica"
+editorial_intro = "Introdução"
+afterword = "Posfácio"
+author_bio = "Sobre o autor"
+chronology = "Cronologia"
+reading_guide = "Guia de leitura e glossário"
+
+# =============================================================================
+# DÁNSKO (da / DK / DKK)
+# =============================================================================
+[trhy.da]
+name = "Denmark"
+native_name = "Dansk"
+country = "dk"
+territory = "DK"
+currency = "DKK"
+bcp47 = "da"
+apple_lang = "dan"  # ISO 639-2/B pro Book Package 5.2 (<language type="main">)
+vendor_code = "DA"
+min_tier = 4  # minimum 15 DKK pro edici s redakčním aparátem
+cover_subtitle = "Med indledning, forfatterportræt og efterskrift"
+
+# Cenová úroveň (price_tier) podle délky díla v počtu slov:
+# 15 / 19 / 25 / 35 / 39 DKK
+[trhy.da.tiers_by_words]
+do_5000 = 4
+do_25000 = 5
+do_60000 = 7
+do_110000 = 9
+vic = 10
+
+# Oficiální ceník Apple Books pro DK v DKK (JiriVolf_PUBLICATION_PRICING.ltmhuesr.txt)
+[trhy.da.price_tiers]
+"1" = 4
+"2" = 8
+"3" = 12
+"4" = 15
+"5" = 19
+"6" = 22
+"7" = 25
+"8" = 29
+"9" = 35
+"10" = 39
+"11" = 42
+"12" = 45
+"13" = 49
+
+[trhy.da.labels]
+toc = "Indhold"
+title_page = "Titelblad"
+colophon = "Kolofon"
+editorial_intro = "Indledning"
+afterword = "Efterskrift"
+author_bio = "Om forfatteren"
+chronology = "Tidstavle"
+reading_guide = "Læsevejledning og ordliste"
+
+# =============================================================================
+# NIZOZEMŠTINA (nl / NL + Vlámsko BE / EUR)
+# =============================================================================
+[trhy.nl]
+name = "Dutch (NL/BE)"
+native_name = "Nederlands"
+country = "nl"
+territory = "NL"
+currency = "EUR"
+bcp47 = "nl"
+apple_lang = "dut"  # ISO 639-2/B pro Book Package 5.2 (<language type="main">)
+vendor_code = "NL"
+min_tier = 2  # minimum 0,99 EUR pro edici s redakčním aparátem
+cover_subtitle = "Met inleiding, auteursportret en nawoord"
+
+# Cenová úroveň (price_tier) podle délky díla v počtu slov:
+# 0,99 / 1,49 / 1,99 / 2,49 / 2,49 EUR (pod NL mediánem 2,74 EUR)
+[trhy.nl.tiers_by_words]
+do_5000 = 2
+do_25000 = 3
+do_60000 = 4
+do_110000 = 5
+vic = 5
+
+[trhy.nl.price_tiers]
+"1" = 0.49
+"2" = 0.99
+"3" = 1.49
+"4" = 1.99
+"5" = 2.49
+"6" = 2.99
+"7" = 3.49
+"8" = 3.99
+"9" = 4.49
+"10" = 4.99
+
+[trhy.nl.labels]
+toc = "Inhoud"
+title_page = "Titelpagina"
+colophon = "Colofon"
+editorial_intro = "Inleiding"
+afterword = "Nawoord"
+author_bio = "Over de auteur"
+chronology = "Tijdlijn"
+reading_guide = "Leeswijzer en woordenlijst"
+
+# =============================================================================
+# ŠPANĚLŠTINA (es / ES + MX + 15 zemí LatAm / EUR)
+# =============================================================================
+[trhy.es]
+name = "Spanish (ES/LatAm)"
+native_name = "Español"
+country = "es"
+territory = "ES"
+currency = "EUR"
+bcp47 = "es"
+apple_lang = "spa"  # ISO 639-2/B pro Book Package 5.2 (<language type="main">)
+vendor_code = "ES"
+min_tier = 2  # minimum 0,99 EUR pro edici s redakčním aparátem
+cover_subtitle = "Con introducción, retrato del autor y epílogo"
+
+# Cenová úroveň (price_tier) podle délky díla v počtu slov:
+# 0,99 / 1,49 / 1,49 / 1,99 / 1,99 EUR (pod ES mediánem 2,02 EUR)
+[trhy.es.tiers_by_words]
+do_5000 = 2
+do_25000 = 3
+do_60000 = 3
+do_110000 = 4
+vic = 4
+
+[trhy.es.price_tiers]
+"1" = 0.49
+"2" = 0.99
+"3" = 1.49
+"4" = 1.99
+"5" = 2.49
+"6" = 2.99
+"7" = 3.49
+"8" = 3.99
+"9" = 4.49
+"10" = 4.99
+
+[trhy.es.labels]
+toc = "Índice"
+title_page = "Portada"
+colophon = "Colofón"
+editorial_intro = "Introducción"
+afterword = "Epílogo"
+author_bio = "Sobre el autor"
+chronology = "Cronología"
+reading_guide = "Guía de lectura y glosario"
+
+# =============================================================================
+# NORŠTINA (nb / NO / NOK) — 1. liga, analýza a strategie: analyza-trhu/nb/STRATEGIE.md
+# =============================================================================
+[trhy.nb]
+name = "Norway"
+native_name = "Norsk"
+country = "no"
+territory = "NO"
+currency = "NOK"
+bcp47 = "nb"
+apple_lang = "nob"  # ISO 639-2/B pro Book Package 5.2 (<language type="main">)
+vendor_code = "NB"
+min_tier = 5  # minimum 19 NOK (o úroveň pod E-artnow 25 NOK)
+cover_subtitle = "Med innledning, forfatterportrett og etterord"
+
+# Cenová úroveň podle délky: 19 / 29 / 39 / 45 / 55 NOK
+[trhy.nb.tiers_by_words]
+do_5000 = 5
+do_25000 = 7
+do_60000 = 9
+do_110000 = 10
+vic = 12
+
+# Oficiální ceník Apple Books pro NO v NOK (JiriVolf_PUBLICATION_PRICING, T4 v reportu chybí)
+[trhy.nb.price_tiers]
+"1" = 4
+"2" = 8
+"3" = 12
+"5" = 19
+"6" = 25
+"7" = 29
+"8" = 35
+"9" = 39
+"10" = 45
+"11" = 49
+"12" = 55
+"13" = 59
+"14" = 65
+"15" = 69
+
+[trhy.nb.labels]
+toc = "Innhold"
+title_page = "Tittelside"
+colophon = "Kolofon"
+editorial_intro = "Innledning"
+afterword = "Etterord"
+author_bio = "Om forfatteren"
+chronology = "Tidslinje"
+reading_guide = "Leseveiledning og ordliste"
+
+[trhy.fi]
+name = "Finland"
+native_name = "Suomi"
+country = "fi"
+territory = "FI"
+currency = "EUR"
+bcp47 = "fi"
+apple_lang = "fin"  # ISO 639-2/B pro Book Package 5.2
+vendor_code = "FI"
+min_tier = 4  # minimum 1,99 EUR (pod Otbebookpublishing 1,99 nejdeme)
+cover_subtitle = "Johdanto, kirjailijan muotokuva ja jälkisanat"
+
+# 1,99 / 1,99 / 2,49 / 2,99 / 2,99 EUR (pod Cairn Press 2,99 a 5,49)
+[trhy.fi.tiers_by_words]
+do_5000 = 4
+do_25000 = 4
+do_60000 = 5
+do_110000 = 6
+vic = 6
+
+[trhy.fi.price_tiers]
+"1" = 0.49
+"2" = 0.99
+"3" = 1.49
+"4" = 1.99
+"5" = 2.49
+"6" = 2.99
+"7" = 3.49
+"8" = 3.99
+"9" = 4.49
+"10" = 4.99
+
+[trhy.fi.labels]
+toc = "Sisällys"
+title_page = "Nimiösivu"
+colophon = "Kolofoni"
+editorial_intro = "Johdanto"
+afterword = "Jälkisanat"
+author_bio = "Kirjailijasta"
+chronology = "Aikajana"
+reading_guide = "Lukijan opas ja sanasto"
+
+[trhy.hu]
+name = "Hungary"
+native_name = "Magyar"
+country = "hu"
+territory = "HU"
+currency = "HUF"
+bcp47 = "hu"
+apple_lang = "hun"
+vendor_code = "HU"
+min_tier = 3  # minimum 299 HUF (o úroveň pod Fapadoskonyv/Content 2 Connect 399)
+cover_subtitle = "Bevezetővel, írói arcképpel és utószóval"
+
+# 299 / 299 / 399 / 499 / 599 HUF (strop; proti 399 vychází 299)
+[trhy.hu.tiers_by_words]
+do_5000 = 3
+do_25000 = 3
+do_60000 = 4
+do_110000 = 5
+vic = 6
+
+# HUF z reportu Apple (T2, T11 v reportu chybí)
+[trhy.hu.price_tiers]
+"1" = 99
+"3" = 299
+"4" = 399
+"5" = 499
+"6" = 599
+"7" = 699
+"8" = 799
+"9" = 899
+"10" = 999
+"12" = 1190
+
+[trhy.hu.labels]
+toc = "Tartalom"
+title_page = "Címlap"
+colophon = "Kolofon"
+editorial_intro = "Bevezető"
+afterword = "Utószó"
+author_bio = "A szerzőről"
+chronology = "Kronológia"
+reading_guide = "Olvasói kalauz és szójegyzék"
+
+[trhy.ro]
+name = "Romania"
+native_name = "Română"
+country = "ro"
+territory = "RO"
+currency = "RON"
+bcp47 = "ro"
+apple_lang = "rum"
+vendor_code = "RO"
+min_tier = 4  # minimum 3,99 RON
+cover_subtitle = "Cu introducere, portretul autorului și postfață"
+
+[trhy.ro.tiers_by_words]
+do_5000 = 4
+do_25000 = 4
+do_60000 = 5
+do_110000 = 6
+vic = 7
+
+# RON z reportu Apple (T1, T3 v reportu chybí)
+[trhy.ro.price_tiers]
+"2" = 1.99
+"4" = 3.99
+"5" = 4.99
+"6" = 5.99
+"7" = 7.99
+"8" = 9.99
+"9" = 12.99
+"10" = 14.99
+
+[trhy.ro.labels]
+toc = "Cuprins"
+title_page = "Pagina de titlu"
+colophon = "Colofon"
+editorial_intro = "Introducere"
+afterword = "Postfață"
+author_bio = "Despre autor"
+chronology = "Cronologie"
+reading_guide = "Ghid de lectură și glosar"
+
+[trhy.ca]
+name = "Catalan (ES store)"
+native_name = "Català"
+country = "es"
+territory = "ES"
+currency = "EUR"
+bcp47 = "ca"
+apple_lang = "cat"
+vendor_code = "CA"
+min_tier = 4  # předběžně 1,99 EUR; upřesní STRATEGIE.md po analýze
+cover_subtitle = "Amb introducció, retrat de l'autor i epíleg"
+
+[trhy.ca.tiers_by_words]
+do_5000 = 4
+do_25000 = 4
+do_60000 = 5
+do_110000 = 6
+vic = 6
+
+[trhy.ca.price_tiers]
+"1" = 0.49
+"2" = 0.99
+"3" = 1.49
+"4" = 1.99
+"5" = 2.49
+"6" = 2.99
+"7" = 3.49
+"8" = 3.99
+"9" = 4.49
+"10" = 4.99
+
+[trhy.ca.labels]
+toc = "Índex"
+title_page = "Portada interior"
+colophon = "Colofó"
+editorial_intro = "Introducció"
+afterword = "Epíleg"
+author_bio = "Sobre l'autor"
+chronology = "Cronologia"
+reading_guide = "Guia de lectura i glossari"
+
+[trhy.et]
+name = "Estonian"
+native_name = "Eesti"
+country = "ee"
+territory = "EE"
+currency = "EUR"
+bcp47 = "et"
+apple_lang = "est"
+vendor_code = "ET"
+min_tier = 4  # předběžně 1,99 EUR (test)
+cover_subtitle = "Sissejuhatuse, autori portree ja järelsõnaga"
+
+[trhy.et.tiers_by_words]
+do_5000 = 4
+do_25000 = 4
+do_60000 = 5
+do_110000 = 6
+vic = 6
+
+[trhy.et.price_tiers]
+"1" = 0.49
+"2" = 0.99
+"3" = 1.49
+"4" = 1.99
+"5" = 2.49
+"6" = 2.99
+"7" = 3.49
+"8" = 3.99
+"9" = 4.49
+"10" = 4.99
+
+[trhy.et.labels]
+toc = "Sisukord"
+title_page = "Tiitelleht"
+colophon = "Kolofon"
+editorial_intro = "Sissejuhatus"
+afterword = "Järelsõna"
+author_bio = "Autorist"
+chronology = "Kronoloogia"
+reading_guide = "Lugemisjuhend ja sõnastik"
+
+[trhy.sl]
+name = "Slovenian"
+native_name = "Slovenščina"
+country = "si"
+territory = "SI"
+currency = "EUR"
+bcp47 = "sl"
+apple_lang = "slv"
+vendor_code = "SL"
+min_tier = 4  # předběžně 1,99 EUR (test)
+cover_subtitle = "Z uvodom, portretom avtorja in spremno besedo"
+
+[trhy.sl.tiers_by_words]
+do_5000 = 4
+do_25000 = 4
+do_60000 = 5
+do_110000 = 6
+vic = 6
+
+[trhy.sl.price_tiers]
+"1" = 0.49
+"2" = 0.99
+"3" = 1.49
+"4" = 1.99
+"5" = 2.49
+"6" = 2.99
+"7" = 3.49
+"8" = 3.99
+"9" = 4.49
+"10" = 4.99
+
+[trhy.sl.labels]
+toc = "Kazalo"
+title_page = "Naslovnica"
+colophon = "Kolofon"
+editorial_intro = "Uvod"
+afterword = "Spremna beseda"
+author_bio = "O avtorju"
+chronology = "Kronologija"
+reading_guide = "Bralni vodnik in slovarček"
+
+[trhy.lt]
+name = "Lithuanian"
+native_name = "Lietuvių"
+country = "lt"
+territory = "LT"
+currency = "EUR"
+bcp47 = "lt"
+apple_lang = "lit"
+vendor_code = "LT"
+min_tier = 2  # 0,99 EUR – LT trh prodává kánon za 0,49 (analyza-trhu/lt)
+cover_subtitle = "Su įvadu, autoriaus portretu ir pabaigos žodžiu"
+
+[trhy.lt.tiers_by_words]
+do_5000 = 2
+do_25000 = 2
+do_60000 = 3
+do_110000 = 4
+vic = 4
+
+[trhy.lt.price_tiers]
+"1" = 0.49
+"2" = 0.99
+"3" = 1.49
+"4" = 1.99
+"5" = 2.49
+"6" = 2.99
+"7" = 3.49
+"8" = 3.99
+"9" = 4.49
+"10" = 4.99
+
+[trhy.lt.labels]
+toc = "Turinys"
+title_page = "Antraštinis puslapis"
+colophon = "Kolofonas"
+editorial_intro = "Įvadas"
+afterword = "Pabaigos žodis"
+author_bio = "Apie autorių"
+chronology = "Chronologija"
+reading_guide = "Skaitymo gidas ir žodynėlis"

@@ -1,0 +1,17 @@
+{
+  "trh": "ro",
+  "country": "ro",
+  "autoru": 52,
+  "autoru_s_nabidkou": 39,
+  "del_s_nabidkou": 156,
+  "del_blokovanych_zdarma": 1,
+  "vydani": 182,
+  "vydani_zdarma": 1,
+  "placenych_vydani": 181,
+  "cena_min": 2.99,
+  "cena_kvartil1": 7.99,
+  "cena_median": 9.99,
+  "cena_kvartil3": 14.99,
+  "hodnoceni_celkem": 144,
+  "del_s_hodnocenim": 8
+}

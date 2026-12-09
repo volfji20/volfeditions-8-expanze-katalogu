@@ -1,0 +1,749 @@
+{
+  "market_group": "big_global",
+  "description": "Major Global / Multi-Country Languages (EN, ES-ES, ES-MX, PT-BR, PT-PT, FR)",
+  "generated_at_utc": "2026-12-01T16:10:08.817276+00:00",
+  "fx_to_eur": {
+    "USD": 0.92,
+    "EUR": 1.0,
+    "CHF": 1.06,
+    "GBP": 1.18,
+    "DKK": 0.134,
+    "SEK": 0.088,
+    "NOK": 0.085,
+    "PLN": 0.235,
+    "HUF": 0.0025,
+    "RON": 0.2,
+    "MXN": 0.048,
+    "BRL": 0.165,
+    "JPY": 0.0061,
+    "BGN": 0.51
+  },
+  "markets": [
+    {
+      "code": "en_us",
+      "country": "US",
+      "lang": "en",
+      "name": "English (US/UK/CA/AU/NZ/IE)",
+      "avg_editions_per_title": 59.1,
+      "titles_with_free": 10,
+      "free_block_pct": 100.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 1.83,
+      "paid_q25_eur": 0.91,
+      "paid_q75_eur": 4.59,
+      "paid_median_local": 1.99,
+      "currency": "USD",
+      "total_ratings_sum": 86152,
+      "avg_ratings_per_title": 8615.2,
+      "paid_ratings_sum": 8885,
+      "paid_editions_count": 490,
+      "works": [
+        {
+          "author": "Jane Austen",
+          "title": "Pride and Prejudice",
+          "raw_results_count": 60,
+          "matched_editions": 59,
+          "has_free": true,
+          "paid_editions": 47,
+          "ratings_sum": 33043,
+          "paid_ratings_sum": 389
+        },
+        {
+          "author": "Charles Dickens",
+          "title": "Great Expectations",
+          "raw_results_count": 60,
+          "matched_editions": 59,
+          "has_free": true,
+          "paid_editions": 49,
+          "ratings_sum": 5138,
+          "paid_ratings_sum": 95
+        },
+        {
+          "author": "Mary Shelley",
+          "title": "Frankenstein",
+          "raw_results_count": 60,
+          "matched_editions": 60,
+          "has_free": true,
+          "paid_editions": 52,
+          "ratings_sum": 11438,
+          "paid_ratings_sum": 679
+        },
+        {
+          "author": "Herman Melville",
+          "title": "Moby-Dick",
+          "raw_results_count": 60,
+          "matched_editions": 60,
+          "has_free": true,
+          "paid_editions": 49,
+          "ratings_sum": 3815,
+          "paid_ratings_sum": 284
+        },
+        {
+          "author": "Oscar Wilde",
+          "title": "The Picture of Dorian Gray",
+          "raw_results_count": 60,
+          "matched_editions": 60,
+          "has_free": true,
+          "paid_editions": 50,
+          "ratings_sum": 5126,
+          "paid_ratings_sum": 150
+        },
+        {
+          "author": "Bram Stoker",
+          "title": "Dracula",
+          "raw_results_count": 60,
+          "matched_editions": 60,
+          "has_free": true,
+          "paid_editions": 47,
+          "ratings_sum": 10079,
+          "paid_ratings_sum": 109
+        },
+        {
+          "author": "Charlotte Brontë",
+          "title": "Jane Eyre",
+          "raw_results_count": 60,
+          "matched_editions": 60,
+          "has_free": true,
+          "paid_editions": 49,
+          "ratings_sum": 4822,
+          "paid_ratings_sum": 298
+        },
+        {
+          "author": "F. Scott Fitzgerald",
+          "title": "The Great Gatsby",
+          "raw_results_count": 60,
+          "matched_editions": 58,
+          "has_free": true,
+          "paid_editions": 47,
+          "ratings_sum": 7706,
+          "paid_ratings_sum": 6585
+        },
+        {
+          "author": "Arthur Conan Doyle",
+          "title": "The Hound of the Baskervilles",
+          "raw_results_count": 60,
+          "matched_editions": 60,
+          "has_free": true,
+          "paid_editions": 51,
+          "ratings_sum": 1931,
+          "paid_ratings_sum": 72
+        },
+        {
+          "author": "Edgar Allan Poe",
+          "title": "The Raven",
+          "raw_results_count": 60,
+          "matched_editions": 55,
+          "has_free": true,
+          "paid_editions": 49,
+          "ratings_sum": 3054,
+          "paid_ratings_sum": 224
+        }
+      ]
+    },
+    {
+      "code": "es_es",
+      "country": "ES",
+      "lang": "es",
+      "name": "Spanish - Spain (ES)",
+      "avg_editions_per_title": 37.6,
+      "titles_with_free": 8,
+      "free_block_pct": 80.0,
+      "titles_with_zero_editions": 1,
+      "paid_median_eur": 1.99,
+      "paid_q25_eur": 0.99,
+      "paid_q75_eur": 4.99,
+      "paid_median_local": 1.99,
+      "currency": "EUR",
+      "total_ratings_sum": 1750,
+      "avg_ratings_per_title": 175.0,
+      "paid_ratings_sum": 42,
+      "paid_editions_count": 366,
+      "works": [
+        {
+          "author": "Miguel de Cervantes",
+          "title": "Don Quijote",
+          "raw_results_count": 60,
+          "matched_editions": 60,
+          "has_free": true,
+          "paid_editions": 58,
+          "ratings_sum": 244,
+          "paid_ratings_sum": 8
+        },
+        {
+          "author": "Benito Pérez Galdós",
+          "title": "Fortunata y Jacinta",
+          "raw_results_count": 60,
+          "matched_editions": 54,
+          "has_free": true,
+          "paid_editions": 53,
+          "ratings_sum": 290,
+          "paid_ratings_sum": 9
+        },
+        {
+          "author": "Leopoldo Alas Clarín",
+          "title": "La Regenta",
+          "raw_results_count": 60,
+          "matched_editions": 48,
+          "has_free": true,
+          "paid_editions": 47,
+          "ratings_sum": 138,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Emilia Pardo Bazán",
+          "title": "Los pazos de Ulloa",
+          "raw_results_count": 60,
+          "matched_editions": 47,
+          "has_free": true,
+          "paid_editions": 46,
+          "ratings_sum": 270,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Gustavo Adolfo Bécquer",
+          "title": "Rimas y leyendas",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Miguel de Unamuno",
+          "title": "Niebla",
+          "raw_results_count": 60,
+          "matched_editions": 60,
+          "has_free": true,
+          "paid_editions": 58,
+          "ratings_sum": 425,
+          "paid_ratings_sum": 7
+        },
+        {
+          "author": "Vicente Blasco Ibáñez",
+          "title": "Cañas y barro",
+          "raw_results_count": 55,
+          "matched_editions": 22,
+          "has_free": false,
+          "paid_editions": 22,
+          "ratings_sum": 11,
+          "paid_ratings_sum": 11
+        },
+        {
+          "author": "Pedro Calderón de la Barca",
+          "title": "La vida es sueño",
+          "raw_results_count": 60,
+          "matched_editions": 42,
+          "has_free": true,
+          "paid_editions": 41,
+          "ratings_sum": 199,
+          "paid_ratings_sum": 7
+        },
+        {
+          "author": "Lope de Vega",
+          "title": "Fuenteovejuna",
+          "raw_results_count": 51,
+          "matched_editions": 19,
+          "has_free": true,
+          "paid_editions": 18,
+          "ratings_sum": 97,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Juan Valera",
+          "title": "Pepita Jiménez",
+          "raw_results_count": 51,
+          "matched_editions": 24,
+          "has_free": true,
+          "paid_editions": 23,
+          "ratings_sum": 76,
+          "paid_ratings_sum": 0
+        }
+      ]
+    },
+    {
+      "code": "es_mx",
+      "country": "MX",
+      "lang": "es",
+      "name": "Spanish - LatAm (MX + 14 LatAm stores)",
+      "avg_editions_per_title": 30.9,
+      "titles_with_free": 5,
+      "free_block_pct": 50.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 1.68,
+      "paid_q25_eur": 0.91,
+      "paid_q75_eur": 3.12,
+      "paid_median_local": 35.0,
+      "currency": "MXN",
+      "total_ratings_sum": 639,
+      "avg_ratings_per_title": 63.9,
+      "paid_ratings_sum": 255,
+      "paid_editions_count": 300,
+      "works": [
+        {
+          "author": "Miguel de Cervantes",
+          "title": "Don Quijote",
+          "raw_results_count": 60,
+          "matched_editions": 60,
+          "has_free": true,
+          "paid_editions": 57,
+          "ratings_sum": 385,
+          "paid_ratings_sum": 164
+        },
+        {
+          "author": "Mariano Azuela",
+          "title": "Los de abajo",
+          "raw_results_count": 16,
+          "matched_editions": 7,
+          "has_free": true,
+          "paid_editions": 6,
+          "ratings_sum": 81,
+          "paid_ratings_sum": 55
+        },
+        {
+          "author": "Horacio Quiroga",
+          "title": "Cuentos de amor de locura y de muerte",
+          "raw_results_count": 60,
+          "matched_editions": 40,
+          "has_free": false,
+          "paid_editions": 40,
+          "ratings_sum": 10,
+          "paid_ratings_sum": 10
+        },
+        {
+          "author": "Rubén Darío",
+          "title": "Azul",
+          "raw_results_count": 60,
+          "matched_editions": 30,
+          "has_free": false,
+          "paid_editions": 30,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Jorge Isaacs",
+          "title": "María",
+          "raw_results_count": 60,
+          "matched_editions": 32,
+          "has_free": false,
+          "paid_editions": 32,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "José Hernández",
+          "title": "Martín Fierro",
+          "raw_results_count": 60,
+          "matched_editions": 48,
+          "has_free": true,
+          "paid_editions": 45,
+          "ratings_sum": 18,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Sor Juana Inés de la Cruz",
+          "title": "Inundación castálida",
+          "raw_results_count": 7,
+          "matched_editions": 5,
+          "has_free": false,
+          "paid_editions": 5,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Ignacio Manuel Altamirano",
+          "title": "El Zarco",
+          "raw_results_count": 28,
+          "matched_editions": 21,
+          "has_free": true,
+          "paid_editions": 20,
+          "ratings_sum": 115,
+          "paid_ratings_sum": 6
+        },
+        {
+          "author": "Benito Pérez Galdós",
+          "title": "Marianela",
+          "raw_results_count": 60,
+          "matched_editions": 45,
+          "has_free": false,
+          "paid_editions": 45,
+          "ratings_sum": 20,
+          "paid_ratings_sum": 20
+        },
+        {
+          "author": "Gustavo Adolfo Bécquer",
+          "title": "Rimas y leyendas",
+          "raw_results_count": 60,
+          "matched_editions": 21,
+          "has_free": true,
+          "paid_editions": 20,
+          "ratings_sum": 10,
+          "paid_ratings_sum": 0
+        }
+      ]
+    },
+    {
+      "code": "pt_br",
+      "country": "BR",
+      "lang": "pt",
+      "name": "Portuguese - Brazil (BR)",
+      "avg_editions_per_title": 28.7,
+      "titles_with_free": 6,
+      "free_block_pct": 60.0,
+      "titles_with_zero_editions": 2,
+      "paid_median_eur": 2.46,
+      "paid_q25_eur": 0.97,
+      "paid_q75_eur": 4.69,
+      "paid_median_local": 14.9,
+      "currency": "BRL",
+      "total_ratings_sum": 5933,
+      "avg_ratings_per_title": 593.3,
+      "paid_ratings_sum": 270,
+      "paid_editions_count": 276,
+      "works": [
+        {
+          "author": "Machado de Assis",
+          "title": "Dom Casmurro",
+          "raw_results_count": 60,
+          "matched_editions": 60,
+          "has_free": true,
+          "paid_editions": 56,
+          "ratings_sum": 2528,
+          "paid_ratings_sum": 63
+        },
+        {
+          "author": "Machado de Assis",
+          "title": "Memórias Póstumas de Brás Cubas",
+          "raw_results_count": 60,
+          "matched_editions": 59,
+          "has_free": true,
+          "paid_editions": 57,
+          "ratings_sum": 1225,
+          "paid_ratings_sum": 52
+        },
+        {
+          "author": "Aluísio Azevedo",
+          "title": "O Cortiço",
+          "raw_results_count": 60,
+          "matched_editions": 47,
+          "has_free": true,
+          "paid_editions": 45,
+          "ratings_sum": 1161,
+          "paid_ratings_sum": 76
+        },
+        {
+          "author": "José de Alencar",
+          "title": "Iracema",
+          "raw_results_count": 55,
+          "matched_editions": 37,
+          "has_free": true,
+          "paid_editions": 36,
+          "ratings_sum": 556,
+          "paid_ratings_sum": 14
+        },
+        {
+          "author": "Euclides da Cunha",
+          "title": "Os Sertões",
+          "raw_results_count": 46,
+          "matched_editions": 14,
+          "has_free": false,
+          "paid_editions": 14,
+          "ratings_sum": 15,
+          "paid_ratings_sum": 15
+        },
+        {
+          "author": "Lima Barreto",
+          "title": "Triste Fim de Policarpo Quaresma",
+          "raw_results_count": 60,
+          "matched_editions": 36,
+          "has_free": true,
+          "paid_editions": 35,
+          "ratings_sum": 408,
+          "paid_ratings_sum": 10
+        },
+        {
+          "author": "Eça de Queirós",
+          "title": "O Primo Basílio",
+          "raw_results_count": 38,
+          "matched_editions": 16,
+          "has_free": false,
+          "paid_editions": 16,
+          "ratings_sum": 16,
+          "paid_ratings_sum": 16
+        },
+        {
+          "author": "Raul Pompeia",
+          "title": "O Ateneu",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Manuel Antônio de Almeida",
+          "title": "Memórias de um Sargento de Milícias",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Bernardo Guimarães",
+          "title": "A Escrava Isaura",
+          "raw_results_count": 41,
+          "matched_editions": 18,
+          "has_free": true,
+          "paid_editions": 17,
+          "ratings_sum": 24,
+          "paid_ratings_sum": 24
+        }
+      ]
+    },
+    {
+      "code": "pt_pt",
+      "country": "PT",
+      "lang": "pt",
+      "name": "Portuguese - Portugal (PT)",
+      "avg_editions_per_title": 3.9,
+      "titles_with_free": 1,
+      "free_block_pct": 10.0,
+      "titles_with_zero_editions": 8,
+      "paid_median_eur": 1.99,
+      "paid_q25_eur": 0.99,
+      "paid_q75_eur": 3.99,
+      "paid_median_local": 1.99,
+      "currency": "EUR",
+      "total_ratings_sum": 154,
+      "avg_ratings_per_title": 15.4,
+      "paid_ratings_sum": 49,
+      "paid_editions_count": 38,
+      "works": [
+        {
+          "author": "Eça de Queirós",
+          "title": "Os Maias",
+          "raw_results_count": 43,
+          "matched_editions": 19,
+          "has_free": true,
+          "paid_editions": 18,
+          "ratings_sum": 149,
+          "paid_ratings_sum": 44
+        },
+        {
+          "author": "Eça de Queirós",
+          "title": "O Crime do Padre Amaro",
+          "raw_results_count": 45,
+          "matched_editions": 20,
+          "has_free": false,
+          "paid_editions": 20,
+          "ratings_sum": 5,
+          "paid_ratings_sum": 5
+        },
+        {
+          "author": "Camilo Castelo Branco",
+          "title": "Amor de Perdição",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Fernando Pessoa",
+          "title": "Mensagem",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Luís de Camões",
+          "title": "Os Lusíadas",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Almeida Garrett",
+          "title": "Viagens na Minha Terra",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Júlio Dinis",
+          "title": "As Pupilas do Senhor Reitor",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Antero de Quental",
+          "title": "Sonetos",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Cesário Verde",
+          "title": "O Livro de Cesário Verde",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Florbela Espanca",
+          "title": "Charneca em Flor",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        }
+      ]
+    },
+    {
+      "code": "fr_fr",
+      "country": "FR",
+      "lang": "fr",
+      "name": "French (FR/CA/CH/BE/LU)",
+      "avg_editions_per_title": 0.0,
+      "titles_with_free": 0,
+      "free_block_pct": 0.0,
+      "titles_with_zero_editions": 10,
+      "paid_median_eur": 0.0,
+      "paid_q25_eur": 0.0,
+      "paid_q75_eur": 0.0,
+      "paid_median_local": 0.0,
+      "currency": "EUR",
+      "total_ratings_sum": 0,
+      "avg_ratings_per_title": 0.0,
+      "paid_ratings_sum": 0,
+      "paid_editions_count": 0,
+      "works": [
+        {
+          "author": "Victor Hugo",
+          "title": "Les Misérables",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Gustave Flaubert",
+          "title": "Madame Bovary",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Émile Zola",
+          "title": "Germinal",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Honoré de Balzac",
+          "title": "Le Père Goriot",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Stendhal",
+          "title": "Le Rouge et le Noir",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Guy de Maupassant",
+          "title": "Bel-Ami",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Alexandre Dumas",
+          "title": "Le Comte de Monte-Cristo",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Charles Baudelaire",
+          "title": "Les Fleurs du mal",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Marcel Proust",
+          "title": "Du côté de chez Swann",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        },
+        {
+          "author": "Jules Verne",
+          "title": "Vingt mille lieues sous les mers",
+          "raw_results_count": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "paid_editions": 0,
+          "ratings_sum": 0,
+          "paid_ratings_sum": 0
+        }
+      ]
+    }
+  ]
+}

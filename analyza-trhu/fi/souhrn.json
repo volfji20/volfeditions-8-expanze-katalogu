@@ -1,0 +1,17 @@
+{
+  "trh": "fi",
+  "country": "fi",
+  "autoru": 56,
+  "autoru_s_nabidkou": 55,
+  "del_s_nabidkou": 1064,
+  "del_blokovanych_zdarma": 144,
+  "vydani": 1576,
+  "vydani_zdarma": 146,
+  "placenych_vydani": 1427,
+  "cena_min": 0.49,
+  "cena_kvartil1": 2.99,
+  "cena_median": 5.49,
+  "cena_kvartil3": 5.49,
+  "hodnoceni_celkem": 255,
+  "del_s_hodnocenim": 17
+}

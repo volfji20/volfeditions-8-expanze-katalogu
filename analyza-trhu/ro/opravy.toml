@@ -1,0 +1,47 @@
+# Ruční opravy zdrojů RO (opravy_zdroju.py; výchozí pravidla RO viz main()).
+
+[holban-ioana]
+veta_nadpis_do_textu = true
+
+[holban-o-moarte-care-nu-dovedeste-nimic]
+veta_nadpis_do_textu = true
+
+[ibraileanu-adela]
+veta_nadpis_do_textu = true
+
+[caragiale-kir-ianulea]
+# dílo nemá kapitoly; 2. „kapitola“ vznikla z věty textu
+sloucit = [1]
+
+[odobescu-pseudo-kynegetikos]
+# kap. XII = jen poznámky (část z novodobé edice) → pryč
+vyhodit_vzor_nazvu = '(?i)^(XII|Capitolul cel mai plăcut)'
+
+[rebreanu-ion]
+smazat_vzor = ['^Martie, 1913\.\.\.$']
+nahradit_vzor = [['^[12]\. ', '']]
+
+# ROZŠÍŘENÍ 3. 12. 2026 (nálezy agentů)
+[slavici-novele-din-popor]
+vyhodit_kapitoly = '(?i)^(comoara|note)\b'
+
+[slavici-povesti]
+# Împăratul șerpilor (Ispirescovo, přechodový pravopis) a Stan Bolovan (moderní převyprávění) pryč
+vyhodit_kapitoly = '(?i)^(împăratul șerpilor|stan bolovan|note)\b'
+smazat_odstavce = ["Ioan Slavici Petrea prostul"]
+
+[creanga-povesti]
+# Ionică cel prost a Povestea poveștilor = obscénní (ne pro pohádkový svazek), Făt-Frumos fiul iepei useknutý
+vyhodit_kapitoly = '(?i)^(povestea lui ionică|povestea poveștilor|făt frumos, fiul iepei|note)'
+sloucit_nazvy = ["D-apoi cine-i"]
+
+[creanga-povestiri]
+vyhodit_kapitoly = '(?i)^(bratu|fragment de autobiografie|note)\b'
+
+[negruzzi-negru-pe-alb]
+# mladický překlad francouzské povídky (Zuma), ne Negruzziho dílo
+vyhodit_kapitoly = '(?i)^(zăbăvile mele|note)'
+
+[garleanu-din-lumea-celor-care-nu-cuvanta]
+# Furnica = novela o lidech z jiného svazku
+vyhodit_kapitoly = '(?i)^(furnica|note)\b'

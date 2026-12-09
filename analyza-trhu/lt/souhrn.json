@@ -1,0 +1,17 @@
+{
+  "trh": "lt",
+  "country": "lt",
+  "autoru": 19,
+  "autoru_s_nabidkou": 13,
+  "del_s_nabidkou": 19,
+  "del_blokovanych_zdarma": 6,
+  "vydani": 20,
+  "vydani_zdarma": 6,
+  "placenych_vydani": 14,
+  "cena_min": 0.49,
+  "cena_kvartil1": 0.49,
+  "cena_median": 0.49,
+  "cena_kvartil3": 0.49,
+  "hodnoceni_celkem": 411,
+  "del_s_hodnocenim": 14
+}

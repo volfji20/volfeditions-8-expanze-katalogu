@@ -1,0 +1,19 @@
+# Ruční opravy zdrojů CA (Viquitexts)
+[bertrana-les-ales-d-ernestina]
+smazat_odstavce = ["Prudenci Bertrana"]
+
+[coromines-les-gracies-de-l-emporda]
+smazat_odstavce = ["Pere Corominas"]
+
+[oller-de-tots-colors]
+nahradit_vzor = [["\\btenfa\\b", "tenía"], ["\\bsentfa\\b", "sentía"], ["\\bsegufan\\b", "seguían"], ["\\bsostenifan\\b", "sostenían"], ["\\bvenfan\\b", "venían"], ["\\bdfa\\b", "día"], ["\\bningti\\b", "ningú"], ["\\bobservacié\\b", "observació"], ["\\bexereir\\b", "exercir"]]
+
+[oller-la-papallona]
+# francouzský dopis Zoly (z pozdějšího vydání) pryč
+vyhodit_kapitoly = '(?i).*(zola|médan|lettre)'
+
+[rusinol-la-bona-gent]
+nahradit_vzor = [["^Telo$", "Teló"]]
+
+[guimera-terra-baixa]
+nazvy = {"Terra baixa - Acte Primer" = "Acte primer", "Terra baixa - Acte Segon" = "Acte segon", "Terra baixa - Acte Tercer" = "Acte tercer"}

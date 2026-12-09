@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Tajné údaje a lokální soubory
+.env
+.env.*
+.DS_Store
+
+# Vygenerované knihy, balíčky, zdroje a logy
+balicky/
+data/
+epub/
+epuby/
+obalky/
+zdroje/
+redakce/
+logy/
+analyza-trhu/*/raw/
+*.epub
+*.itmsp
+*.log

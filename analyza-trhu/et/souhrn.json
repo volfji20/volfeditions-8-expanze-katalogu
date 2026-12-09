@@ -1,0 +1,17 @@
+{
+  "trh": "et",
+  "country": "ee",
+  "autoru": 16,
+  "autoru_s_nabidkou": 3,
+  "del_s_nabidkou": 3,
+  "del_blokovanych_zdarma": 1,
+  "vydani": 3,
+  "vydani_zdarma": 1,
+  "placenych_vydani": 2,
+  "cena_min": 5.49,
+  "cena_kvartil1": null,
+  "cena_median": 8.74,
+  "cena_kvartil3": null,
+  "hodnoceni_celkem": 0,
+  "del_s_hodnocenim": 0
+}

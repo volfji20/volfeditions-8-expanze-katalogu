@@ -1,0 +1,611 @@
+{
+  "metadata": {
+    "as_of": "2025/2026",
+    "sources": {
+      "ios_share_pct": "StatCounter Global Stats (late 2025 - 2026 mobile OS share; population-weighted for multi-country blocs)",
+      "ebook_penetration_pct": "Eurostat ICT household survey (isoc_ec_ib20, 2024/2025) + Statista Digital Market Outlook / Pew / national book market reports",
+      "gdp_ppp_eu100": "Eurostat tec00114 GDP per capita in PPS (2025 preliminary, EU27=100) + IMF WEO 2025 PPP indexed to EU27=100 for non-Eurostat markets",
+      "our_existing_books": "Active non-STAHNOUT books in Libri Perennes (jiujirka2/ceny-lp.json & rozhodnuti.tsv) + Volf Editions (ceny-*.json). Note: ES (34) and PT (26) catalogs serve both European and LatAm/BR storefronts; Nordia Press 6 pilot titles not yet launched."
+    },
+    "formula": "est_ios_ebook_buyers_m = round(population_m * (ios_share_pct / 100) * (ebook_penetration_pct / 100), 3)",
+    "market_count": 24
+  },
+  "markets": [
+    {
+      "code": "en_us",
+      "name": "English (US + UK + CA + AU + NZ + IE)",
+      "territories": [
+        "US",
+        "GB",
+        "CA",
+        "AU",
+        "NZ",
+        "IE"
+      ],
+      "population_m": 482.7,
+      "ios_share_pct": 56.0,
+      "ebook_penetration_pct": 23.5,
+      "gdp_ppp_eu100": 130,
+      "our_existing_books": 4,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 4
+      },
+      "pd_source_richness": 5,
+      "pd_sources": [
+        "Project Gutenberg (60k+ EN)",
+        "Standard Ebooks",
+        "Wikisource EN",
+        "Internet Archive"
+      ],
+      "est_ios_ebook_buyers_m": 63.523
+    },
+    {
+      "code": "ja_jp",
+      "name": "Japanese (Japan)",
+      "territories": [
+        "JP"
+      ],
+      "population_m": 123.5,
+      "ios_share_pct": 53.9,
+      "ebook_penetration_pct": 19.0,
+      "gdp_ppp_eu100": 90,
+      "our_existing_books": 0,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 0
+      },
+      "pd_source_richness": 5,
+      "pd_sources": [
+        "Aozora Bunko (17.7k+ clean works)",
+        "Wikisource JA",
+        "NDL Digital Collections"
+      ],
+      "est_ios_ebook_buyers_m": 12.648
+    },
+    {
+      "code": "es_mx",
+      "name": "Spanish — LatAm (MX + 15 LatAm Apple Books stores)",
+      "territories": [
+        "MX",
+        "AR",
+        "CL",
+        "CO",
+        "PE",
+        "EC",
+        "CR",
+        "DO",
+        "PA",
+        "PY",
+        "SV",
+        "GT",
+        "HN",
+        "NI",
+        "BO",
+        "VE"
+      ],
+      "population_m": 418.1,
+      "ios_share_pct": 21.8,
+      "ebook_penetration_pct": 6.5,
+      "gdp_ppp_eu100": 38,
+      "our_existing_books": 34,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 34,
+        "note": "Shared ES catalog with es_es"
+      },
+      "pd_source_richness": 5,
+      "pd_sources": [
+        "Biblioteca Virtual Miguel de Cervantes",
+        "Wikisource ES",
+        "Project Gutenberg ES",
+        "BNE"
+      ],
+      "est_ios_ebook_buyers_m": 5.924
+    },
+    {
+      "code": "pt_br",
+      "name": "Portuguese — Brazil",
+      "territories": [
+        "BR"
+      ],
+      "population_m": 213.4,
+      "ios_share_pct": 26.2,
+      "ebook_penetration_pct": 8.0,
+      "gdp_ppp_eu100": 39,
+      "our_existing_books": 26,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 26,
+        "note": "Shared PT catalog with pt_pt"
+      },
+      "pd_source_richness": 5,
+      "pd_sources": [
+        "Domínio Público / MEC Livros (170k+ items)",
+        "Wikisource PT",
+        "Project Gutenberg PT",
+        "BND"
+      ],
+      "est_ios_ebook_buyers_m": 4.473
+    },
+    {
+      "code": "de_de",
+      "name": "German — DE + AT",
+      "territories": [
+        "DE",
+        "AT"
+      ],
+      "population_m": 92.8,
+      "ios_share_pct": 29.6,
+      "ebook_penetration_pct": 13.5,
+      "gdp_ppp_eu100": 116,
+      "our_existing_books": 0,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 0
+      },
+      "pd_source_richness": 5,
+      "pd_sources": [
+        "Projekt Gutenberg-DE",
+        "Zeno.org",
+        "Wikisource DE",
+        "Deutsches Textarchiv",
+        "Project Gutenberg"
+      ],
+      "est_ios_ebook_buyers_m": 3.708
+    },
+    {
+      "code": "fr_fr",
+      "name": "French (FR + Quebec + Romandy CH + Wallonia BE + LU)",
+      "territories": [
+        "FR",
+        "CA-QC",
+        "CH-FR",
+        "BE-FR",
+        "LU"
+      ],
+      "population_m": 84.6,
+      "ios_share_pct": 39.8,
+      "ebook_penetration_pct": 10.2,
+      "gdp_ppp_eu100": 105,
+      "our_existing_books": 73,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 73
+      },
+      "pd_source_richness": 5,
+      "pd_sources": [
+        "Wikisource FR",
+        "Gallica BnF",
+        "Ebooks libres et gratuits",
+        "Project Gutenberg FR"
+      ],
+      "est_ios_ebook_buyers_m": 3.434
+    },
+    {
+      "code": "es_es",
+      "name": "Spanish — Spain",
+      "territories": [
+        "ES"
+      ],
+      "population_m": 49.1,
+      "ios_share_pct": 27.3,
+      "ebook_penetration_pct": 13.5,
+      "gdp_ppp_eu100": 92,
+      "our_existing_books": 34,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 34,
+        "note": "Shared ES catalog with es_mx"
+      },
+      "pd_source_richness": 5,
+      "pd_sources": [
+        "Biblioteca Virtual Miguel de Cervantes",
+        "Wikisource ES",
+        "Project Gutenberg ES",
+        "BNE"
+      ],
+      "est_ios_ebook_buyers_m": 1.81
+    },
+    {
+      "code": "nl_nl",
+      "name": "Dutch (Netherlands + Flanders BE)",
+      "territories": [
+        "NL",
+        "BE-NL"
+      ],
+      "population_m": 24.8,
+      "ios_share_pct": 35.4,
+      "ebook_penetration_pct": 18.0,
+      "gdp_ppp_eu100": 129,
+      "our_existing_books": 45,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 45
+      },
+      "pd_source_richness": 5,
+      "pd_sources": [
+        "DBNL (tens of thousands clean texts)",
+        "Project Gutenberg NL",
+        "Wikisource NL"
+      ],
+      "est_ios_ebook_buyers_m": 1.58
+    },
+    {
+      "code": "pl_pl",
+      "name": "Polish (Poland)",
+      "territories": [
+        "PL"
+      ],
+      "population_m": 36.6,
+      "ios_share_pct": 37.0,
+      "ebook_penetration_pct": 11.5,
+      "gdp_ppp_eu100": 84,
+      "our_existing_books": 389,
+      "existing_books_breakdown": {
+        "ve": 221,
+        "lp_active": 168
+      },
+      "pd_source_richness": 5,
+      "pd_sources": [
+        "Wolne Lektury (7k+ clean EPUB/XML)",
+        "Wikisource PL",
+        "Polona"
+      ],
+      "est_ios_ebook_buyers_m": 1.557
+    },
+    {
+      "code": "it_it",
+      "name": "Italian (Italy + Ticino CH)",
+      "territories": [
+        "IT",
+        "CH-IT"
+      ],
+      "population_m": 59.4,
+      "ios_share_pct": 37.4,
+      "ebook_penetration_pct": 6.5,
+      "gdp_ppp_eu100": 98,
+      "our_existing_books": 269,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 269
+      },
+      "pd_source_richness": 5,
+      "pd_sources": [
+        "Liber Liber / Progetto Manuzio",
+        "Wikisource IT",
+        "Project Gutenberg IT"
+      ],
+      "est_ios_ebook_buyers_m": 1.444
+    },
+    {
+      "code": "sv_se",
+      "name": "Swedish (Sweden)",
+      "territories": [
+        "SE"
+      ],
+      "population_m": 10.6,
+      "ios_share_pct": 55.6,
+      "ebook_penetration_pct": 19.5,
+      "gdp_ppp_eu100": 116,
+      "our_existing_books": 20,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 20
+      },
+      "pd_source_richness": 5,
+      "pd_sources": [
+        "Projekt Runeberg",
+        "Litteraturbanken",
+        "Project Gutenberg SV",
+        "Wikisource SV"
+      ],
+      "est_ios_ebook_buyers_m": 1.149
+    },
+    {
+      "code": "da_dk",
+      "name": "Danish (Denmark)",
+      "territories": [
+        "DK"
+      ],
+      "population_m": 6.0,
+      "ios_share_pct": 67.1,
+      "ebook_penetration_pct": 22.5,
+      "gdp_ppp_eu100": 128,
+      "our_existing_books": 0,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 0
+      },
+      "pd_source_richness": 4,
+      "pd_sources": [
+        "Projekt Runeberg",
+        "ADL (Arkiv for Dansk Litteratur)",
+        "Kalliope",
+        "Project Gutenberg DA"
+      ],
+      "est_ios_ebook_buyers_m": 0.906
+    },
+    {
+      "code": "nb_no",
+      "name": "Norwegian Bokmål (Norway)",
+      "territories": [
+        "NO"
+      ],
+      "population_m": 5.6,
+      "ios_share_pct": 51.7,
+      "ebook_penetration_pct": 21.0,
+      "gdp_ppp_eu100": 159,
+      "our_existing_books": 0,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 0
+      },
+      "pd_source_richness": 4,
+      "pd_sources": [
+        "Bokselskap.no",
+        "Projekt Runeberg",
+        "Nasjonalbiblioteket",
+        "Wikisource NO"
+      ],
+      "est_ios_ebook_buyers_m": 0.608
+    },
+    {
+      "code": "de_ch",
+      "name": "German — Switzerland (German-speaking CH)",
+      "territories": [
+        "CH-DE"
+      ],
+      "population_m": 6.4,
+      "ios_share_pct": 56.2,
+      "ebook_penetration_pct": 14.5,
+      "gdp_ppp_eu100": 157,
+      "our_existing_books": 0,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 0
+      },
+      "pd_source_richness": 5,
+      "pd_sources": [
+        "Projekt Gutenberg-DE",
+        "Zeno.org",
+        "Wikisource DE",
+        "e-rara.ch"
+      ],
+      "est_ios_ebook_buyers_m": 0.522
+    },
+    {
+      "code": "fi_fi",
+      "name": "Finnish (Finland)",
+      "territories": [
+        "FI"
+      ],
+      "population_m": 5.6,
+      "ios_share_pct": 32.0,
+      "ebook_penetration_pct": 18.5,
+      "gdp_ppp_eu100": 109,
+      "our_existing_books": 119,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 119
+      },
+      "pd_source_richness": 4,
+      "pd_sources": [
+        "Project Gutenberg FI (3k+ works)",
+        "Wikisource FI",
+        "SKS / Doria"
+      ],
+      "est_ios_ebook_buyers_m": 0.332
+    },
+    {
+      "code": "pt_pt",
+      "name": "Portuguese — Portugal",
+      "territories": [
+        "PT"
+      ],
+      "population_m": 10.7,
+      "ios_share_pct": 28.0,
+      "ebook_penetration_pct": 9.5,
+      "gdp_ppp_eu100": 87,
+      "our_existing_books": 26,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 26,
+        "note": "Shared PT catalog with pt_br"
+      },
+      "pd_source_richness": 5,
+      "pd_sources": [
+        "Domínio Público",
+        "Biblioteca Nacional Digital PT",
+        "Wikisource PT",
+        "Project Gutenberg PT"
+      ],
+      "est_ios_ebook_buyers_m": 0.285
+    },
+    {
+      "code": "el_gr",
+      "name": "Greek (Greece + Cyprus)",
+      "territories": [
+        "GR",
+        "CY"
+      ],
+      "population_m": 11.4,
+      "ios_share_pct": 28.7,
+      "ebook_penetration_pct": 6.0,
+      "gdp_ppp_eu100": 71,
+      "our_existing_books": 119,
+      "existing_books_breakdown": {
+        "ve": 80,
+        "lp_active": 39
+      },
+      "pd_source_richness": 3,
+      "pd_sources": [
+        "Anemi (Univ. of Crete)",
+        "OpenBook.gr",
+        "Wikisource EL",
+        "NLG Digital"
+      ],
+      "est_ios_ebook_buyers_m": 0.196
+    },
+    {
+      "code": "ro_ro",
+      "name": "Romanian (Romania)",
+      "territories": [
+        "RO"
+      ],
+      "population_m": 19.0,
+      "ios_share_pct": 24.0,
+      "ebook_penetration_pct": 4.0,
+      "gdp_ppp_eu100": 78,
+      "our_existing_books": 76,
+      "existing_books_breakdown": {
+        "ve": 76,
+        "lp_active": 0
+      },
+      "pd_source_richness": 3,
+      "pd_sources": [
+        "Wikisource RO",
+        "Biblioteca Digitală Națională",
+        "BCU Cluj",
+        "Restitutio"
+      ],
+      "est_ios_ebook_buyers_m": 0.182
+    },
+    {
+      "code": "hu_hu",
+      "name": "Hungarian (Hungary)",
+      "territories": [
+        "HU"
+      ],
+      "population_m": 9.6,
+      "ios_share_pct": 27.0,
+      "ebook_penetration_pct": 5.5,
+      "gdp_ppp_eu100": 77,
+      "our_existing_books": 44,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 44
+      },
+      "pd_source_richness": 5,
+      "pd_sources": [
+        "MEK (Magyar Elektronikus Könyvtár, 20k+ items)",
+        "Wikisource HU"
+      ],
+      "est_ios_ebook_buyers_m": 0.143
+    },
+    {
+      "code": "lt_lt",
+      "name": "Lithuanian (Lithuania)",
+      "territories": [
+        "LT"
+      ],
+      "population_m": 2.9,
+      "ios_share_pct": 39.5,
+      "ebook_penetration_pct": 7.5,
+      "gdp_ppp_eu100": 89,
+      "our_existing_books": 0,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 0
+      },
+      "pd_source_richness": 2,
+      "pd_sources": [
+        "Epaveldas (mostly scanned PDFs)",
+        "Antologija.lt",
+        "Wikisource LT"
+      ],
+      "est_ios_ebook_buyers_m": 0.086
+    },
+    {
+      "code": "et_ee",
+      "name": "Estonian (Estonia)",
+      "territories": [
+        "EE"
+      ],
+      "population_m": 1.4,
+      "ios_share_pct": 38.0,
+      "ebook_penetration_pct": 11.0,
+      "gdp_ppp_eu100": 79,
+      "our_existing_books": 0,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 0
+      },
+      "pd_source_richness": 2,
+      "pd_sources": [
+        "DIGAR (National Library of Estonia)",
+        "Wikisource ET",
+        "Tartu Univ. DSpace"
+      ],
+      "est_ios_ebook_buyers_m": 0.059
+    },
+    {
+      "code": "bg_bg",
+      "name": "Bulgarian (Bulgaria)",
+      "territories": [
+        "BG"
+      ],
+      "population_m": 6.4,
+      "ios_share_pct": 22.0,
+      "ebook_penetration_pct": 3.0,
+      "gdp_ppp_eu100": 68,
+      "our_existing_books": 22,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 22
+      },
+      "pd_source_richness": 3,
+      "pd_sources": [
+        "Chitanka.info (copyright filtering needed)",
+        "Slovo.bg",
+        "NLCM Digital Library"
+      ],
+      "est_ios_ebook_buyers_m": 0.042
+    },
+    {
+      "code": "sl_si",
+      "name": "Slovenian (Slovenia)",
+      "territories": [
+        "SI"
+      ],
+      "population_m": 2.1,
+      "ios_share_pct": 35.7,
+      "ebook_penetration_pct": 5.0,
+      "gdp_ppp_eu100": 91,
+      "our_existing_books": 0,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 0
+      },
+      "pd_source_richness": 3,
+      "pd_sources": [
+        "Wikisource SL",
+        "dLib.si (National & Univ. Library of Slovenia)"
+      ],
+      "est_ios_ebook_buyers_m": 0.037
+    },
+    {
+      "code": "lv_lv",
+      "name": "Latvian (Latvia)",
+      "territories": [
+        "LV"
+      ],
+      "population_m": 1.9,
+      "ios_share_pct": 25.0,
+      "ebook_penetration_pct": 4.0,
+      "gdp_ppp_eu100": 71,
+      "our_existing_books": 0,
+      "existing_books_breakdown": {
+        "ve": 0,
+        "lp_active": 0
+      },
+      "pd_source_richness": 2,
+      "pd_sources": [
+        "LNDB Grāmatas (mostly scanned PDFs)",
+        "digitalabiblioteka.lv",
+        "Wikisource LV"
+      ],
+      "est_ios_ebook_buyers_m": 0.019
+    }
+  ]
+}

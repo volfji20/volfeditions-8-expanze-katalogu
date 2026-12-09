@@ -1,0 +1,320 @@
+# CA: kurátorovaný výběr podle STRATEGIE.md (zdroj: ca.wikisource / Viquitexts)
+
+[[dilo]]
+autor = "Narcís Oller"
+nazev = "La papallona"
+rok = 1882
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/La_papallona"
+
+[[dilo]]
+autor = "Narcís Oller"
+nazev = "Vilaniu"
+rok = 1885
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/Vilaniu"
+
+[[dilo]]
+autor = "Narcís Oller"
+nazev = "La bogeria"
+vynechat = "Viquitexts: odstavce slité do bloků (12 odst.)"
+rok = 1899
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/La_bogeria"
+
+[[dilo]]
+autor = "Narcís Oller"
+nazev = "Pilar Prim"
+vynechat = "Viquitexts: jen rozcestník"
+rok = 1906
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/Pilar_Prim"
+
+[[dilo]]
+autor = "Narcís Oller"
+nazev = "De tots colors"
+rok = 1888
+zanr = "noveller"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/De_tots_colors"
+
+[[dilo]]
+autor = "Santiago Rusiñol"
+nazev = "L'auca del senyor Esteve"
+vynechat = "Viquitexts: slité odstavce"
+rok = 1907
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/L%27auca_del_senyor_Esteve"
+
+[[dilo]]
+autor = "Santiago Rusiñol"
+nazev = "La bona gent"
+rok = 1906
+zanr = "drama"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/La_bona_gent"
+
+[[dilo]]
+autor = "Àngel Guimerà"
+nazev = "Terra baixa"
+rok = 1897
+zanr = "drama"
+skupina = "A"
+slova = 40000
+zdroj = "wsmulti:ca:Terra baixa - Acte Primer|Terra baixa - Acte Segon|Terra baixa - Acte Tercer"
+
+[[dilo]]
+autor = "Àngel Guimerà"
+nazev = "La filla del mar"
+vynechat = "Viquitexts: jen rozcestník"
+rok = 1900
+zanr = "drama"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/La_filla_del_mar"
+
+[[dilo]]
+autor = "Àngel Guimerà"
+nazev = "La festa del blat"
+vynechat = "zdroj: zkrácený sešit Lectura Popular (~1913) s převyprávěním editora, ne celá hra"
+rok = 1896
+zanr = "drama"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/La_festa_del_blat"
+
+[[dilo]]
+autor = "Àngel Guimerà"
+nazev = "Mestre Olaguer"
+vynechat = "Viquitexts: zlomek (2 tis. slov)"
+rok = 1910
+zanr = "drama"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/Mestre_Olaguer"
+
+[[dilo]]
+autor = "Raimon Casellas"
+nazev = "Els sots feréstecs"
+rok = 1901
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/Els_Sots_Fer%C3%A9stechs"
+
+[[dilo]]
+autor = "Raimon Casellas"
+nazev = "Les multituds"
+vynechat = "Viquitexts: jen rozcestník"
+rok = 1906
+zanr = "noveller"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/Les_Multituts"
+
+[[dilo]]
+autor = "Marià Vayreda"
+nazev = "La punyalada"
+vynechat = "Viquitexts: slité odstavce"
+rok = 1904
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/La_punyalada"
+
+[[dilo]]
+autor = "Marià Vayreda"
+nazev = "Sang nova"
+vynechat = "Viquitexts: rozházená struktura (čísla kapitol v odstavcích, části promíchané)"
+rok = 1900
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/Sanch_Nova"
+
+[[dilo]]
+autor = "Emili Vilanova"
+nazev = "Escenes barcelonines"
+vynechat = "Viquitexts: jen rozcestník"
+rok = 1886
+zanr = "noveller"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/Escenes_barcelonines"
+
+[[dilo]]
+autor = "Frederic Soler"
+nazev = "La dida"
+vynechat = "zdroj je román J. Feliu i Codiny (Soler jen předmluva) a chybí kap. XXI–LXV"
+rok = 1875
+zanr = "drama"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/La_dida_%281875%29"
+
+[[dilo]]
+autor = "Dolors Monserdà"
+nazev = "La fabricanta"
+vynechat = "Viquitexts: slité odstavce"
+rok = 1904
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/La_fabricanta"
+
+[[dilo]]
+autor = "Dolors Monserdà"
+nazev = "La Quiteria"
+vynechat = "Viquitexts: neúplné, slité odstavce"
+rok = 1906
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/La_Quiteria"
+
+[[dilo]]
+autor = "Antoni Maria Alcover"
+nazev = "Aplec de rondalles mallorquines I"
+vynechat = "Viquitexts: slité odstavce (10 tis. slov)"
+rok = 1896
+zanr = "eventyr"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/ARMJR_I_-_1896_%281a_ed.%29"
+
+[[dilo]]
+autor = "Antoni Maria Alcover"
+nazev = "Aplec de rondalles mallorquines II"
+vynechat = "Viquitexts: slité odstavce, neúplné"
+rok = 1897
+zanr = "eventyr"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/ARMJR_II_-_1897_%281a_ed.%29"
+
+[[dilo]]
+autor = "Prudenci Bertrana"
+nazev = "Josafat"
+rok = 1906
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/Josafat"
+
+[[dilo]]
+autor = "Prudenci Bertrana"
+nazev = "Els herois"
+vynechat = "Viquitexts: bez textu"
+rok = 1920
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/Els_herois"
+
+[[dilo]]
+autor = "Prudenci Bertrana"
+nazev = "El meu amic Pellini i altres contes"
+rok = 1923
+zanr = "noveller"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/El_meu_amic_Pellini_i_altres_contes"
+
+[[dilo]]
+autor = "Prudenci Bertrana"
+nazev = "Les ales d'Ernestina"
+rok = 1923
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/Les_ales_d%E2%80%99Ernestina"
+
+[[dilo]]
+autor = "Carles Bosch de la Trinxeria"
+nazev = "L'hereu Noradell"
+rok = 1889
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/L%27her%C3%A9u_Noradell"
+
+[[dilo]]
+autor = "Ignasi Iglésias"
+nazev = "Els vells"
+vynechat = "Viquitexts: hra bez dějství, slité repliky, OCR, notový zápis"
+rok = 1903
+zanr = "drama"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/Els_vells"
+
+[[dilo]]
+autor = "Ignasi Iglésias"
+nazev = "La mare eterna"
+vynechat = "Viquitexts: jen rozcestník"
+rok = 1902
+zanr = "drama"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/La_mare_eterna"
+
+[[dilo]]
+autor = "Joanot Martorell"
+nazev = "Tirant lo Blanc"
+vynechat = "5 vydání v obchodě (od 3,99) a Viquitexts jen rozcestník"
+rok = 1490
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/Tirant_lo_Blanc"
+
+[[dilo]]
+autor = "Bernat Metge"
+nazev = "Lo somni"
+vynechat = "Viquitexts: slité odstavce, moderní edice?"
+rok = 1399
+zanr = "filosofi"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/Lo_sompni"
+
+[[dilo]]
+autor = "Bernat Desclot"
+nazev = "Crònica"
+vynechat = "Viquitexts: jen výběr kapitol (2,7 tis. slov)"
+rok = 1288
+zanr = "memoar"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/Cr%C3%B2nica_de_Bernat_Desclot"
+
+[[dilo]]
+autor = "Jacint Verdaguer"
+nazev = "Dietari d'un pelegrí a Terra Santa"
+vynechat = "Viquitexts: popisky ilustrací trhají věty, 3× titulní strana"
+rok = 1889
+zanr = "reise"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/Dietari_d%27un_pelegr%C3%AD_a_Terra_Santa"
+
+[[dilo]]
+autor = "Pere Coromines"
+nazev = "Les gràcies de l'Empordà"
+rok = 1919
+zanr = "noveller"
+skupina = "A"
+slova = 40000
+zdroj = "https://ca.wikisource.org/wiki/Les_gr%C3%A0cies_de_l%27Empord%C3%A0"

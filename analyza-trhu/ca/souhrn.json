@@ -1,0 +1,17 @@
+{
+  "trh": "ca",
+  "country": "es",
+  "autoru": 50,
+  "autoru_s_nabidkou": 30,
+  "del_s_nabidkou": 126,
+  "del_blokovanych_zdarma": 0,
+  "vydani": 148,
+  "vydani_zdarma": 0,
+  "placenych_vydani": 148,
+  "cena_min": 0.99,
+  "cena_kvartil1": 3.49,
+  "cena_median": 5.99,
+  "cena_kvartil3": 7.49,
+  "hodnoceni_celkem": 34,
+  "del_s_hodnocenim": 4
+}

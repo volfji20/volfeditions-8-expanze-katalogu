@@ -1,0 +1,704 @@
+# Kandidáti NB podle STRATEGIE.md (skupiny A–D). Pole: autor, nazev, rok (1. vydání), zanr, skupina,
+# volitelně slova (odhad), zdroj (URL/„nbno:<id>“/„runeberg:<dílo>“), hledat (název pro nb.no, když se liší).
+# Konkurence a cena se počítají ve vyber.py z analyza-trhu/nb/raw (bez nových dotazů na Apple).
+
+# --- A: Knut Hamsun (1859–1952) -------------------------------------------------
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Sult"
+rok = 1890
+zanr = "roman"
+skupina = "A"
+slova = 60000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Mysterier"
+rok = 1892
+zanr = "roman"
+skupina = "A"
+slova = 110000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Redaktør Lynge"
+rok = 1893
+zanr = "roman"
+skupina = "A"
+slova = 80000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Ny Jord"
+rok = 1893
+zanr = "roman"
+skupina = "A"
+slova = 90000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Pan"
+rok = 1894
+zanr = "roman"
+skupina = "A"
+slova = 50000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Siesta"
+rok = 1897
+zanr = "noveller"
+skupina = "A"
+slova = 45000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Victoria"
+rok = 1898
+zanr = "roman"
+skupina = "A"
+slova = 30000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "I Æventyrland"
+rok = 1903
+zanr = "reise"
+skupina = "A"
+slova = 50000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Kratskog"
+rok = 1903
+zanr = "noveller"
+skupina = "A"
+slova = 45000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Sværmere"
+rok = 1904
+zanr = "roman"
+skupina = "A"
+slova = 40000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Det vilde Kor"
+vynechat = "verše z OCR bez spolehlivých řádků a strof; vydání s chráněnou předmluvou"
+rok = 1904
+zanr = "lyrik"
+skupina = "A"
+slova = 12000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Stridende Liv"
+rok = 1905
+zanr = "noveller"
+skupina = "A"
+slova = 60000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Under Høststjærnen"
+rok = 1906
+zanr = "roman"
+skupina = "A"
+slova = 45000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Benoni"
+rok = 1908
+zanr = "roman"
+skupina = "A"
+slova = 60000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Rosa"
+rok = 1908
+zanr = "roman"
+skupina = "A"
+slova = 60000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "En Vandrer spiller med Sordin"
+rok = 1909
+zanr = "roman"
+skupina = "A"
+slova = 50000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Den sidste Glæde"
+rok = 1912
+zanr = "roman"
+skupina = "A"
+slova = 60000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Børn av Tiden"
+rok = 1913
+zanr = "roman"
+skupina = "A"
+slova = 110000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Segelfoss By"
+rok = 1915
+zanr = "roman"
+skupina = "A"
+slova = 160000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Markens Grøde"
+rok = 1917
+zanr = "roman"
+skupina = "A"
+slova = 140000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Konerne ved Vandposten"
+rok = 1920
+zanr = "roman"
+skupina = "A"
+slova = 140000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Siste Kapitel"
+rok = 1923
+zanr = "roman"
+skupina = "A"
+slova = 140000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Landstrykere"
+rok = 1927
+zanr = "roman"
+skupina = "A"
+slova = 170000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "August"
+rok = 1930
+zanr = "roman"
+skupina = "A"
+slova = 170000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Men Livet lever"
+rok = 1933
+zanr = "roman"
+skupina = "A"
+slova = 150000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Ringen sluttet"
+rok = 1936
+zanr = "roman"
+skupina = "A"
+slova = 90000
+
+[[dilo]]
+autor = "Knut Hamsun"
+nazev = "Paa gjengrodde Stier"
+rok = 1949
+zanr = "memoar"
+skupina = "A"
+slova = 55000
+
+# --- A: Sigrid Undset (1882–1949) ----------------------------------------------
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Fru Marta Oulie"
+rok = 1907
+zanr = "roman"
+skupina = "A"
+slova = 30000
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Den lykkelige Alder"
+rok = 1908
+zanr = "noveller"
+skupina = "A"
+slova = 40000
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Fortællingen om Viga-Ljot og Vigdis"
+rok = 1909
+zanr = "roman"
+skupina = "A"
+slova = 35000
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Jenny"
+rok = 1911
+zanr = "roman"
+skupina = "A"
+slova = 110000
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Fattige Skjæbner"
+rok = 1912
+zanr = "noveller"
+skupina = "A"
+slova = 50000
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Vaaren"
+rok = 1914
+zanr = "roman"
+skupina = "A"
+slova = 100000
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Fortællinger om Kong Artur og Ridderne av det runde Bord"
+rok = 1915
+zanr = "roman"
+skupina = "A"
+slova = 60000
+hledat = "Fortællinger om kong Artur"
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Splinten av Troldspeilet"
+vynechat = "jediné volné vydání nb.no (1917) má nečitelné OCR (švabach), ostatní chráněná"
+rok = 1917
+zanr = "roman"
+skupina = "A"
+slova = 90000
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "De kloge Jomfruer"
+rok = 1918
+zanr = "noveller"
+skupina = "A"
+slova = 45000
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Kristin Lavransdatter: Kransen"
+rok = 1920
+zanr = "roman"
+skupina = "A"
+slova = 140000
+hledat = "Kransen"
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Kristin Lavransdatter: Husfrue"
+rok = 1921
+zanr = "roman"
+skupina = "A"
+slova = 170000
+hledat = "Husfrue"
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Kristin Lavransdatter: Korset"
+rok = 1922
+zanr = "roman"
+skupina = "A"
+slova = 180000
+hledat = "Korset"
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Olav Audunssøn i Hestviken"
+rok = 1925
+zanr = "roman"
+skupina = "A"
+slova = 200000
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Olav Audunssøn og hans Børn"
+zdroj = "nbno:933054429c3049c8517341a019d799a1+aedf63abfe0d7e64f8bcb2a94248a33d"
+rok = 1927
+zanr = "roman"
+skupina = "A"
+slova = 190000
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Gymnadenia"
+rok = 1929
+zanr = "roman"
+skupina = "A"
+slova = 150000
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Den brændende Busk"
+rok = 1930
+zanr = "roman"
+skupina = "A"
+slova = 150000
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Ida Elisabeth"
+rok = 1932
+zanr = "roman"
+skupina = "A"
+slova = 110000
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Den trofaste Hustru"
+rok = 1936
+zanr = "roman"
+skupina = "A"
+slova = 90000
+
+[[dilo]]
+autor = "Sigrid Undset"
+nazev = "Madame Dorthea"
+zdroj = "nbno:aa413d9f4bf6c89ebd55b32c00965d0b"
+rok = 1939
+zanr = "roman"
+skupina = "A"
+slova = 80000
+
+# --- B: polární literatura ------------------------------------------------------
+[[dilo]]
+autor = "Fridtjof Nansen"
+nazev = "Paa Ski over Grønland"
+zdroj = "nbno:23b20ea7f74bc4f77cf21d18462cf02c"
+rok = 1890
+zanr = "reise"
+skupina = "B"
+slova = 150000
+
+[[dilo]]
+autor = "Fridtjof Nansen"
+nazev = "Fram over Polhavet"
+vynechat = "OCR nb.no: sešitové vydání s reklamami a obrazovými přílohami, strukturu kapitol nelze spolehlivě obnovit"
+rok = 1897
+zanr = "reise"
+skupina = "B"
+slova = 250000
+
+[[dilo]]
+autor = "Fridtjof Nansen"
+nazev = "Gjennem Sibirien"
+rok = 1914
+zanr = "reise"
+skupina = "B"
+slova = 120000
+
+[[dilo]]
+autor = "Fridtjof Nansen"
+nazev = "Friluftsliv"
+vynechat = "jediné přístupné vydání (1940) má nečitelné OCR"
+rok = 1916
+zanr = "essays"
+skupina = "B"
+slova = 40000
+
+[[dilo]]
+autor = "Fridtjof Nansen"
+nazev = "En Ferd til Spitsbergen"
+rok = 1920
+zanr = "reise"
+skupina = "B"
+slova = 60000
+
+[[dilo]]
+autor = "Fridtjof Nansen"
+nazev = "Blandt Sel og Bjørn"
+rok = 1924
+zanr = "reise"
+skupina = "B"
+slova = 70000
+
+[[dilo]]
+autor = "Roald Amundsen"
+nazev = "Nordvestpassagen"
+rok = 1907
+zanr = "reise"
+skupina = "B"
+slova = 150000
+
+[[dilo]]
+autor = "Roald Amundsen"
+nazev = "Sydpolen"
+vynechat = "OCR nb.no: ilustrované vydání, struktura kapitol nerozpoznatelná"
+rok = 1912
+zanr = "reise"
+skupina = "B"
+slova = 200000
+
+[[dilo]]
+autor = "Roald Amundsen"
+nazev = "Gjennem Luften til 88° Nord"
+rok = 1925
+zanr = "reise"
+skupina = "B"
+slova = 60000
+hledat = "Gjennem luften til 88"
+
+[[dilo]]
+autor = "Roald Amundsen"
+nazev = "Mitt Liv som Polarforsker"
+rok = 1927
+zanr = "memoar"
+skupina = "B"
+slova = 70000
+
+# --- C: nepokrytí autoři --------------------------------------------------------
+[[dilo]]
+autor = "Petter Dass"
+nazev = "Nordlands Trompet"
+vynechat = "verše z OCR bez spolehlivých řádků a strof"
+rok = 1739
+zanr = "lyrik"
+skupina = "C"
+slova = 25000
+
+[[dilo]]
+autor = "Hans Aanrud"
+nazev = "Sidsel Sidsærk"
+rok = 1903
+zanr = "barnebok"
+skupina = "C"
+slova = 25000
+
+[[dilo]]
+autor = "Hans Aanrud"
+nazev = "Sølve Solfeng"
+rok = 1910
+zanr = "barnebok"
+skupina = "C"
+slova = 30000
+
+[[dilo]]
+autor = "Hans Aanrud"
+nazev = "Fortællinger for Barn"
+rok = 1899
+zanr = "barnebok"
+skupina = "C"
+slova = 30000
+
+[[dilo]]
+autor = "Theodor Kittelsen"
+nazev = "Troldskab"
+vynechat = "ilustrované vydání: začátky textů na obrazových stranách chybí v OCR"
+rok = 1892
+zanr = "eventyr"
+skupina = "C"
+slova = 8000
+
+[[dilo]]
+autor = "Johan Sebastian Welhaven"
+nazev = "Digte"
+vynechat = "verše z OCR bez spolehlivých řádků a strof"
+rok = 1839
+zanr = "lyrik"
+skupina = "C"
+slova = 25000
+
+[[dilo]]
+autor = "Gunnar Heiberg"
+nazev = "Balkonen"
+rok = 1894
+zanr = "drama"
+skupina = "C"
+slova = 15000
+
+[[dilo]]
+autor = "Gunnar Heiberg"
+nazev = "Kjærlighedens Tragedie"
+rok = 1904
+zanr = "drama"
+skupina = "C"
+slova = 18000
+
+[[dilo]]
+autor = "Johan Herman Wessel"
+nazev = "Kierlighed uden Strømper"
+vynechat = "veršované drama, OCR švabachu z 1844"
+rok = 1772
+zanr = "drama"
+skupina = "C"
+slova = 10000
+
+[[dilo]]
+autor = "Peter Christen Asbjørnsen"
+nazev = "Norske Huldre-Eventyr og Folkesagn"
+rok = 1845
+zanr = "eventyr"
+skupina = "C"
+slova = 90000
+hledat = "Huldre-Eventyr"
+
+[[dilo]]
+autor = "Sven Elvestad"
+nazev = "Jernvognen"
+rok = 1909
+zanr = "krim"
+skupina = "C"
+slova = 45000
+
+[[dilo]]
+autor = "Øvre Richter Frich"
+nazev = "De knyttede Næver"
+rok = 1911
+zanr = "eventyr-roman"
+skupina = "C"
+slova = 60000
+
+[[dilo]]
+autor = "Arne Garborg"
+nazev = "Trætte Mænd"
+rok = 1891
+zanr = "roman"
+skupina = "C"
+slova = 60000
+
+[[dilo]]
+autor = "Sigbjørn Obstfelder"
+nazev = "Digte"
+vynechat = "verše z OCR bez spolehlivých řádků a strof"
+rok = 1893
+zanr = "lyrik"
+skupina = "C"
+slova = 8000
+
+[[dilo]]
+autor = "Tryggve Andersen"
+nazev = "I Cancelliraadens Dage"
+zdroj = "nbno:5d714110636e3262ef1c876e0c4d493a"
+rok = 1897
+zanr = "roman"
+skupina = "C"
+slova = 70000
+
+# --- D: kánon, kde je jen E-artnow / prémiová vydání ---------------------------
+[[dilo]]
+autor = "Bjørnstjerne Bjørnson"
+nazev = "Synnøve Solbakken"
+rok = 1857
+zanr = "roman"
+skupina = "D"
+slova = 30000
+
+[[dilo]]
+autor = "Bjørnstjerne Bjørnson"
+nazev = "Arne"
+zdroj = "nbno:49692694064385ffe6111e3c7c088d2f"
+rok = 1859
+zanr = "roman"
+skupina = "D"
+slova = 35000
+
+[[dilo]]
+autor = "Bjørnstjerne Bjørnson"
+nazev = "En glad Gut"
+zdroj = "nbno:a5a7e5ee9ce36332fdfda7fc1dc09338"
+rok = 1860
+zanr = "roman"
+skupina = "D"
+slova = 25000
+
+[[dilo]]
+autor = "Bjørnstjerne Bjørnson"
+nazev = "Fiskerjenten"
+rok = 1868
+zanr = "roman"
+skupina = "D"
+slova = 40000
+
+[[dilo]]
+autor = "Alexander Kielland"
+nazev = "Garman & Worse"
+rok = 1880
+zanr = "roman"
+skupina = "D"
+slova = 70000
+hledat = "Garman og Worse"
+
+[[dilo]]
+autor = "Alexander Kielland"
+nazev = "Skipper Worse"
+rok = 1882
+zanr = "roman"
+skupina = "D"
+slova = 60000
+
+[[dilo]]
+autor = "Alexander Kielland"
+nazev = "Gift"
+rok = 1883
+zanr = "roman"
+skupina = "D"
+slova = 50000
+
+[[dilo]]
+autor = "Jonas Lie"
+nazev = "Familien paa Gilje"
+rok = 1883
+zanr = "roman"
+skupina = "D"
+slova = 70000
+
+[[dilo]]
+autor = "Jonas Lie"
+nazev = "Lodsen og hans Hustru"
+rok = 1874
+zanr = "roman"
+skupina = "D"
+slova = 60000
+
+[[dilo]]
+autor = "Amalie Skram"
+nazev = "Constance Ring"
+rok = 1885
+zanr = "roman"
+skupina = "D"
+slova = 90000
+
+[[dilo]]
+autor = "Camilla Collett"
+nazev = "Amtmandens Døttre"
+rok = 1854
+zanr = "roman"
+skupina = "D"
+slova = 120000
+
+[[dilo]]
+autor = "Christian Krohg"
+nazev = "Albertine"
+zdroj = "nbno:6839c586ae3707c1a1203f63a4f43435"
+rok = 1886
+zanr = "roman"
+skupina = "D"
+slova = 45000
+
+[[dilo]]
+autor = "Hans Jæger"
+nazev = "Fra Kristiania-Bohêmen"
+rok = 1885
+zanr = "roman"
+skupina = "D"
+slova = 150000

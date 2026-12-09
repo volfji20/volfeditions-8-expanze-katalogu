@@ -1,0 +1,65 @@
+# Ruční opravy zdrojů FI (opravy_zdroju.py). Zdroje: Project Gutenberg (zrcadlo pglaf), Kalevala kalevala_zdroj.py.
+
+[lehtonen-putkinotko]
+rozdelit_vzor = '^\w+(\s+\w+)?\s+luku\.?$'
+
+[lehtonen-tahtimantteli]
+rozdelit_obsah = true
+
+[jarnefelt-ateisti]
+rozdelit_obsah = true
+nadpis_odstavce = ["Kaste (Kirje B.P:lle)", "Syöminen"]
+
+[wilkuna-aikojen-yosta]
+rozdelit_obsah = true
+
+[lassila-nuori-myllari]
+rozdelit_vzor = '^\w+ näytös\.?$'
+smazat_vzor = ['esittämisoikeus']
+
+[jotuni-martinin-rikos]
+kodovani_mac = true
+
+[kilpi-antinous]
+kodovani_mac = true
+
+[lehtonen-kevatta-ja-kesaa]
+# úvod „Eräitä hajapiirteitä“ napsal Aukusti Simelius (†1959) – chráněný, pryč i s obsahem
+vyhodit = ["SISÄLLYS:"]
+
+[jotuni-tytto-ruusutarhassa-ynna-muita-novelleja]
+# názvy oddílů podle obsahu originálu (dopisy)
+nazvy_poradi = {"0" = "Onnellinen Heliina – I kirje", "1" = "II kirje", "2" = "III kirje", "3" = "IV kirje", "10" = "Helena – I kirje", "11" = "II kirje", "12" = "III kirje"}
+
+[wilkuna-eramaan-lapset]
+# názvy povídek jsou ve zdroji samostatné odstavce
+nadpis_odstavce = ["Katso, vanhat ovat kadonneet…", "Kuolinvalvojaisissa", "Isä ja poika", "Nuijapäällikkö", "Poikki hakatut kädet", "Kesken aseiden melskeen", "Kun kansa näytti itsensä", "Jouluyönä"]
+
+[lassila-pirttipohjalaiset]
+precislovat = true
+
+[lassila-kilpakosijat]
+precislovat = true
+
+[lassila-isa-ja-poika]
+precislovat = true
+
+[haanpaa-hota-leenan-poika]
+nazvy = {"HOTU-LEENAN POIKA" = "HOTA-LEENAN POIKA"}
+
+[jarnefelt-helena]
+# oddíly podle obsahu originálu (ve zdroji jen odstavce)
+nadpis_odstavce = ["Kotikartano", "Pappa ja mamma", "Vieraita", "Georgin leikki", "Papan huoli", "Helena valmistuu ripille", "Kadetti", "Ripillä", "Kihlaus", "Helena tulee täysikäiseksi", "\"Uusi aika\"", "\"Bellamy\"", "Helenan kirje Georgille", "Kukistuminen", "Luutnantit", "Helenan odotus", "Hän palaa", "Reinholdin aikeet", "Iltamassa", "Ratkaisu", "Onneton klubi-ilta", "Yksin", "Vankilassa", "Rovasti", "Pois viralta", "Viimeinen ranskantunti", "Georgin kirje Helenalle", "Ei ole mitään uutta auringon alla ja kuitenkin kaikki muuttuu"]
+
+[jarnefelt-onnelliset]
+nadpis_odstavce = ["JÖIJE", "MARTTI"]
+
+# ROZŠÍŘENÍ 3. 12. 2026
+[lassila-harhama]
+vyhodit_kapitoly = '^SISÄLLYS'
+
+[wilkuna-miekka-ja-sana]
+vyhodit_kapitoly = '^(SISÄLLYS|WSOY, Porvoo)'
+
+[lassila-martva]
+nahradit = [["Uusia elamänkukkia", "Uusia elämänkukkia"]]

@@ -1,0 +1,17 @@
+{
+  "trh": "hu",
+  "country": "hu",
+  "autoru": 45,
+  "autoru_s_nabidkou": 44,
+  "del_s_nabidkou": 791,
+  "del_blokovanych_zdarma": 8,
+  "vydani": 1066,
+  "vydani_zdarma": 8,
+  "placenych_vydani": 1058,
+  "cena_min": 99.0,
+  "cena_kvartil1": 399.0,
+  "cena_median": 999.0,
+  "cena_kvartil3": 2190.0,
+  "hodnoceni_celkem": 268,
+  "del_s_hodnocenim": 20
+}

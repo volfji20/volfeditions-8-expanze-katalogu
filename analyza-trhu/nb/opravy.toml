@@ -1,0 +1,177 @@
+# Ruční opravy stažených zdrojů NB (opravy_zdroju.py). Začátek/konec = první/poslední věta díla;
+# vše před/za tím jsou titulní listy, reklamy nakladatele, moderní úvody a poznámky (chráněné), recenze, errata.
+
+[hamsun-redaktor-lynge]
+zacatek = "To Herrer kommer ud fra et Hus"
+
+[hamsun-ny-jord]
+nahradit = [["Eti fin, gylden Metalrand", "En fin, gylden Metalrand"]]
+konec = "Saa gik de hjem."
+
+[hamsun-siesta]
+nazvy_poradi = {"0" = "Dronningen av Saba – I"}
+nahradit = [["Ja, avveien med dig, slip mig forbi. JULEGILDE Han", "Ja, avveien med dig, slip mig forbi. Han"], ["Sled til Sted og JULEGILDE en av", "Sted til Sted og en av"], [" RINGEN Hun ropte", " Hun ropte"]]
+vlozit_nadpis = [["I J I JULEGILDE ", "Julegilde"], ["RINGEN ", "Ringen"]]
+konec = "kjøre ut i Byen — til en Læge ...."
+
+[hamsun-victoria]
+zacatek = "Møllerens sønn gikk og tenkte."
+konec = "Farvel, min elskede ..."
+
+[hamsun-i-aeventyrland]
+konec = "Ti jeg har drukket af Floden Kur."
+
+[hamsun-kratskog]
+vyhodit = ["Af Knut Hamsun"]
+
+[hamsun-stridende-liv]
+nahradit = [["Knut Hamsun. / Jeg var Sporvognskonduktør", "Jeg var Sporvognskonduktør"]]
+smazat_odstavce = ["Knut Hamsun."]
+nazvy_poradi = {"0" = "Paa Blaamandsø – I", "8" = "Vagabonds Dage – I", "9" = "II", "10" = "III", "11" = "IV", "12" = "V", "13" = "VI", "14" = "VII", "15" = "VIII", "16" = "IX"}
+zacatek = "Udværene er mange Øer"
+konec = "havde Raad til at holde."
+
+[hamsun-under-hoststjaernen]
+zacatek = "Sjøen lå speilblank igår"
+konec = "jeg reiser atter ut på en ø."
+
+[hamsun-en-vandrer-spiller-med-sordin]
+zacatek = "Det blir visst meget Bær iaar."
+konec = "det er det samme hvor jeg er."
+
+[hamsun-segelfoss-by]
+konec = "Og ret i sør spiller svanerne"
+konec_doplnit = "."
+
+[hamsun-markens-grode]
+konec = "Så kommer kvælden."
+
+[hamsun-siste-kapitel]
+konec = "saa jordisk optat. Vi kalder det saa her"
+konec_doplnit = "."
+
+[hamsun-august]
+nahradit = [["T Polden utvikler sig.", "Polden utvikler sig."]]
+
+[hamsun-men-livet-lever]
+zacatek = "Tredje slektled råder nu"
+konec = "står det i visen om August."
+
+[hamsun-ringen-sluttet]
+konec = "indom Fotograf Smith og betalt ham."
+
+[hamsun-paa-gjengrodde-stier]
+nazvy = {"Paa gjengrodde stier" = "I", "1" = "II"}
+konec = "Det er et gode å ha gangsyn mange år fremover. St. Hans 1948"
+
+[undset-fru-marta-oulie]
+konec = "jeg vil se hvordan det ser ud"
+konec_doplnit = "»"
+
+[undset-den-lykkelige-alder]
+konec = "Videnskabsmænd siger, at en drøm varer høist tre minutter."
+
+[undset-fortaellingen-om-viga-ljot-og-vigdis]
+nahradit = [["Teterlide Glumssønhed en mand fra Østf) ordene paa Island.", "Veterlide Glumssøn het en mand fra Østfjordene paa Island."]]
+konec = "Vigdis slåp da hesten, og Ulvar red bort"
+konec_doplnit = "."
+
+[undset-vaaren]
+konec = "«Ja saa er vi hjemme da —.»"
+
+[undset-fortaellinger-om-kong-artur-og-ridderne-av-det-runde-bord]
+sloucit = [7]
+konec = "forandres aldeles intet i alle dage."
+
+[undset-de-kloge-jomfruer]
+nazvy_poradi = {"0" = "I"}
+zacatek = "Gaten som jeg forteller om"
+
+[undset-olav-audunsson-i-hestviken]
+konec = "at møte natten og søvnløsheten."
+
+[undset-olav-audunsson-og-hans-born]
+smazat_odstavce = ["ØDEMARKEN"]
+nazvy_poradi = {"6" = "I ødemarken – I", "7" = "II", "8" = "III", "9" = "IV", "10" = "V", "11" = "VI", "12" = "VII"}
+konec = "utåndet Eirik i sine brødres armer."
+nazvy = {"Iv Hevnersønnen – I" = "Hevnersønnen – I"}
+
+[undset-den-braendende-busk]
+konec = "for at finde det næste nummer paa programmet."
+
+[undset-ida-elisabeth]
+bez_zahlavi = true
+nahradit = [["Tdet Ida Elisabeth gik", "Idet Ida Elisabeth gik"], ["Tænk det, Ida Elisabeth 1 Du", "Tænk det, Ida Elisabeth! Du"], ["«Ida Elisabeth 1»", "«Ida Elisabeth!»"], ["«Nei.» Ida Elisabeth 10. «Det", "«Nei.» «Det"]]
+
+[undset-den-trofaste-hustru]
+konec = "saa maa det jamen være skjønt at ha noen en kan takke. —"
+
+[undset-madame-dorthea]
+konec = "stengende nattens mørke ute med mørket under teppet."
+
+[nansen-paa-ski-over-gronland]
+konec = "Maatte de ikke lade længe vente paa sig!"
+
+[amundsen-mitt-liv-som-polarforsker]
+konec = "under førergondolen da vi forlot Rom."
+
+[aanrud-solve-solfeng]
+konec = "Gyldne solflekker drysset ned over dem gjennem tuntræets løy"
+nahradit = [["gjennem tuntræets løy", "gjennem tuntræets løv."]]
+
+[asbjornsen-norske-huldre-eventyr-og-folkesagn]
+vyhodit = ["FORORD", "OPLYSNINGER", "Huldre-lokk", "1"]
+
+[frich-de-knyttede-naever]
+ponechat_kapitoly = [0, 9]
+konec = "De skibbrudne sjæles bøn for almagtens trone."
+
+[garborg-traette-maend]
+zacatek = "«Venner er en daarlig Race."
+konec = "Den klang mig som fra Helvede."
+
+[andersen-i-cancelliraadens-dage]
+zacatek = "Det var i slutningen af forrige"
+
+[bjornson-synnove-solbakken]
+nahradit = [["len stor dal kan der være", "I en stor dal kan der være"]]
+
+[bjornson-arne]
+konec = "for en tyve åi siden,” sagde han."
+nahradit = [["for en tyve åi siden,” sagde han.", "for en tyve år siden,” sagde han."]]
+
+[bjornson-en-glad-gut]
+konec = "Her ender Fortællingen om en glad Gut."
+
+[kielland-garman-worse]
+zacatek = "Intet er så rummelig som havet"
+konec = "som smakte ham fortreffelig."
+
+[skram-constance-ring]
+nahradit = [["T Ping havde været gift", "Ring havde været gift"]]
+
+[krohg-albertine]
+nahradit = [["Iv det.ille,- lave Vinduet med de mange Ruderne i var", "Over det lille, lave Vinduet med de mange Ruderne var"]]
+
+[jaeger-fra-kristiania-bohemen]
+konec = "og raadner under blomsterdækket."
+
+
+[hamsun-pan]
+nazvy_poradi = {"37" = "Glahns død – I"}
+
+[hamsun-konerne-ved-vandposten]
+vyhodit = ["Konerne Ved Vandposten"]
+
+[undset-fattige-skjaebner]
+vlozit_nadpis = [["SIMONSEN 2 - F. Skj ", "Simonsen"], ["NIKKEDUKKEN ", "Nikkedukken"]]
+
+[hamsun-svaermere]
+# poslední strana 1972 je v OCR rozházená; doplněno podle 1. vydání 1904 v pravopisu zdroje
+nahradit = [["men det er umulig for mig Jaja, svarte", "men det er umulig for mig. Jaja, svarte"], ["motta Ove Rolandsens 61bud eftersom det atter ikke var alvorlig ment. Awent brev. Elise Mack. i dansen igjen. Er det så hjem klokken tolv? spurte hun Rolandsen. med Dem ind til fabriken. Jeg har et ærend", "motta Ove Rolandsens tilbud eftersom det atter ikke var alvorlig ment. Avvent brev. Elise Mack."]]
+vlozit_odstavce = [["Avvent brev. Elise Mack.", ["Så gik hun hjem og deltok i dansen igjen. Er det så at De reiser hjem klokken tolv? spurte hun Rolandsen. Ja.", "Jeg reiser med Dem ind til fabriken. Jeg har et ærend der.", "Og hun strøk ham atter over hånden."]]]
+
+[lie-familien-paa-gilje]
+# vydání 1972 přišlo o poslední strany; závěr doplněn z vydání 1956 (nb.no 548f8c42…)
+nahradit = [["om han hadde nådd", "om han hadde nådd hva han burde nådd i livet om det hadde budt ham, hva det skulle ... og han seiv hadde vært som han skulle . . ."]]
+vlozit_odstavce = [["han seiv hadde vært som han skulle . . .", ["Han stod der bedøvet som i en svimmel rus ... og tok så avsted med lange skritt bortover, da han hørte barna kom ut i gangdøren. Føttene bar ham uten at han kjente det Nu var han langt nede i Giljebakkene, og måneskjæret begynte å lyse oppover åsen. Han skyndte bare på; hans blod var i opprør, han så, — nesten talte til henne . . .", "Der kom en slede diltende bak ham med mattede dombjeller av frosten.", "Det var gamle Rist, som satt og duppet i pelsen, medtatt av hva han hadde nydt på Gilje. «Skal De over sjøen, Grip, så stå bak på!» hilste han efter litt anskuen.", "«Jeg skal si Dem, kunne De la være å drikke,» begynte han å formane . . .", ".. . Foran lampen sådan . . . gikk det i Grips tanker . . . Der løftet hun melkekuppelen langsomt nedover glasset, og det kom et skjær over den fine munn og hake ... den mørke, tettsluttende kjole ... og pannen, mens hun bøyde det prektige hode . . . hun så opp — like hen i vinduet . . .", ". . . «Og når man bare vil prøve å stå imot . . . med det samme raptusen kommer. . . som er det samme som den lebendige satanas» . . . Grip orket ikke å høre mere, og koldt var det å stå på over sjøen.", "Han sprang av og lot gamle Rist fortsette sine taler i den tanke at han stod bak ham. Det var en kold sno der ute på isen Han så en stund sin egen skygge med hendene i frakkelommene fare avsted, mens månen seilte mellom skyene . . . lampen lyste så varmt på hennes ansikt . . .", "Tre dager efter om aftenen stod Inger-Johanna i vinduet og så ut. Brystet gikk i svær bevegelse . . . Grip var død av lungebetennelse nede i Løvvikgårdene. Hun hadde vært der nede og pleiet ham til nu hun var kommet hjem talt med ham, hørt seg leve i hans voldsomme fantasier og fått hans siste bevisste blikk, før det sloktes. Månen stod så klar og kold på himmelen. Hele landskapet med fjellene og alle de store, rene former skinte magisk hvitt i frosten . . . hvitt som mellom høyfjellsfonnene . . ."]]]

@@ -1,0 +1,31 @@
+[jurcic-jurij-kozjak]
+nazvy = {"Trinjasto poglavje." = "Trinajsto poglavje."}
+
+[cankar-martin-kacur]
+nahradit = [["nasmehnii", "nasmehnil"], ["premišljeva!,", "premišljeval,"], ["za smehljal", "zasmehljal"], ["temno neho", "temno nebo"]]
+
+[cankar-hisa-marije-pomocnice]
+nahradit = [["tdre koščene", "trde koščene"]]
+
+[cankar-podobe-iz-sanj]
+nazvy_poradi = {"0" = "Uvod"}
+
+[tavcar-cvetje-v-jeseni]
+nazvy_poradi = {"0" = "Uvod"}
+nahradit = [["pojebno", "posebno"], ["izlijetn", "izlijem"], ["karnenite", "kamenite"], [" seoi ", " se oi "]]
+
+[tavcar-visoska-kronika]
+nahradit = [["velik.o", "veliko"], ["PlSMV", "PISMU"]]
+
+[kersnik-jara-gospoda]
+nahradit = [["«zarotil", "« zarotil"]]
+
+[voranc-doberdob]
+nahradit = [["odtprla", "odprla"], ["dlelitev", "delitev"], ["paradhih", "paradah"], ["Zdlaj", "Zdaj"], ["judenburškib", "judenburških"], ["armadte", "armade"], ["vidleti", "videti"], ["odi vboda", "od vboda"], ["In a drugem", "Na drugem"], ["vzdržal.Bil", "vzdržal. Bil"], [" dla ", " da "]]
+
+[voranc-samorastniki]
+nahradit = [["1875.leta", "1875. leta"]]
+
+[kveder-njeno-zivljenje]
+nazvy = {"XVlI." = "XVII."}
+nahradit = [["jejecljal", "jecljal"]]

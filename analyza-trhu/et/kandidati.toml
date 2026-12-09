@@ -1,0 +1,83 @@
+# ET test: Vikitekstid (et.wikisource)
+
+[[dilo]]
+autor = "Eduard Vilde"
+nazev = "Mahtra sõda"
+rok = 1902
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://et.wikisource.org/wiki/Mahtra_s%C3%B5da"
+
+[[dilo]]
+autor = "Eduard Vilde"
+nazev = "Prohvet Maltsvet"
+vynechat = "Vikitekstid: jen útržek"
+rok = 1908
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://et.wikisource.org/wiki/Prohvet_Maltsvet"
+
+[[dilo]]
+autor = "Eduard Vilde"
+nazev = "Mäeküla piimamees"
+rok = 1916
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://et.wikisource.org/wiki/M%C3%A4ek%C3%BCla_piimamees"
+
+[[dilo]]
+autor = "Eduard Vilde"
+nazev = "Külmale maale"
+rok = 1896
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://et.wikisource.org/wiki/K%C3%BClmale_maale"
+
+[[dilo]]
+autor = "Eduard Vilde"
+nazev = "Pisuhänd"
+rok = 1913
+zanr = "drama"
+skupina = "A"
+slova = 40000
+zdroj = "https://et.wikisource.org/wiki/Pisuh%C3%A4nd"
+
+[[dilo]]
+autor = "Friedrich Reinhold Kreutzwald"
+nazev = "Eesti rahva ennemuistsed jutud"
+rok = 1866
+zanr = "eventyr"
+skupina = "A"
+slova = 40000
+zdroj = "https://et.wikisource.org/wiki/Eesti_rahva_ennemuistsed_jutud"
+
+[[dilo]]
+autor = "Eduard Bornhöhe"
+nazev = "Tasuja"
+rok = 1880
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://et.wikisource.org/wiki/Tasuja"
+
+[[dilo]]
+autor = "Eduard Bornhöhe"
+nazev = "Vürst Gabriel ehk Pirita kloostri viimsed päevad"
+rok = 1893
+zanr = "roman"
+skupina = "A"
+slova = 40000
+zdroj = "https://et.wikisource.org/wiki/V%C3%BCrst_Gabriel_ehk_Pirita_kloostri_viimsed_p%C3%A4evad"
+
+[[dilo]]
+autor = "Juhan Jaik"
+nazev = "Võrumaa jutud"
+rok = 1924
+zanr = "noveller"
+skupina = "A"
+slova = 40000
+zdroj = "https://et.wikisource.org/wiki/V%C3%B5rumaa_jutud"

@@ -1,0 +1,30 @@
+# LT test: lt.wikisource, jen díla bez levné konkurence
+
+[[dilo]]
+autor = "Lazdynų Pelėda"
+nazev = "Apsakymai"
+vynechat = "pseudonym dvou sester; Marija Lastauskienė †1957 → společné dílo chráněné do 2027"
+rok = 1910
+zanr = "noveller"
+skupina = "A"
+slova = 40000
+zdroj = "wsmulti:lt:Vienas iš daugelio|Iš sodietės atsiminimų|Kaip toj pasakoj|Pasitraukė|Paša|Parodė|Visam amžiui|Vienas už visus|Valanda|Atbudimas"
+
+[[dilo]]
+autor = "Šatrijos Ragana"
+nazev = "Vincas Stonis ir kitos apysakos"
+rok = 1906
+zanr = "noveller"
+skupina = "A"
+slova = 40000
+zdroj = "wsmulti:lt:Vincas Stonis|Į šviesą|Iš daktaro pasakojimų|Sulaukė|Rudens dieną"
+
+[[dilo]]
+autor = "Vincas Kudirka"
+nazev = "Viršininkai ir kitos satyros"
+vynechat = "svazek z poloviny překlad (Mickiewicz) a antisemitská báseň – zavádějící produkt"
+rok = 1895
+zanr = "noveller"
+skupina = "A"
+slova = 40000
+zdroj = "wsmulti:lt:Viršininkai|Lietuvos tilto atsiminimai|Dėl ko žydai nevalgo kiaulienos?|Labora!|Vaidilos apysaka"

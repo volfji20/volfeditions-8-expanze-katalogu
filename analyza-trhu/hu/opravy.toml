@@ -1,0 +1,103 @@
+# Ruční opravy zdrojů HU (opravy_zdroju.py; výchozí pravidla HU viz main()).
+
+[gardonyi-a-lathatatlan-ember]
+nazvy_poradi = {"0" = "Előszó, amely utószónak is olvasható"}
+nahradit_vzor = [['\s*\* Zéta \(dzéta\).*$', ''], ['Zétának\*', 'Zétának']]
+
+[gardonyi-hosszuhaju-veszedelem]
+rozdelit_vzor = '^(AZ|A) [A-ZÁÉÍÓÖŐÚÜŰ]+ AGGLEGÉNY ELBESZÉLÉSE'
+nazvy_poradi = {"0" = "Bevezetés"}
+
+[krudy-a-podolini-kisertet]
+rozdelit_vzor = '^\w+ fejezet [A-ZÁÉÍÓÖŐÚÜŰ]'
+nazvy_poradi = {"0" = "Valami előszó-féle"}
+
+[mikszath-a-noszty-fiu-esete-toth-marival]
+# kapitoly I–III jsou cizí úvodní esej z vydání PG
+ponechat_kapitoly = [3, 999]
+
+[kemeny-zord-ido]
+# první kapitola = esej Rákosi Jenő o Keményovi (ne dílo)
+ponechat_kapitoly = [1, 999]
+
+[babits-a-golyakalifa]
+# poslední kapitola = editorský slovníček cizích výrazů
+ponechat_kapitoly = [0, -1]
+
+[jokai-fekete-gyemantok]
+vyhodit = ["Fekete gyémántok"]
+
+[jokai-a-koszivu-ember-fiai]
+vyhodit = ["I. KÖTET."]
+
+[herczeg-a-gyurkovics-lanyok]
+smazat_vzor = ['SINGER ÉS WOLFNER', '^BUDAPEST, 1910', 'Huszonhatodik ezer', 'Minden jogot fenntartunk', 'BUDAPESTI HIRLAP NYOMDÁJA']
+
+[eotvos-a-karthauzi]
+# MEK zip má dobré kapitoly; 1. kapitola „I. KÖTET“ = rámcový úvod Bevezetés
+rozdelit_verzalky = false
+nazvy_poradi = {"0" = "Bevezetés"}
+smazat_odstavce = ["Bevezetés"]
+
+[eotvos-a-falu-jegyzoje]
+# JEGYZET = poznámka pozdějšího vydavatele; BÁRÓ EÖTVÖS JÓZSEF = editorská esej k 2. svazku
+vyhodit = ["JEGYZET.", "BÁRÓ EÖTVÖS JÓZSEF.1)"]
+
+[gardonyi-ida-regenye]
+nazvy_poradi = {"0" = "BEVEZETÉS"}
+sloucit_nazvy = ["Ó PÉTER", "VÁROSI KÖZFÜRDŐ", "NAPLÓ"]
+
+[kosztolanyi-pacsirta]
+sloucit_nazvy = ["A GÉSÁK", "ÉNEKES JÁTÉK"]
+
+[kosztolanyi-edes-anna]
+sloucit_nazvy = ["PATIKÁRIUS"]
+
+[gardonyi-egri-csillagok]
+smazat_vzor = ['Dr\. Gárdonyi József közölte', 'A kézirat itt megszakad']
+
+[krudy-szindbad-ifjusaga]
+nazvy_poradi = {"13" = "EGY RÉGI DÉLIBÁB – I."}
+
+[kosztolanyi-nero-a-veres-kolto]
+# 1. kapitola = dopis Thomase Manna v maďarském překladu neznámého překladatele → pryč
+ponechat_kapitoly = [1, 999]
+
+# ROZŠÍŘENÍ (3. 12. 2026)
+[moricz-forr-a-bor]
+# 2 kapitoly obsahu pryč; „ELSŐ FEJEZET amelyben …“ jsou nadpisy kapitol s obsahem, oddíly 1, 2, … pod nimi
+ponechat_kapitoly = [2, 999]
+vzor_nadpisu_odstavce = '^((?:ELSŐ|MÁSODIK|HARMADIK|NEGYEDIK|ÖTÖDIK|HATODIK|HETEDIK|NYOLCADIK|KILENCEDIK|TIZEDIK) FEJEZET)\b'
+
+[mikszath-a-ven-gazember]
+smazat_odstavce = ["MINDEN JOG FENNTARTVA", "Pallas részvénytársaság nyomdája, Budapesten."]
+
+[moricz-magyarok]
+# poslední povídka A végvacsora bez nadpisu (kap. 13–14 „I.“, „II.“)
+nazvy_poradi = {"15" = "A VÉGVACSORA – I."}
+
+[jokai-sarga-rozsa]
+# moderní poznámky MEK na konci (1 Sorozók … 29 …) pryč
+konec = "Talán soha nem is látta őt többet."
+
+[jokai-frater-gyorgy]
+nazvy = {"I. FEJEZET. FÉNYES BUDA VÁRA!" = "ELSŐ RÉSZ – I. FEJEZET. FÉNYES BUDA VÁRA!", "I. FEJEZET. AZ ELSŐ BANKÓ." = "MÁSODIK RÉSZ – I. FEJEZET. AZ ELSŐ BANKÓ."}
+
+[gardonyi-poholyek]
+# za koncem románu (XI.) 4 povídky, nadpisy jsou odstavce
+nadpis_odstavce = ["Pöhöly Zsófi.", "A bányász.", "Hol hálunk meg?", "A tej."]
+
+[gardonyi-leanynezoben]
+smazat_odstavce = ["Gárdonyi Géza", "Leánynézőben"]
+
+[gardonyi-figurak]
+smazat_odstavce = ["IRTA", "MIKSZÁTH KÁLMÁN."]
+
+[jokai-tegy-jot]
+smazat_odstavce = ["Kukuruzring", "Buddha neve"]
+
+[jokai-nepvilag]
+smazat_odstavce = ["ELBESZÉLÉSEK", "IRTA", "JÓKAI MÓR", "A FRANKLIN-TÁRSULAT TULAJDONA", "BUDAPEST", "RÉVAI TESTVÉREK KIADÁSA"]
+
+[jokai-milyenek-a-nok]
+smazat_odstavce = ["ELBESZÉLÉSEK."]

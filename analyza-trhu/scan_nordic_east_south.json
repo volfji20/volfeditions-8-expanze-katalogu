@@ -1,0 +1,2618 @@
+{
+  "group": "nordic_east_south",
+  "description": "Nordic & East/South Europe (DK, SE, NO, FI, RO, EL)",
+  "timestamp": "2026-12-01T16:16:47Z",
+  "eur_rates": {
+    "USD": 0.92,
+    "EUR": 1.0,
+    "CHF": 1.06,
+    "GBP": 1.18,
+    "DKK": 0.134,
+    "SEK": 0.088,
+    "NOK": 0.085,
+    "PLN": 0.235,
+    "HUF": 0.0025,
+    "RON": 0.2,
+    "MXN": 0.048,
+    "BRL": 0.165,
+    "JPY": 0.0061,
+    "BGN": 0.51
+  },
+  "summary": [
+    {
+      "code": "da_dk",
+      "country": "DK",
+      "lang": "da",
+      "name": "Danish (DK)",
+      "avg_editions_per_title": 5.9,
+      "titles_with_free": 1,
+      "free_block_pct": 10.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 5.23,
+      "paid_q25_eur": 2.01,
+      "paid_q75_eur": 9.25,
+      "paid_median_local": 39.0,
+      "currency": "DKK",
+      "total_ratings_sum": 9,
+      "avg_ratings_per_title": 0.9,
+      "paid_ratings_sum": 9
+    },
+    {
+      "code": "sv_se",
+      "country": "SE",
+      "lang": "sv",
+      "name": "Swedish (SE)",
+      "avg_editions_per_title": 14.0,
+      "titles_with_free": 8,
+      "free_block_pct": 80.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 4.84,
+      "paid_q25_eur": 2.2,
+      "paid_q75_eur": 9.24,
+      "paid_median_local": 55.0,
+      "currency": "SEK",
+      "total_ratings_sum": 632,
+      "avg_ratings_per_title": 63.2,
+      "paid_ratings_sum": 0
+    },
+    {
+      "code": "nb_no",
+      "country": "NO",
+      "lang": "nb",
+      "name": "Norwegian (NO)",
+      "avg_editions_per_title": 8.9,
+      "titles_with_free": 2,
+      "free_block_pct": 20.0,
+      "titles_with_zero_editions": 2,
+      "paid_median_eur": 3.32,
+      "paid_q25_eur": 1.49,
+      "paid_q75_eur": 6.72,
+      "paid_median_local": 39.0,
+      "currency": "NOK",
+      "total_ratings_sum": 6,
+      "avg_ratings_per_title": 0.6,
+      "paid_ratings_sum": 6
+    },
+    {
+      "code": "fi_fi",
+      "country": "FI",
+      "lang": "fi",
+      "name": "Finnish (FI)",
+      "avg_editions_per_title": 3.5,
+      "titles_with_free": 3,
+      "free_block_pct": 30.0,
+      "titles_with_zero_editions": 1,
+      "paid_median_eur": 4.74,
+      "paid_q25_eur": 1.99,
+      "paid_q75_eur": 5.49,
+      "paid_median_local": 4.74,
+      "currency": "EUR",
+      "total_ratings_sum": 16,
+      "avg_ratings_per_title": 1.6,
+      "paid_ratings_sum": 0
+    },
+    {
+      "code": "ro_ro",
+      "country": "RO",
+      "lang": "ro",
+      "name": "Romanian (RO - native classics)",
+      "avg_editions_per_title": 1.6,
+      "titles_with_free": 1,
+      "free_block_pct": 10.0,
+      "titles_with_zero_editions": 6,
+      "paid_median_eur": 3.0,
+      "paid_q25_eur": 2.0,
+      "paid_q75_eur": 6.3,
+      "paid_median_local": 14.99,
+      "currency": "RON",
+      "total_ratings_sum": 95,
+      "avg_ratings_per_title": 9.5,
+      "paid_ratings_sum": 8
+    },
+    {
+      "code": "el_gr",
+      "country": "GR",
+      "lang": "el",
+      "name": "Greek (GR/CY - native classics)",
+      "avg_editions_per_title": 0.0,
+      "titles_with_free": 0,
+      "free_block_pct": 0.0,
+      "titles_with_zero_editions": 10,
+      "paid_median_eur": 0.0,
+      "paid_q25_eur": 0.0,
+      "paid_q75_eur": 0.0,
+      "paid_median_local": 0.0,
+      "currency": "EUR",
+      "total_ratings_sum": 0,
+      "avg_ratings_per_title": 0.0,
+      "paid_ratings_sum": 0
+    }
+  ],
+  "markets": [
+    {
+      "code": "da_dk",
+      "country": "DK",
+      "lang": "da",
+      "name": "Danish (DK)",
+      "avg_editions_per_title": 5.9,
+      "titles_with_free": 1,
+      "free_block_pct": 10.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 5.23,
+      "paid_q25_eur": 2.01,
+      "paid_q75_eur": 9.25,
+      "paid_median_local": 39.0,
+      "currency": "DKK",
+      "total_ratings_sum": 9,
+      "avg_ratings_per_title": 0.9,
+      "paid_ratings_sum": 9,
+      "paid_editions_count": 58,
+      "works": [
+        {
+          "author": "J. P. Jacobsen",
+          "title": "Fru Marie Grubbe",
+          "raw_results": 20,
+          "matched_editions": 8,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            0.54,
+            1.07,
+            1.61,
+            2.01,
+            5.63,
+            6.57,
+            10.59,
+            10.59
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1354906056,
+              "trackName": "Fru Marie Grubbe",
+              "artistName": "J.P. Jacobsen",
+              "price": 49.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1319248802,
+              "trackName": "Fru Marie Grubbe",
+              "artistName": "J.P. Jacobsen",
+              "price": 79.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1230022261,
+              "trackName": "Fru Marie Grubbe",
+              "artistName": "J.P. Jacobsen",
+              "price": 79.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6463042955,
+              "trackName": "Fru Marie Grubbe",
+              "artistName": "Jens Peter Jacobsen",
+              "price": 8.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6469350000,
+              "trackName": "Fru Marie Grubbe",
+              "artistName": "J. P. Jacobsen",
+              "price": 42.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "J. P. Jacobsen",
+          "title": "Niels Lyhne",
+          "raw_results": 43,
+          "matched_editions": 24,
+          "has_free": true,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            0.54,
+            1.07,
+            1.07,
+            1.07,
+            1.07,
+            1.07,
+            1.07,
+            2.01,
+            2.01,
+            2.01,
+            2.95,
+            2.95,
+            2.95,
+            3.89,
+            3.89,
+            4.69,
+            5.23,
+            6.57,
+            6.57,
+            10.05,
+            10.59,
+            11.39,
+            32.03
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1354912662,
+              "trackName": "Niels Lyhne",
+              "artistName": "J.P. Jacobsen",
+              "price": 49.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 925984105,
+              "trackName": "Niels Lyhne",
+              "artistName": "Jens Peter Jacobsen, Tiina Nunnally & Eric Johannesson",
+              "price": 79.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1163994857,
+              "trackName": "Niels Lyhne",
+              "artistName": "Jens Peter Jacobsen & Mathilde Mann",
+              "price": 4.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6463042612,
+              "trackName": "Niels Lyhne",
+              "artistName": "Jens Peter Jacobsen",
+              "price": 8.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1543718346,
+              "trackName": "Niels Lyhne",
+              "artistName": "Jens Peter Jacobsen",
+              "price": 22.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Henrik Pontoppidan",
+          "title": "Lykke-Per",
+          "raw_results": 8,
+          "matched_editions": 4,
+          "has_free": false,
+          "total_ratings": 9,
+          "paid_ratings": 9,
+          "paid_prices_eur": [
+            3.35,
+            3.89,
+            5.63,
+            11.39
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1071827308,
+              "trackName": "Lykke-Per",
+              "artistName": "Henrik Pontoppidan",
+              "price": 29.0,
+              "currency": "DKK",
+              "userRatingCount": 9
+            },
+            {
+              "trackId": 890888420,
+              "trackName": "Lykke-Per",
+              "artistName": "Henrik Pontoppidan",
+              "price": 85.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1451945210,
+              "trackName": "Lykke-Per",
+              "artistName": "Henrik Pontoppidan & Poul Erik Kristensen",
+              "price": 25.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6742666394,
+              "trackName": "Lykke-Per. Første Del",
+              "artistName": "Henrik Pontoppidan",
+              "price": 42.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Steen Steensen Blicher",
+          "title": "Præsten i Vejlby",
+          "raw_results": 7,
+          "matched_editions": 2,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            5.23,
+            18.63
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1384372653,
+              "trackName": "Præsten i Vejlby",
+              "artistName": "Steen Steensen Blicher",
+              "price": 39.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6756572955,
+              "trackName": "Præsten i Vejlby og andre noveller",
+              "artistName": "Steen Steensen Blicher",
+              "price": 139.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Søren Kierkegaard",
+          "title": "Frygt og Bæven",
+          "raw_results": 4,
+          "matched_editions": 1,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            9.25
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1413170131,
+              "trackName": "Frygt og bæven",
+              "artistName": "Søren Kierkegaard",
+              "price": 69.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Søren Kierkegaard",
+          "title": "Forførerens Dagbog",
+          "raw_results": 7,
+          "matched_editions": 3,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            3.89,
+            9.25,
+            9.25
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1282964089,
+              "trackName": "Forførerens dagbog",
+              "artistName": "Søren Kierkegaard",
+              "price": 69.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1477609627,
+              "trackName": "Forførerens Dagbog",
+              "artistName": "Søren Kierkegaard",
+              "price": 29.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6825567004,
+              "trackName": "Forførerens dagbog. Et kanonværk",
+              "artistName": "Søren Kierkegaard",
+              "price": 69.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Herman Bang",
+          "title": "Ved Vejen",
+          "raw_results": 28,
+          "matched_editions": 6,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            1.61,
+            2.01,
+            2.95,
+            5.63,
+            6.57,
+            10.59
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1330777940,
+              "trackName": "Ved Vejen",
+              "artistName": "Herman Bang",
+              "price": 22.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1081845726,
+              "trackName": "Ved Vejen",
+              "artistName": "Herman Bang",
+              "price": 49.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6761692783,
+              "trackName": "Ved Vejen",
+              "artistName": "Herman Bang",
+              "price": 12.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6762022041,
+              "trackName": "Ved Vejen",
+              "artistName": "Herman Bang",
+              "price": 15.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6741672387,
+              "trackName": "Ved Vejen",
+              "artistName": "Herman Bang",
+              "price": 42.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Ludvig Holberg",
+          "title": "Jeppe på Bjerget",
+          "raw_results": 12,
+          "matched_editions": 3,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            9.25,
+            9.25,
+            9.25
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1129245335,
+              "trackName": "Jeppe på bjerget",
+              "artistName": "Ludvig Holberg",
+              "price": 69.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1264521792,
+              "trackName": "Jeppe på Bjerget og tre andre komedier",
+              "artistName": "Ludvig Holberg",
+              "price": 69.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1450631430,
+              "trackName": "Retten til Holberg. Striden om tilladelse til at opføre Jeppe på Bjerget på Casino",
+              "artistName": "Elin Rask",
+              "price": 69.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Amalie Skram",
+          "title": "Constance Ring",
+          "raw_results": 6,
+          "matched_editions": 4,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            2.01,
+            6.57,
+            10.59,
+            18.63
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1181416411,
+              "trackName": "Constance Ring",
+              "artistName": "Amalie Skram",
+              "price": 49.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6797676899,
+              "trackName": "Constance Ring",
+              "artistName": "Amalie Skram",
+              "price": 79.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6737412722,
+              "trackName": "Constance Ring",
+              "artistName": "Amalie Skram",
+              "price": 139.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6502456070,
+              "trackName": "Constance Ring (Kommentert)",
+              "artistName": "Amalie Skram & e-artnow",
+              "price": 15.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Johannes V. Jensen",
+          "title": "Kongens Fald",
+          "raw_results": 14,
+          "matched_editions": 4,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            3.89,
+            5.63,
+            6.57,
+            11.39
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1098173036,
+              "trackName": "Kongens Fald",
+              "artistName": "Johannes V. Jensen",
+              "price": 49.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1062851170,
+              "trackName": "Kongens Fald",
+              "artistName": "Johannes V. Jensen",
+              "price": 85.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1481324908,
+              "trackName": "Kongens Fald",
+              "artistName": "Johannes V. Jensen",
+              "price": 29.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6449382798,
+              "trackName": "Kongens Fald",
+              "artistName": "Johannes V. Jensen",
+              "price": 42.0,
+              "currency": "DKK",
+              "userRatingCount": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "sv_se",
+      "country": "SE",
+      "lang": "sv",
+      "name": "Swedish (SE)",
+      "avg_editions_per_title": 14.0,
+      "titles_with_free": 8,
+      "free_block_pct": 80.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 4.84,
+      "paid_q25_eur": 2.2,
+      "paid_q75_eur": 9.24,
+      "paid_median_local": 55.0,
+      "currency": "SEK",
+      "total_ratings_sum": 632,
+      "avg_ratings_per_title": 63.2,
+      "paid_ratings_sum": 0,
+      "paid_editions_count": 129,
+      "works": [
+        {
+          "author": "August Strindberg",
+          "title": "Röda rummet",
+          "raw_results": 28,
+          "matched_editions": 13,
+          "has_free": true,
+          "total_ratings": 21,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            1.67,
+            1.67,
+            2.2,
+            2.2,
+            3.08,
+            5.72,
+            5.72,
+            6.95,
+            8.71,
+            9.24,
+            10.47
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1063026742,
+              "trackName": "Röda rummet",
+              "artistName": "August Strindberg",
+              "price": 0.0,
+              "currency": "SEK",
+              "userRatingCount": 8
+            },
+            {
+              "trackId": 933796018,
+              "trackName": "Röda rummet",
+              "artistName": "August Strindberg",
+              "price": 0.0,
+              "currency": "SEK",
+              "userRatingCount": 13
+            },
+            {
+              "trackId": 1524234590,
+              "trackName": "Röda rummet",
+              "artistName": "August Strindberg",
+              "price": 119.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1564704726,
+              "trackName": "Röda rummet",
+              "artistName": "August Strindberg",
+              "price": 25.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1530925667,
+              "trackName": "Röda rummet",
+              "artistName": "August Strindberg",
+              "price": 65.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "August Strindberg",
+          "title": "Hemsöborna",
+          "raw_results": 24,
+          "matched_editions": 16,
+          "has_free": true,
+          "total_ratings": 183,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            1.32,
+            1.67,
+            1.67,
+            1.67,
+            1.67,
+            2.2,
+            2.2,
+            3.08,
+            5.72,
+            5.72,
+            6.07,
+            6.6,
+            6.6,
+            9.24,
+            10.47
+          ],
+          "sample_matches": [
+            {
+              "trackId": 511231212,
+              "trackName": "Hemsöborna",
+              "artistName": "August Strindberg",
+              "price": 0.0,
+              "currency": "SEK",
+              "userRatingCount": 183
+            },
+            {
+              "trackId": 698129509,
+              "trackName": "Hemsöborna",
+              "artistName": "August Strindberg",
+              "price": 105.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1564905464,
+              "trackName": "Hemsöborna",
+              "artistName": "August Strindberg",
+              "price": 25.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6462957287,
+              "trackName": "Hemsöborna",
+              "artistName": "August Strindberg",
+              "price": 15.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1617048447,
+              "trackName": "Hemsöborna",
+              "artistName": "August Strindberg",
+              "price": 35.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Selma Lagerlöf",
+          "title": "Gösta Berlings saga",
+          "raw_results": 60,
+          "matched_editions": 17,
+          "has_free": true,
+          "total_ratings": 29,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            0.79,
+            0.79,
+            1.32,
+            1.67,
+            2.55,
+            3.08,
+            5.19,
+            5.72,
+            8.71,
+            9.24,
+            11.0,
+            13.11,
+            13.99,
+            14.87,
+            18.39
+          ],
+          "sample_matches": [
+            {
+              "trackId": 933206724,
+              "trackName": "Gösta Berlings saga 1",
+              "artistName": "Selma Lagerlöf",
+              "price": 0.0,
+              "currency": "SEK",
+              "userRatingCount": 23
+            },
+            {
+              "trackId": 933215656,
+              "trackName": "Gösta Berlings saga 2",
+              "artistName": "Selma Lagerlöf",
+              "price": 0.0,
+              "currency": "SEK",
+              "userRatingCount": 6
+            },
+            {
+              "trackId": 1202431239,
+              "trackName": "Gösta Berlings saga",
+              "artistName": "Selma Lagerlöf",
+              "price": 99.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1514298332,
+              "trackName": "Gösta Berlings saga",
+              "artistName": "Selma Lagerlöf",
+              "price": 29.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 664634799,
+              "trackName": "Gösta Berlings saga",
+              "artistName": "Selma Lagerlöf",
+              "price": 105.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Selma Lagerlöf",
+          "title": "Jerusalem",
+          "raw_results": 60,
+          "matched_editions": 31,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            0.44,
+            0.79,
+            0.79,
+            0.79,
+            1.32,
+            1.32,
+            1.32,
+            1.67,
+            1.67,
+            1.67,
+            2.2,
+            2.2,
+            2.2,
+            2.2,
+            2.55,
+            2.55,
+            2.55,
+            3.08,
+            3.43,
+            3.96,
+            5.72,
+            5.72,
+            8.71,
+            9.24,
+            9.24,
+            9.24,
+            9.24,
+            11.0,
+            12.23,
+            14.87,
+            21.03
+          ],
+          "sample_matches": [
+            {
+              "trackId": 664633552,
+              "trackName": "Jerusalem",
+              "artistName": "Selma Lagerlöf",
+              "price": 105.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 908624789,
+              "trackName": "Jerusalem",
+              "artistName": "Selma Lagerlof & Velma Swanston Howard",
+              "price": 19.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 635812545,
+              "trackName": "Jerusalem",
+              "artistName": "Selma Lagerlöf",
+              "price": 9.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 570579639,
+              "trackName": "Jerusalem",
+              "artistName": "Selma Lagerlöf",
+              "price": 15.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 511253300,
+              "trackName": "Jerusalem",
+              "artistName": "Selma Lagerlöf",
+              "price": 105.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Hjalmar Söderberg",
+          "title": "Doktor Glas",
+          "raw_results": 60,
+          "matched_editions": 13,
+          "has_free": true,
+          "total_ratings": 72,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            1.32,
+            2.2,
+            2.2,
+            2.55,
+            4.31,
+            4.84,
+            6.07,
+            6.6,
+            9.24,
+            10.47,
+            11.35,
+            14.87
+          ],
+          "sample_matches": [
+            {
+              "trackId": 933230619,
+              "trackName": "Doktor Glas",
+              "artistName": "Hjalmar Söderberg",
+              "price": 0.0,
+              "currency": "SEK",
+              "userRatingCount": 72
+            },
+            {
+              "trackId": 916548780,
+              "trackName": "Doktor Glas",
+              "artistName": "Hjalmar Söderberg",
+              "price": 25.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1018616599,
+              "trackName": "Doktor Glas",
+              "artistName": "Hjalmar Söderberg",
+              "price": 29.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 661029755,
+              "trackName": "Doktor Glas",
+              "artistName": "Hjalmar Söderberg",
+              "price": 105.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6464709470,
+              "trackName": "Doktor Glas",
+              "artistName": "Hjalmar Söderberg",
+              "price": 15.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Hjalmar Söderberg",
+          "title": "Den allvarsamma leken",
+          "raw_results": 60,
+          "matched_editions": 6,
+          "has_free": true,
+          "total_ratings": 72,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            2.2,
+            2.55,
+            8.36,
+            9.24,
+            14.87
+          ],
+          "sample_matches": [
+            {
+              "trackId": 933813382,
+              "trackName": "Den Allvarsamma leken",
+              "artistName": "Hjalmar Söderberg",
+              "price": 0.0,
+              "currency": "SEK",
+              "userRatingCount": 72
+            },
+            {
+              "trackId": 1018616895,
+              "trackName": "Den allvarsamma leken",
+              "artistName": "Hjalmar Söderberg",
+              "price": 29.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 661034403,
+              "trackName": "Den allvarsamma leken",
+              "artistName": "Hjalmar Söderberg",
+              "price": 105.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1589762437,
+              "trackName": "Den allvarsamma leken",
+              "artistName": "Hjalmar Söderberg",
+              "price": 169.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1561448258,
+              "trackName": "Den allvarsamma leken",
+              "artistName": "Hjalmar Söderberg",
+              "price": 25.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Karin Boye",
+          "title": "Kallocain",
+          "raw_results": 60,
+          "matched_editions": 14,
+          "has_free": true,
+          "total_ratings": 162,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            2.2,
+            2.2,
+            2.55,
+            2.55,
+            3.08,
+            5.19,
+            5.72,
+            6.07,
+            6.6,
+            6.6,
+            9.24,
+            10.12,
+            14.87
+          ],
+          "sample_matches": [
+            {
+              "trackId": 933212440,
+              "trackName": "Kallocain",
+              "artistName": "Karin Boye",
+              "price": 0.0,
+              "currency": "SEK",
+              "userRatingCount": 162
+            },
+            {
+              "trackId": 1088596129,
+              "trackName": "Kallocain",
+              "artistName": "Karin Boye",
+              "price": 29.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 662061834,
+              "trackName": "Kallocain",
+              "artistName": "Karin Boye",
+              "price": 105.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1453464144,
+              "trackName": "Kallocain",
+              "artistName": "Karin Boye & David McDuff",
+              "price": 115.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6742362958,
+              "trackName": "Kallocain - Lättläst",
+              "artistName": "Karin Boye",
+              "price": 69.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Victoria Benedictsson",
+          "title": "Pengar",
+          "raw_results": 9,
+          "matched_editions": 3,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            2.55,
+            9.24,
+            14.87
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1088592930,
+              "trackName": "Pengar",
+              "artistName": "Victoria Benedictsson",
+              "price": 29.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 663803582,
+              "trackName": "Pengar",
+              "artistName": "Victoria Benedictsson",
+              "price": 105.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1563416738,
+              "trackName": "Pengar",
+              "artistName": "Victoria Benedictsson",
+              "price": 169.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Carl Jonas Love Almqvist",
+          "title": "Det går an",
+          "raw_results": 32,
+          "matched_editions": 13,
+          "has_free": true,
+          "total_ratings": 71,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            1.32,
+            1.67,
+            1.67,
+            2.55,
+            4.84,
+            5.72,
+            6.95,
+            8.71,
+            8.71,
+            9.24,
+            14.87
+          ],
+          "sample_matches": [
+            {
+              "trackId": 508686261,
+              "trackName": "Det går an",
+              "artistName": "Carl Jonas Love Almqvist",
+              "price": 0.0,
+              "currency": "SEK",
+              "userRatingCount": 64
+            },
+            {
+              "trackId": 932770082,
+              "trackName": "Det går an",
+              "artistName": "Carl Jonas Love Almqvist",
+              "price": 0.0,
+              "currency": "SEK",
+              "userRatingCount": 7
+            },
+            {
+              "trackId": 1088584364,
+              "trackName": "Det går an",
+              "artistName": "Carl Jonas Love Almqvist",
+              "price": 29.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1202431304,
+              "trackName": "Det går an",
+              "artistName": "Carl Jonas Love Almqvist",
+              "price": 99.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 663338673,
+              "trackName": "Det går an",
+              "artistName": "Carl Jonas Love Almqvist",
+              "price": 105.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Viktor Rydberg",
+          "title": "Singoalla",
+          "raw_results": 17,
+          "matched_editions": 14,
+          "has_free": true,
+          "total_ratings": 22,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            1.32,
+            1.67,
+            1.67,
+            2.2,
+            3.96,
+            4.31,
+            4.31,
+            5.72,
+            5.72,
+            5.72,
+            6.95,
+            9.24,
+            14.87
+          ],
+          "sample_matches": [
+            {
+              "trackId": 496782939,
+              "trackName": "Singoalla",
+              "artistName": "Viktor Rydberg",
+              "price": 0.0,
+              "currency": "SEK",
+              "userRatingCount": 22
+            },
+            {
+              "trackId": 6841304367,
+              "trackName": "Singoalla",
+              "artistName": "Viktor Rydberg",
+              "price": 15.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 663669257,
+              "trackName": "Singoalla",
+              "artistName": "Viktor Rydberg",
+              "price": 105.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 961564050,
+              "trackName": "Singoalla",
+              "artistName": "Viktor Rydberg",
+              "price": 49.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1531032073,
+              "trackName": "Singoalla",
+              "artistName": "Viktor Rydberg",
+              "price": 65.0,
+              "currency": "SEK",
+              "userRatingCount": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "nb_no",
+      "country": "NO",
+      "lang": "nb",
+      "name": "Norwegian (NO)",
+      "avg_editions_per_title": 8.9,
+      "titles_with_free": 2,
+      "free_block_pct": 20.0,
+      "titles_with_zero_editions": 2,
+      "paid_median_eur": 3.32,
+      "paid_q25_eur": 1.49,
+      "paid_q75_eur": 6.72,
+      "paid_median_local": 39.0,
+      "currency": "NOK",
+      "total_ratings_sum": 6,
+      "avg_ratings_per_title": 0.6,
+      "paid_ratings_sum": 6,
+      "paid_editions_count": 87,
+      "works": [
+        {
+          "author": "Henrik Ibsen",
+          "title": "Et dukkehjem",
+          "raw_results": 39,
+          "matched_editions": 7,
+          "has_free": false,
+          "total_ratings": 6,
+          "paid_ratings": 6,
+          "paid_prices_eur": [
+            0.68,
+            0.68,
+            1.36,
+            2.12,
+            5.53,
+            6.72,
+            10.12
+          ],
+          "sample_matches": [
+            {
+              "trackId": 574511668,
+              "trackName": "Et dukkehjem",
+              "artistName": "Henrik Ibsen",
+              "price": 8.0,
+              "currency": "NOK",
+              "userRatingCount": 6
+            },
+            {
+              "trackId": 650750705,
+              "trackName": "Et dukkehjem",
+              "artistName": "Henrik Ibsen",
+              "price": 79.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 961410171,
+              "trackName": "'Et Dukkehjem'",
+              "artistName": "Henrik Ibsen",
+              "price": 8.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1133499161,
+              "trackName": "Et Dukkehjem",
+              "artistName": "Henrik Ibsen",
+              "price": 16.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1548597878,
+              "trackName": "Et Dukkehjem",
+              "artistName": "Henrik Ibsen",
+              "price": 119.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Henrik Ibsen",
+          "title": "Peer Gynt",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        },
+        {
+          "author": "Knut Hamsun",
+          "title": "Sult",
+          "raw_results": 22,
+          "matched_editions": 5,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            2.12,
+            2.12,
+            4.17,
+            5.53,
+            7.23
+          ],
+          "sample_matches": [
+            {
+              "trackId": 6446033568,
+              "trackName": "Sult",
+              "artistName": "Knut Hamsun",
+              "price": 25.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1081839608,
+              "trackName": "Sult",
+              "artistName": "Knut Hamsun",
+              "price": 85.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1081840728,
+              "trackName": "Sult",
+              "artistName": "Knut Hamsun",
+              "price": 49.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6822843365,
+              "trackName": "Sult",
+              "artistName": "Knut Hamsun",
+              "price": 25.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6792886655,
+              "trackName": "Sult",
+              "artistName": "Knut Hamsun",
+              "price": 65.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Knut Hamsun",
+          "title": "Pan",
+          "raw_results": 60,
+          "matched_editions": 36,
+          "has_free": true,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            0.68,
+            0.68,
+            0.68,
+            1.02,
+            1.02,
+            1.02,
+            1.02,
+            1.02,
+            1.36,
+            1.36,
+            1.36,
+            1.62,
+            1.62,
+            1.62,
+            1.62,
+            1.62,
+            2.12,
+            2.12,
+            2.12,
+            2.47,
+            2.98,
+            3.83,
+            3.83,
+            4.68,
+            5.02,
+            5.53,
+            5.53,
+            5.53,
+            5.87,
+            6.38,
+            7.23,
+            7.57,
+            9.78,
+            9.78,
+            10.12
+          ],
+          "sample_matches": [
+            {
+              "trackId": 6448647009,
+              "trackName": "Pan",
+              "artistName": "Knut Hamsun",
+              "price": 115.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1043866314,
+              "trackName": "Pan",
+              "artistName": "Knut Hamsun",
+              "price": 25.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 378200728,
+              "trackName": "Pan",
+              "artistName": "Knut Hamsun",
+              "price": 29.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6474999530,
+              "trackName": "Pan",
+              "artistName": "Knut Hamsun",
+              "price": 0.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 641209558,
+              "trackName": "Pan",
+              "artistName": "Knut Hamsun",
+              "price": 85.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Bjørnstjerne Bjørnson",
+          "title": "Synnøve Solbakken",
+          "raw_results": 21,
+          "matched_editions": 10,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            0.34,
+            0.68,
+            1.02,
+            1.02,
+            1.36,
+            1.62,
+            2.98,
+            3.32,
+            5.53,
+            6.72
+          ],
+          "sample_matches": [
+            {
+              "trackId": 650750851,
+              "trackName": "Synnøve Solbakken",
+              "artistName": "Bjørnstjerne Bjørnson",
+              "price": 79.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1550792606,
+              "trackName": "Synnøve Solbakken",
+              "artistName": "Bjørnstjerne Bjørnson",
+              "price": 8.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1140572679,
+              "trackName": "Synnöve Solbakken",
+              "artistName": "Bjørnstjerne Bjørnson",
+              "price": 4.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6468665983,
+              "trackName": "Synnöve Solbakken",
+              "artistName": "Bjørnstjerne Bjørnson",
+              "price": 65.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6746560186,
+              "trackName": "Synnöve Solbakken",
+              "artistName": "Bjørnstjerne Bjørnson",
+              "price": 16.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Alexander Kielland",
+          "title": "Garman & Worse",
+          "raw_results": 16,
+          "matched_editions": 9,
+          "has_free": true,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            0.68,
+            0.68,
+            1.02,
+            1.62,
+            2.12,
+            2.12,
+            3.83,
+            12.67
+          ],
+          "sample_matches": [
+            {
+              "trackId": 650748954,
+              "trackName": "Garman & Worse",
+              "artistName": "Alexander Kielland",
+              "price": 149.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6502455785,
+              "trackName": "Garman & Worse (Kommentert)",
+              "artistName": "Alexander L. Kielland & e-artnow",
+              "price": 25.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 509771614,
+              "trackName": "Garman and Worse",
+              "artistName": "Alexander Lange Kielland",
+              "price": 0.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1557382935,
+              "trackName": "Garman and Worse",
+              "artistName": "Alexander L. Kielland",
+              "price": 8.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1559885230,
+              "trackName": "Garman and Worse",
+              "artistName": "Alexander Kielland",
+              "price": 8.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Jonas Lie",
+          "title": "Familien på Gilje",
+          "raw_results": 8,
+          "matched_editions": 2,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            2.12,
+            3.32
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1541733491,
+              "trackName": "Familien på Gilje",
+              "artistName": "Jonas Lie",
+              "price": 39.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6502455848,
+              "trackName": "Familien paa Gilje (Kommentert)",
+              "artistName": "Jonas Lie & e-artnow",
+              "price": 25.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Sigrid Undset",
+          "title": "Kristin Lavransdatter",
+          "raw_results": 37,
+          "matched_editions": 17,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            2.98,
+            2.98,
+            3.83,
+            4.68,
+            6.72,
+            6.72,
+            6.72,
+            8.08,
+            8.08,
+            9.27,
+            9.78,
+            9.78,
+            9.78,
+            9.78,
+            10.12,
+            10.12,
+            10.97
+          ],
+          "sample_matches": [
+            {
+              "trackId": 974022809,
+              "trackName": "Kristin Lavransdatter – Kransen",
+              "artistName": "Sigrid Undset",
+              "price": 79.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6472909487,
+              "trackName": "Kristin Lavransdatter",
+              "artistName": "Sigrid Undset",
+              "price": 129.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6738283778,
+              "trackName": "Kristin Lavransdatter",
+              "artistName": "Sigrid Undset",
+              "price": 115.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6792078628,
+              "trackName": "Kristin Lavransdatter",
+              "artistName": "Sigrid Undset",
+              "price": 45.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 357991163,
+              "trackName": "Kristin Lavransdatter",
+              "artistName": "Sigrid Undset, Tiina Nunnally & Brad Leithauser",
+              "price": 95.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Amalie Skram",
+          "title": "Hellemyrsfolket",
+          "raw_results": 8,
+          "matched_editions": 3,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            4.17,
+            4.17,
+            6.72
+          ],
+          "sample_matches": [
+            {
+              "trackId": 654968980,
+              "trackName": "Hellemyrsfolket",
+              "artistName": "Amalie Skram",
+              "price": 79.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1210352740,
+              "trackName": "Hellemyrsfolket: for første gang i Amalie Skrams egen retskrivning",
+              "artistName": "Amalie Skram",
+              "price": 49.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1210362171,
+              "trackName": "Hellemyrsfolket: for første gang i Amalie Skrams egen retskrivning",
+              "artistName": "Amalie Skram",
+              "price": 49.0,
+              "currency": "NOK",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Arne Garborg",
+          "title": "Bondestudentar",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        }
+      ]
+    },
+    {
+      "code": "fi_fi",
+      "country": "FI",
+      "lang": "fi",
+      "name": "Finnish (FI)",
+      "avg_editions_per_title": 3.5,
+      "titles_with_free": 3,
+      "free_block_pct": 30.0,
+      "titles_with_zero_editions": 1,
+      "paid_median_eur": 4.74,
+      "paid_q25_eur": 1.99,
+      "paid_q75_eur": 5.49,
+      "paid_median_local": 4.74,
+      "currency": "EUR",
+      "total_ratings_sum": 16,
+      "avg_ratings_per_title": 1.6,
+      "paid_ratings_sum": 0,
+      "paid_editions_count": 32,
+      "works": [
+        {
+          "author": "Aleksis Kivi",
+          "title": "Seitsemän veljestä",
+          "raw_results": 9,
+          "matched_editions": 7,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            1.49,
+            1.49,
+            1.99,
+            1.99,
+            2.99,
+            4.99,
+            5.49
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1453238476,
+              "trackName": "Seitsemän veljestä",
+              "artistName": "Aleksis Kivi",
+              "price": 2.99,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1439068127,
+              "trackName": "Seitsemän veljestä",
+              "artistName": "Aleksis Kivi",
+              "price": 4.99,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6739976959,
+              "trackName": "Seitsemän veljestä",
+              "artistName": "Aleksis Kivi",
+              "price": 1.49,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6473265472,
+              "trackName": "Seitsemän veljestä",
+              "artistName": "Aleksis Kivi",
+              "price": 1.99,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6741534807,
+              "trackName": "Seitsemän veljestä",
+              "artistName": "Aleksis Kivi",
+              "price": 5.49,
+              "currency": "EUR",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Minna Canth",
+          "title": "Anna Liisa",
+          "raw_results": 9,
+          "matched_editions": 7,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            0.49,
+            0.99,
+            2.49,
+            2.99,
+            5.49,
+            7.99,
+            10.99
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1458613914,
+              "trackName": "Anna Liisa",
+              "artistName": "Minna Canth",
+              "price": 7.99,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6741672124,
+              "trackName": "Anna Liisa",
+              "artistName": "Minna Canth",
+              "price": 5.49,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1195176927,
+              "trackName": "Anna Liisa; Kotoa pois",
+              "artistName": "Minna Canth",
+              "price": 2.99,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6473265508,
+              "trackName": "Anna Liisa; Kotoa pois",
+              "artistName": "Minna Canth",
+              "price": 0.99,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6740008899,
+              "trackName": "Anna Liisa: Kotoa pois",
+              "artistName": "Minna Canth",
+              "price": 0.49,
+              "currency": "EUR",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Juhani Aho",
+          "title": "Rautatie",
+          "raw_results": 14,
+          "matched_editions": 6,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            0.49,
+            0.99,
+            3.49,
+            4.49,
+            5.49,
+            7.99
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1234395845,
+              "trackName": "Rautatie",
+              "artistName": "Juhani Aho",
+              "price": 3.49,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6473265534,
+              "trackName": "Rautatie",
+              "artistName": "Juhani Aho",
+              "price": 0.99,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6741480037,
+              "trackName": "Rautatie",
+              "artistName": "Juhani Aho",
+              "price": 5.49,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6739982221,
+              "trackName": "Rautatie",
+              "artistName": "Juhani Aho",
+              "price": 0.49,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1461131996,
+              "trackName": "Rautatie",
+              "artistName": "Juhani Aho",
+              "price": 4.49,
+              "currency": "EUR",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Eino Leino",
+          "title": "Helkavirsiä",
+          "raw_results": 4,
+          "matched_editions": 4,
+          "has_free": true,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            0.99,
+            5.49,
+            15.99
+          ],
+          "sample_matches": [
+            {
+              "trackId": 6442979777,
+              "trackName": "Helkavirsiä",
+              "artistName": "Eino Leino",
+              "price": 15.99,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 507059669,
+              "trackName": "Helkavirsiä I-II",
+              "artistName": "Eino Leino",
+              "price": 0.0,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6741659482,
+              "trackName": "Helkavirsiä I-II",
+              "artistName": "Eino Leino",
+              "price": 5.49,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6473265414,
+              "trackName": "Helkavirsiä I-II",
+              "artistName": "Eino Leino",
+              "price": 0.99,
+              "currency": "EUR",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Maria Jotuni",
+          "title": "Arkielämää",
+          "raw_results": 2,
+          "matched_editions": 2,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            5.49,
+            7.99
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1442871239,
+              "trackName": "Arkielämää",
+              "artistName": "Maria Jotuni",
+              "price": 7.99,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6742514004,
+              "trackName": "Arkielämää",
+              "artistName": "Maria Jotuni",
+              "price": 5.49,
+              "currency": "EUR",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Joel Lehtonen",
+          "title": "Putkinotko",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        },
+        {
+          "author": "Ilmari Kianto",
+          "title": "Punainen viiva",
+          "raw_results": 1,
+          "matched_editions": 1,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            5.49
+          ],
+          "sample_matches": [
+            {
+              "trackId": 6742698473,
+              "trackName": "Punainen viiva",
+              "artistName": "Ilmari Kianto",
+              "price": 5.49,
+              "currency": "EUR",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Johannes Linnankoski",
+          "title": "Laulu tulipunaisesta kukasta",
+          "raw_results": 4,
+          "matched_editions": 4,
+          "has_free": true,
+          "total_ratings": 6,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            2.49,
+            5.49,
+            14.99
+          ],
+          "sample_matches": [
+            {
+              "trackId": 505986954,
+              "trackName": "Laulu tulipunaisesta kukasta",
+              "artistName": "Johannes Linnankoski",
+              "price": 0.0,
+              "currency": "EUR",
+              "userRatingCount": 6
+            },
+            {
+              "trackId": 1479825169,
+              "trackName": "Laulu tulipunaisesta kukasta",
+              "artistName": "Johannes Linnankoski",
+              "price": 14.99,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6743142158,
+              "trackName": "Laulu tulipunaisesta kukasta",
+              "artistName": "Johannes Linnankoski",
+              "price": 5.49,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6447715015,
+              "trackName": "Laulu tulipunaisesta kukasta",
+              "artistName": "Johannes Linnankoski",
+              "price": 2.49,
+              "currency": "EUR",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Aino Kallas",
+          "title": "Sudenmorsian",
+          "raw_results": 1,
+          "matched_editions": 1,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            2.99
+          ],
+          "sample_matches": [
+            {
+              "trackId": 6743010076,
+              "trackName": "Sudenmorsian",
+              "artistName": "Aino Kallas",
+              "price": 2.99,
+              "currency": "EUR",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Maiju Lassila",
+          "title": "Tulitikkuja lainaamassa",
+          "raw_results": 4,
+          "matched_editions": 3,
+          "has_free": true,
+          "total_ratings": 10,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            4.99,
+            5.49
+          ],
+          "sample_matches": [
+            {
+              "trackId": 505932104,
+              "trackName": "Tulitikkuja lainaamassa",
+              "artistName": "Maiju Lassila",
+              "price": 0.0,
+              "currency": "EUR",
+              "userRatingCount": 10
+            },
+            {
+              "trackId": 1502078093,
+              "trackName": "Tulitikkuja lainaamassa",
+              "artistName": "Maiju Lassila",
+              "price": 4.99,
+              "currency": "EUR",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6741498502,
+              "trackName": "Tulitikkuja lainaamassa",
+              "artistName": "Maiju Lassila",
+              "price": 5.49,
+              "currency": "EUR",
+              "userRatingCount": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ro_ro",
+      "country": "RO",
+      "lang": "ro",
+      "name": "Romanian (RO - native classics)",
+      "avg_editions_per_title": 1.6,
+      "titles_with_free": 1,
+      "free_block_pct": 10.0,
+      "titles_with_zero_editions": 6,
+      "paid_median_eur": 3.0,
+      "paid_q25_eur": 2.0,
+      "paid_q75_eur": 6.3,
+      "paid_median_local": 14.99,
+      "currency": "RON",
+      "total_ratings_sum": 95,
+      "avg_ratings_per_title": 9.5,
+      "paid_ratings_sum": 8,
+      "paid_editions_count": 15,
+      "works": [
+        {
+          "author": "Mihai Eminescu",
+          "title": "Poezii",
+          "raw_results": 11,
+          "matched_editions": 8,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            1.0,
+            1.0,
+            2.0,
+            2.0,
+            3.0,
+            5.6,
+            13.0,
+            16.0
+          ],
+          "sample_matches": [
+            {
+              "trackId": 6791931873,
+              "trackName": "Poezii (Romanian)",
+              "artistName": "Mihai Eminescu",
+              "price": 4.99,
+              "currency": "RON",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1126443494,
+              "trackName": "Poezii",
+              "artistName": "Mihai Eminescu",
+              "price": 9.99,
+              "currency": "RON",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1126695715,
+              "trackName": "Poezii",
+              "artistName": "Mihai Eminescu",
+              "price": 14.99,
+              "currency": "RON",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1546543983,
+              "trackName": "POEZII",
+              "artistName": "Mihai Eminescu",
+              "price": 79.99,
+              "currency": "RON",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6804829550,
+              "trackName": "Poezii",
+              "artistName": "Mihai Eminescu",
+              "price": 9.99,
+              "currency": "RON",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Ion Creangă",
+          "title": "Amintiri din copilărie",
+          "raw_results": 8,
+          "matched_editions": 5,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            1.2,
+            2.0,
+            3.0,
+            7.0,
+            7.6
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1126419095,
+              "trackName": "Amintiri din copilărie",
+              "artistName": "Ion Creangă",
+              "price": 9.99,
+              "currency": "RON",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6478984833,
+              "trackName": "Amintiri din Copilărie",
+              "artistName": "Ion Creangă",
+              "price": 5.99,
+              "currency": "RON",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 1126694614,
+              "trackName": "Amintiri din copilărie",
+              "artistName": "Ion Creangă",
+              "price": 14.99,
+              "currency": "RON",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 6477842040,
+              "trackName": "Amintiri din copilărie",
+              "artistName": "Ion Creangă",
+              "price": 34.99,
+              "currency": "RON",
+              "userRatingCount": 0
+            },
+            {
+              "trackId": 922026354,
+              "trackName": "Amintiri din copilărie. Poveşti. Povestiri",
+              "artistName": "Ion Creangă",
+              "price": 37.99,
+              "currency": "RON",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Ioan Slavici",
+          "title": "Moara cu noroc",
+          "raw_results": 3,
+          "matched_editions": 2,
+          "has_free": true,
+          "total_ratings": 87,
+          "paid_ratings": 0,
+          "paid_prices_eur": [
+            2.0
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1008879816,
+              "trackName": "Moara cu noroc",
+              "artistName": "Ioan Slavici",
+              "price": 0.0,
+              "currency": "RON",
+              "userRatingCount": 87
+            },
+            {
+              "trackId": 1126449025,
+              "trackName": "Moara cu noroc",
+              "artistName": "Ioan Slavici",
+              "price": 9.99,
+              "currency": "RON",
+              "userRatingCount": 0
+            }
+          ]
+        },
+        {
+          "author": "Ion Luca Caragiale",
+          "title": "O scrisoare pierdută",
+          "raw_results": 1,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        },
+        {
+          "author": "Liviu Rebreanu",
+          "title": "Ion",
+          "raw_results": 8,
+          "matched_editions": 1,
+          "has_free": false,
+          "total_ratings": 8,
+          "paid_ratings": 8,
+          "paid_prices_eur": [
+            3.0
+          ],
+          "sample_matches": [
+            {
+              "trackId": 1129122777,
+              "trackName": "Ion",
+              "artistName": "Liviu Rebreanu",
+              "price": 14.99,
+              "currency": "RON",
+              "userRatingCount": 8
+            }
+          ]
+        },
+        {
+          "author": "Liviu Rebreanu",
+          "title": "Pădurea spânzuraților",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        },
+        {
+          "author": "Camil Petrescu",
+          "title": "Ultima noapte de dragoste",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        },
+        {
+          "author": "George Coșbuc",
+          "title": "Balade și idile",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        },
+        {
+          "author": "Mihail Sebastian",
+          "title": "Steaua fără nume",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        },
+        {
+          "author": "Mateiu Caragiale",
+          "title": "Craii de Curtea-Veche",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        }
+      ]
+    },
+    {
+      "code": "el_gr",
+      "country": "GR",
+      "lang": "el",
+      "name": "Greek (GR/CY - native classics)",
+      "avg_editions_per_title": 0.0,
+      "titles_with_free": 0,
+      "free_block_pct": 0.0,
+      "titles_with_zero_editions": 10,
+      "paid_median_eur": 0.0,
+      "paid_q25_eur": 0.0,
+      "paid_q75_eur": 0.0,
+      "paid_median_local": 0.0,
+      "currency": "EUR",
+      "total_ratings_sum": 0,
+      "avg_ratings_per_title": 0.0,
+      "paid_ratings_sum": 0,
+      "paid_editions_count": 0,
+      "works": [
+        {
+          "author": "Αλέξανδρος Παπαδιαμάντης",
+          "title": "Η Φόνισσα",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        },
+        {
+          "author": "Κωνσταντίνος Καβάφης",
+          "title": "Ποιήματα",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        },
+        {
+          "author": "Εμμανουήλ Ροΐδης",
+          "title": "Η Πάπισσα Ιωάννα",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        },
+        {
+          "author": "Γεώργιος Βιζυηνός",
+          "title": "Το αμάρτημα της μητρός μου",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        },
+        {
+          "author": "Ανδρέας Καρκαβίτσας",
+          "title": "Ο Ζητιάνος",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        },
+        {
+          "author": "Κωστής Παλαμάς",
+          "title": "Ο Δωδεκάλογος του Γύφτου",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        },
+        {
+          "author": "Διονύσιος Σολωμός",
+          "title": "Ύμνος εις την Ελευθερίαν",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        },
+        {
+          "author": "Γρηγόριος Ξενόπουλος",
+          "title": "Στέλλα Βιολάντη",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        },
+        {
+          "author": "Κωνσταντίνος Θεοτόκης",
+          "title": "Η τιμή και το χρήμα",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        },
+        {
+          "author": "Όμηρος",
+          "title": "Οδύσσεια",
+          "raw_results": 0,
+          "matched_editions": 0,
+          "has_free": false,
+          "total_ratings": 0,
+          "paid_ratings": 0,
+          "paid_prices_eur": [],
+          "sample_matches": []
+        }
+      ]
+    }
+  ]
+}

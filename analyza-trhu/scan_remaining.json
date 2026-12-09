@@ -1,0 +1,1436 @@
+{
+  "description": "Remaining 14 Apple Books storefronts (re-scanned fr_fr/el_gr + west_central_eu + baltic_slovenia_jp)",
+  "generated_at_utc": "2026-12-01T17:39:50.503638+00:00",
+  "fx_to_eur": {
+    "USD": 0.92,
+    "EUR": 1.0,
+    "CHF": 1.06,
+    "GBP": 1.18,
+    "DKK": 0.134,
+    "SEK": 0.088,
+    "NOK": 0.085,
+    "PLN": 0.235,
+    "HUF": 0.0025,
+    "RON": 0.2,
+    "MXN": 0.048,
+    "BRL": 0.165,
+    "JPY": 0.0061,
+    "BGN": 0.51
+  },
+  "markets": [
+    {
+      "code": "fr_fr",
+      "country": "FR",
+      "lang": "fr",
+      "name": "French (FR/CA/CH/BE/LU)",
+      "avg_editions_per_title": 58.2,
+      "titles_with_free": 10,
+      "free_block_pct": 100.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 2.99,
+      "paid_q25_eur": 1.49,
+      "paid_q75_eur": 4.99,
+      "paid_median_local": 2.99,
+      "currency": "EUR",
+      "total_ratings_sum": 8614,
+      "avg_ratings_per_title": 861.4,
+      "paid_ratings_sum": 259,
+      "paid_editions_count": 542,
+      "details": [
+        {
+          "author": "Victor Hugo",
+          "title": "Les Misérables",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 1396,
+          "paid_ratings": 68
+        },
+        {
+          "author": "Gustave Flaubert",
+          "title": "Madame Bovary",
+          "editions": 58,
+          "has_free": true,
+          "ratings": 784,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Émile Zola",
+          "title": "Germinal",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 287,
+          "paid_ratings": 8
+        },
+        {
+          "author": "Honoré de Balzac",
+          "title": "Le Père Goriot",
+          "editions": 50,
+          "has_free": true,
+          "ratings": 229,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Stendhal",
+          "title": "Le Rouge et le Noir",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 453,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Guy de Maupassant",
+          "title": "Bel-Ami",
+          "editions": 57,
+          "has_free": true,
+          "ratings": 295,
+          "paid_ratings": 36
+        },
+        {
+          "author": "Alexandre Dumas",
+          "title": "Le Comte de Monte-Cristo",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 3460,
+          "paid_ratings": 20
+        },
+        {
+          "author": "Charles Baudelaire",
+          "title": "Les Fleurs du mal",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 1093,
+          "paid_ratings": 118
+        },
+        {
+          "author": "Marcel Proust",
+          "title": "Du côté de chez Swann",
+          "editions": 57,
+          "has_free": true,
+          "ratings": 129,
+          "paid_ratings": 9
+        },
+        {
+          "author": "Jules Verne",
+          "title": "Vingt mille lieues sous les mers",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 488,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "el_gr",
+      "country": "GR",
+      "lang": "el",
+      "name": "Greek (GR/CY - native classics)",
+      "avg_editions_per_title": 1.3,
+      "titles_with_free": 0,
+      "free_block_pct": 0.0,
+      "titles_with_zero_editions": 3,
+      "paid_median_eur": 0.49,
+      "paid_q25_eur": 0.49,
+      "paid_q75_eur": 4.99,
+      "paid_median_local": 0.49,
+      "currency": "EUR",
+      "total_ratings_sum": 0,
+      "avg_ratings_per_title": 0.0,
+      "paid_ratings_sum": 0,
+      "paid_editions_count": 13,
+      "details": [
+        {
+          "author": "Αλέξανδρος Παπαδιαμάντης",
+          "title": "Η Φόνισσα",
+          "editions": 3,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Κωνσταντίνος Καβάφης",
+          "title": "Ποιήματα",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Εμμανουήλ Ροΐδης",
+          "title": "Η Πάπισσα Ιωάννα",
+          "editions": 3,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Γεώργιος Βιζυηνός",
+          "title": "Το αμάρτημα της μητρός μου",
+          "editions": 2,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Ανδρέας Καρκαβίτσας",
+          "title": "Ο Ζητιάνος",
+          "editions": 2,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Κωστής Παλαμάς",
+          "title": "Ο Δωδεκάλογος του Γύφτου",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Διονύσιος Σολωμός",
+          "title": "Ύμνος εις την Ελευθερίαν",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Γρηγόριος Ξενόπουλος",
+          "title": "Στέλλα Βιολάντη",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Κωνσταντίνος Θεοτόκης",
+          "title": "Η τιμή και το χρήμα",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Όμηρος",
+          "title": "Οδύσσεια",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "de_de",
+      "country": "DE",
+      "lang": "de",
+      "name": "German - DE/AT",
+      "avg_editions_per_title": 47.6,
+      "titles_with_free": 3,
+      "free_block_pct": 30.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 1.99,
+      "paid_q25_eur": 0.99,
+      "paid_q75_eur": 4.49,
+      "paid_median_local": 1.99,
+      "currency": "EUR",
+      "total_ratings_sum": 2768,
+      "avg_ratings_per_title": 276.8,
+      "paid_ratings_sum": 555,
+      "paid_editions_count": 461,
+      "details": [
+        {
+          "author": "Johann Wolfgang von Goethe",
+          "title": "Faust",
+          "editions": 56,
+          "has_free": true,
+          "ratings": 278,
+          "paid_ratings": 18
+        },
+        {
+          "author": "Theodor Fontane",
+          "title": "Effi Briest",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 324,
+          "paid_ratings": 7
+        },
+        {
+          "author": "Thomas Mann",
+          "title": "Buddenbrooks",
+          "editions": 45,
+          "has_free": false,
+          "ratings": 28,
+          "paid_ratings": 28
+        },
+        {
+          "author": "Franz Kafka",
+          "title": "Die Verwandlung",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 1676,
+          "paid_ratings": 40
+        },
+        {
+          "author": "Stefan Zweig",
+          "title": "Schachnovelle",
+          "editions": 60,
+          "has_free": false,
+          "ratings": 172,
+          "paid_ratings": 172
+        },
+        {
+          "author": "Arthur Schnitzler",
+          "title": "Traumnovelle",
+          "editions": 33,
+          "has_free": false,
+          "ratings": 35,
+          "paid_ratings": 35
+        },
+        {
+          "author": "Theodor Storm",
+          "title": "Der Schimmelreiter",
+          "editions": 53,
+          "has_free": false,
+          "ratings": 101,
+          "paid_ratings": 101
+        },
+        {
+          "author": "E. T. A. Hoffmann",
+          "title": "Der Sandmann",
+          "editions": 40,
+          "has_free": false,
+          "ratings": 140,
+          "paid_ratings": 140
+        },
+        {
+          "author": "Gottfried Keller",
+          "title": "Romeo und Julia auf dem Dorfe",
+          "editions": 21,
+          "has_free": false,
+          "ratings": 14,
+          "paid_ratings": 14
+        },
+        {
+          "author": "Heinrich von Kleist",
+          "title": "Michael Kohlhaas",
+          "editions": 48,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "de_ch",
+      "country": "CH",
+      "lang": "de",
+      "name": "German - Switzerland (CH)",
+      "avg_editions_per_title": 40.2,
+      "titles_with_free": 4,
+      "free_block_pct": 40.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 2.12,
+      "paid_q25_eur": 1.06,
+      "paid_q75_eur": 3.71,
+      "paid_median_local": 2.0,
+      "currency": "CHF",
+      "total_ratings_sum": 113,
+      "avg_ratings_per_title": 11.3,
+      "paid_ratings_sum": 79,
+      "paid_editions_count": 384,
+      "details": [
+        {
+          "author": "Gottfried Keller",
+          "title": "Der grüne Heinrich",
+          "editions": 19,
+          "has_free": true,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Johanna Spyri",
+          "title": "Heidi",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 5,
+          "paid_ratings": 5
+        },
+        {
+          "author": "Jeremias Gotthelf",
+          "title": "Die schwarze Spinne",
+          "editions": 23,
+          "has_free": false,
+          "ratings": 17,
+          "paid_ratings": 17
+        },
+        {
+          "author": "Conrad Ferdinand Meyer",
+          "title": "Das Amulett",
+          "editions": 15,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Johann Wolfgang von Goethe",
+          "title": "Faust",
+          "editions": 53,
+          "has_free": true,
+          "ratings": 10,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Theodor Fontane",
+          "title": "Effi Briest",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 24,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Franz Kafka",
+          "title": "Der Prozess",
+          "editions": 56,
+          "has_free": false,
+          "ratings": 7,
+          "paid_ratings": 7
+        },
+        {
+          "author": "Stefan Zweig",
+          "title": "Schachnovelle",
+          "editions": 60,
+          "has_free": false,
+          "ratings": 43,
+          "paid_ratings": 43
+        },
+        {
+          "author": "Theodor Storm",
+          "title": "Der Schimmelreiter",
+          "editions": 54,
+          "has_free": false,
+          "ratings": 7,
+          "paid_ratings": 7
+        },
+        {
+          "author": "Robert Walser",
+          "title": "Der Gehülfe",
+          "editions": 2,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "nl_nl",
+      "country": "NL",
+      "lang": "nl",
+      "name": "Dutch (NL/BE)",
+      "avg_editions_per_title": 7.9,
+      "titles_with_free": 4,
+      "free_block_pct": 40.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 2.99,
+      "paid_q25_eur": 1.99,
+      "paid_q75_eur": 7.62,
+      "paid_median_local": 2.99,
+      "currency": "EUR",
+      "total_ratings_sum": 294,
+      "avg_ratings_per_title": 29.4,
+      "paid_ratings_sum": 0,
+      "paid_editions_count": 74,
+      "details": [
+        {
+          "author": "Multatuli",
+          "title": "Max Havelaar",
+          "editions": 32,
+          "has_free": true,
+          "ratings": 123,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Louis Couperus",
+          "title": "Eline Vere",
+          "editions": 14,
+          "has_free": true,
+          "ratings": 73,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Louis Couperus",
+          "title": "De stille kracht",
+          "editions": 8,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Frederik van Eeden",
+          "title": "De kleine Johannes",
+          "editions": 8,
+          "has_free": true,
+          "ratings": 92,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Nescio",
+          "title": "De uitvreter",
+          "editions": 2,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Hildebrand",
+          "title": "Camera Obscura",
+          "editions": 6,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Hendrik Conscience",
+          "title": "De Leeuw van Vlaanderen",
+          "editions": 3,
+          "has_free": true,
+          "ratings": 6,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Marcellus Emants",
+          "title": "Een nagelaten bekentenis",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Herman Heijermans",
+          "title": "Op hoop van zegen",
+          "editions": 4,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Arthur van Schendel",
+          "title": "Het fregatschip Johanna Maria",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "it_it",
+      "country": "IT",
+      "lang": "it",
+      "name": "Italian (IT/CH)",
+      "avg_editions_per_title": 51.1,
+      "titles_with_free": 8,
+      "free_block_pct": 80.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 1.99,
+      "paid_q25_eur": 0.99,
+      "paid_q75_eur": 3.49,
+      "paid_median_local": 1.99,
+      "currency": "EUR",
+      "total_ratings_sum": 8617,
+      "avg_ratings_per_title": 861.7,
+      "paid_ratings_sum": 4265,
+      "paid_editions_count": 496,
+      "details": [
+        {
+          "author": "Alessandro Manzoni",
+          "title": "I promessi sposi",
+          "editions": 59,
+          "has_free": true,
+          "ratings": 1754,
+          "paid_ratings": 463
+        },
+        {
+          "author": "Giovanni Verga",
+          "title": "I Malavoglia",
+          "editions": 43,
+          "has_free": false,
+          "ratings": 129,
+          "paid_ratings": 129
+        },
+        {
+          "author": "Luigi Pirandello",
+          "title": "Il fu Mattia Pascal",
+          "editions": 58,
+          "has_free": true,
+          "ratings": 2224,
+          "paid_ratings": 1261
+        },
+        {
+          "author": "Italo Svevo",
+          "title": "La coscienza di Zeno",
+          "editions": 54,
+          "has_free": true,
+          "ratings": 1809,
+          "paid_ratings": 1692
+        },
+        {
+          "author": "Dante Alighieri",
+          "title": "Divina Commedia",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 1310,
+          "paid_ratings": 302
+        },
+        {
+          "author": "Giovanni Boccaccio",
+          "title": "Decameron",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 107,
+          "paid_ratings": 69
+        },
+        {
+          "author": "Carlo Collodi",
+          "title": "Le avventure di Pinocchio",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 759,
+          "paid_ratings": 165
+        },
+        {
+          "author": "Gabriele D'Annunzio",
+          "title": "Il piacere",
+          "editions": 41,
+          "has_free": true,
+          "ratings": 129,
+          "paid_ratings": 129
+        },
+        {
+          "author": "Grazia Deledda",
+          "title": "Canne al vento",
+          "editions": 44,
+          "has_free": true,
+          "ratings": 357,
+          "paid_ratings": 16
+        },
+        {
+          "author": "Ugo Foscolo",
+          "title": "Ultime lettere di Jacopo Ortis",
+          "editions": 32,
+          "has_free": false,
+          "ratings": 39,
+          "paid_ratings": 39
+        }
+      ]
+    },
+    {
+      "code": "pl_pl",
+      "country": "PL",
+      "lang": "pl",
+      "name": "Polish (PL)",
+      "avg_editions_per_title": 19.5,
+      "titles_with_free": 3,
+      "free_block_pct": 30.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 2.11,
+      "paid_q25_eur": 1.17,
+      "paid_q75_eur": 6.4,
+      "paid_median_local": 8.99,
+      "currency": "PLN",
+      "total_ratings_sum": 584,
+      "avg_ratings_per_title": 58.4,
+      "paid_ratings_sum": 380,
+      "paid_editions_count": 192,
+      "details": [
+        {
+          "author": "Bolesław Prus",
+          "title": "Lalka",
+          "editions": 17,
+          "has_free": true,
+          "ratings": 184,
+          "paid_ratings": 124
+        },
+        {
+          "author": "Henryk Sienkiewicz",
+          "title": "Quo vadis",
+          "editions": 60,
+          "has_free": false,
+          "ratings": 7,
+          "paid_ratings": 7
+        },
+        {
+          "author": "Adam Mickiewicz",
+          "title": "Pan Tadeusz",
+          "editions": 34,
+          "has_free": true,
+          "ratings": 124,
+          "paid_ratings": 44
+        },
+        {
+          "author": "Stefan Żeromski",
+          "title": "Przedwiośnie",
+          "editions": 10,
+          "has_free": false,
+          "ratings": 62,
+          "paid_ratings": 62
+        },
+        {
+          "author": "Władysław Reymont",
+          "title": "Chłopi",
+          "editions": 13,
+          "has_free": true,
+          "ratings": 80,
+          "paid_ratings": 16
+        },
+        {
+          "author": "Eliza Orzeszkowa",
+          "title": "Nad Niemnem",
+          "editions": 16,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Bruno Schulz",
+          "title": "Sklepy cynamonowe",
+          "editions": 17,
+          "has_free": false,
+          "ratings": 15,
+          "paid_ratings": 15
+        },
+        {
+          "author": "Stanisław Wyspiański",
+          "title": "Wesele",
+          "editions": 12,
+          "has_free": false,
+          "ratings": 58,
+          "paid_ratings": 58
+        },
+        {
+          "author": "Gabriela Zapolska",
+          "title": "Moralność pani Dulskiej",
+          "editions": 5,
+          "has_free": false,
+          "ratings": 13,
+          "paid_ratings": 13
+        },
+        {
+          "author": "Juliusz Słowacki",
+          "title": "Balladyna",
+          "editions": 11,
+          "has_free": false,
+          "ratings": 41,
+          "paid_ratings": 41
+        }
+      ]
+    },
+    {
+      "code": "hu_hu",
+      "country": "HU",
+      "lang": "hu",
+      "name": "Hungarian (HU)",
+      "avg_editions_per_title": 4.7,
+      "titles_with_free": 0,
+      "free_block_pct": 0.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 1.25,
+      "paid_q25_eur": 1.0,
+      "paid_q75_eur": 3.98,
+      "paid_median_local": 499.0,
+      "currency": "HUF",
+      "total_ratings_sum": 101,
+      "avg_ratings_per_title": 10.1,
+      "paid_ratings_sum": 101,
+      "paid_editions_count": 47,
+      "details": [
+        {
+          "author": "Jókai Mór",
+          "title": "Az arany ember",
+          "editions": 5,
+          "has_free": false,
+          "ratings": 8,
+          "paid_ratings": 8
+        },
+        {
+          "author": "Gárdonyi Géza",
+          "title": "Egri csillagok",
+          "editions": 8,
+          "has_free": false,
+          "ratings": 29,
+          "paid_ratings": 29
+        },
+        {
+          "author": "Mikszáth Kálmán",
+          "title": "Szent Péter esernyője",
+          "editions": 6,
+          "has_free": false,
+          "ratings": 12,
+          "paid_ratings": 12
+        },
+        {
+          "author": "Móricz Zsigmond",
+          "title": "Árvácska",
+          "editions": 2,
+          "has_free": false,
+          "ratings": 6,
+          "paid_ratings": 6
+        },
+        {
+          "author": "Kosztolányi Dezső",
+          "title": "Édes Anna",
+          "editions": 3,
+          "has_free": false,
+          "ratings": 27,
+          "paid_ratings": 27
+        },
+        {
+          "author": "Babits Mihály",
+          "title": "A gólyakalifa",
+          "editions": 4,
+          "has_free": false,
+          "ratings": 6,
+          "paid_ratings": 6
+        },
+        {
+          "author": "Krúdy Gyula",
+          "title": "Szindbád",
+          "editions": 9,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Madách Imre",
+          "title": "Az ember tragédiája",
+          "editions": 3,
+          "has_free": false,
+          "ratings": 8,
+          "paid_ratings": 8
+        },
+        {
+          "author": "Molnár Ferenc",
+          "title": "A Pál utcai fiúk",
+          "editions": 4,
+          "has_free": false,
+          "ratings": 5,
+          "paid_ratings": 5
+        },
+        {
+          "author": "Katona József",
+          "title": "Bánk bán",
+          "editions": 3,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "sl_si",
+      "country": "SI",
+      "lang": "sl",
+      "name": "Slovenian (SI)",
+      "avg_editions_per_title": 0.2,
+      "titles_with_free": 0,
+      "free_block_pct": 0.0,
+      "titles_with_zero_editions": 8,
+      "paid_median_eur": 9.24,
+      "paid_q25_eur": 5.49,
+      "paid_q75_eur": 12.99,
+      "paid_median_local": 9.24,
+      "currency": "EUR",
+      "total_ratings_sum": 0,
+      "avg_ratings_per_title": 0.0,
+      "paid_ratings_sum": 0,
+      "paid_editions_count": 2,
+      "details": [
+        {
+          "author": "Ivan Cankar",
+          "title": "Hlapec Jernej",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Ivan Cankar",
+          "title": "Na klancu",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "France Prešeren",
+          "title": "Poezije",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Josip Jurčič",
+          "title": "Deseti brat",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Ivan Tavčar",
+          "title": "Visoška kronika",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Ivan Tavčar",
+          "title": "Cvetje v jeseni",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Fran Saleški Finžgar",
+          "title": "Pod svobodnim soncem",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Prežihov Voranc",
+          "title": "Samorastniki",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Oton Župančič",
+          "title": "Čaša opojnosti",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Srečko Kosovel",
+          "title": "Integrali",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "et_ee",
+      "country": "EE",
+      "lang": "et",
+      "name": "Estonian (EE)",
+      "avg_editions_per_title": 0.2,
+      "titles_with_free": 0,
+      "free_block_pct": 0.0,
+      "titles_with_zero_editions": 8,
+      "paid_median_eur": 8.74,
+      "paid_q25_eur": 5.49,
+      "paid_q75_eur": 11.99,
+      "paid_median_local": 8.74,
+      "currency": "EUR",
+      "total_ratings_sum": 0,
+      "avg_ratings_per_title": 0.0,
+      "paid_ratings_sum": 0,
+      "paid_editions_count": 2,
+      "details": [
+        {
+          "author": "A. H. Tammsaare",
+          "title": "Tõde ja õigus",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Oskar Luts",
+          "title": "Kevade",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Eduard Vilde",
+          "title": "Mäeküla piimamees",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Eduard Vilde",
+          "title": "Mahtra sõda",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Lydia Koidula",
+          "title": "Emajõe ööbik",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Friedrich Reinhold Kreutzwald",
+          "title": "Kalevipoeg",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Juhan Liiv",
+          "title": "Luuletused",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "August Kitzberg",
+          "title": "Libahunt",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Eduard Bornhöhe",
+          "title": "Tasuja",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Marie Under",
+          "title": "Sonetid",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "lv_lv",
+      "country": "LV",
+      "lang": "lv",
+      "name": "Latvian (LV)",
+      "avg_editions_per_title": 0.1,
+      "titles_with_free": 0,
+      "free_block_pct": 0.0,
+      "titles_with_zero_editions": 9,
+      "paid_median_eur": 5.99,
+      "paid_q25_eur": 5.99,
+      "paid_q75_eur": 5.99,
+      "paid_median_local": 5.99,
+      "currency": "EUR",
+      "total_ratings_sum": 0,
+      "avg_ratings_per_title": 0.0,
+      "paid_ratings_sum": 0,
+      "paid_editions_count": 1,
+      "details": [
+        {
+          "author": "Rainis",
+          "title": "Uguns un nakts",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Rūdolfs Blaumanis",
+          "title": "Indrāni",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Rūdolfs Blaumanis",
+          "title": "Nāves ēnā",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Andrejs Pumpurs",
+          "title": "Lāčplēsis",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Reinis Kaudzīte",
+          "title": "Mērnieku laiki",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Aspazija",
+          "title": "Sidraba šķidrauts",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Jānis Jaunsudrabiņš",
+          "title": "Baltā grāmata",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Kārlis Skalbe",
+          "title": "Kaķīša dzirnavas",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Aleksandrs Čaks",
+          "title": "Mūžības skartie",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Jānis Poruks",
+          "title": "Pērļu zvejnieks",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "lt_lt",
+      "country": "LT",
+      "lang": "lt",
+      "name": "Lithuanian (LT)",
+      "avg_editions_per_title": 0.9,
+      "titles_with_free": 1,
+      "free_block_pct": 10.0,
+      "titles_with_zero_editions": 3,
+      "paid_median_eur": 0.49,
+      "paid_q25_eur": 0.49,
+      "paid_q75_eur": 0.86,
+      "paid_median_local": 0.49,
+      "currency": "EUR",
+      "total_ratings_sum": 237,
+      "avg_ratings_per_title": 23.7,
+      "paid_ratings_sum": 187,
+      "paid_editions_count": 8,
+      "details": [
+        {
+          "author": "Kristijonas Donelaitis",
+          "title": "Metai",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 12,
+          "paid_ratings": 12
+        },
+        {
+          "author": "Vincas Kudirka",
+          "title": "Tautiška giesmė",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Žemaitė",
+          "title": "Marti",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Maironis",
+          "title": "Pavasario balsai",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 5,
+          "paid_ratings": 5
+        },
+        {
+          "author": "Vaižgantas",
+          "title": "Dėdės ir dėdienės",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 23,
+          "paid_ratings": 23
+        },
+        {
+          "author": "Šatrijos Ragana",
+          "title": "Sename dvare",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 25,
+          "paid_ratings": 25
+        },
+        {
+          "author": "Jonas Biliūnas",
+          "title": "Liūdna pasaka",
+          "editions": 2,
+          "has_free": false,
+          "ratings": 13,
+          "paid_ratings": 13
+        },
+        {
+          "author": "Vincas Krėvė",
+          "title": "Skerdžius",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Balys Sruoga",
+          "title": "Dievų miškas",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 109,
+          "paid_ratings": 109
+        },
+        {
+          "author": "Antanas Baranauskas",
+          "title": "Anykščių šilelis",
+          "editions": 2,
+          "has_free": true,
+          "ratings": 50,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "bg_bg",
+      "country": "BG",
+      "lang": "bg",
+      "name": "Bulgarian (BG)",
+      "avg_editions_per_title": 0.7,
+      "titles_with_free": 0,
+      "free_block_pct": 0.0,
+      "titles_with_zero_editions": 5,
+      "paid_median_eur": 1.99,
+      "paid_q25_eur": 1.99,
+      "paid_q75_eur": 3.99,
+      "paid_median_local": 1.99,
+      "currency": "EUR",
+      "total_ratings_sum": 0,
+      "avg_ratings_per_title": 0.0,
+      "paid_ratings_sum": 0,
+      "paid_editions_count": 7,
+      "details": [
+        {
+          "author": "Иван Вазов",
+          "title": "Под игото",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Алеко Константинов",
+          "title": "Бай Ганьо",
+          "editions": 2,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Елин Пелин",
+          "title": "Гераците",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Йордан Йовков",
+          "title": "Старопланински легенди",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Христо Ботев",
+          "title": "Стихотворения",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Пейо Яворов",
+          "title": "Стихотворения",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Димчо Дебелянов",
+          "title": "Стихотворения",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Пенчо Славейков",
+          "title": "Сън за щастие",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Никола Вапцаров",
+          "title": "Моторни песни",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Захари Стоянов",
+          "title": "Записки по българските въстания",
+          "editions": 2,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "ja_jp",
+      "country": "JP",
+      "lang": "ja",
+      "name": "Japanese (JP)",
+      "avg_editions_per_title": 21.9,
+      "titles_with_free": 10,
+      "free_block_pct": 100.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 2.99,
+      "paid_q25_eur": 1.22,
+      "paid_q75_eur": 4.7,
+      "paid_median_local": 490.0,
+      "currency": "JPY",
+      "total_ratings_sum": 30504,
+      "avg_ratings_per_title": 3050.4,
+      "paid_ratings_sum": 190,
+      "paid_editions_count": 199,
+      "details": [
+        {
+          "author": "夏目漱石",
+          "title": "こころ",
+          "editions": 30,
+          "has_free": true,
+          "ratings": 7172,
+          "paid_ratings": 55
+        },
+        {
+          "author": "夏目漱石",
+          "title": "吾輩は猫である",
+          "editions": 26,
+          "has_free": true,
+          "ratings": 1280,
+          "paid_ratings": 15
+        },
+        {
+          "author": "太宰治",
+          "title": "人間失格",
+          "editions": 36,
+          "has_free": true,
+          "ratings": 9819,
+          "paid_ratings": 79
+        },
+        {
+          "author": "芥川龍之介",
+          "title": "羅生門",
+          "editions": 25,
+          "has_free": true,
+          "ratings": 3108,
+          "paid_ratings": 22
+        },
+        {
+          "author": "宮沢賢治",
+          "title": "銀河鉄道の夜",
+          "editions": 39,
+          "has_free": true,
+          "ratings": 4632,
+          "paid_ratings": 14
+        },
+        {
+          "author": "森鷗外",
+          "title": "舞姫",
+          "editions": 1,
+          "has_free": true,
+          "ratings": 361,
+          "paid_ratings": 0
+        },
+        {
+          "author": "樋口一葉",
+          "title": "たけくらべ",
+          "editions": 12,
+          "has_free": true,
+          "ratings": 80,
+          "paid_ratings": 5
+        },
+        {
+          "author": "中島敦",
+          "title": "山月記",
+          "editions": 19,
+          "has_free": true,
+          "ratings": 1317,
+          "paid_ratings": 0
+        },
+        {
+          "author": "坂口安吾",
+          "title": "堕落論",
+          "editions": 18,
+          "has_free": true,
+          "ratings": 644,
+          "paid_ratings": 0
+        },
+        {
+          "author": "梶井基次郎",
+          "title": "檸檬",
+          "editions": 13,
+          "has_free": true,
+          "ratings": 2091,
+          "paid_ratings": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1234 @@
+{
+  "description": "Tier-2 depth check (rank #30-#250 classics) across 12 contender storefronts",
+  "generated_at_utc": "2026-12-01T17:44:30.142464+00:00",
+  "fx_to_eur": {
+    "USD": 0.92,
+    "EUR": 1.0,
+    "CHF": 1.06,
+    "GBP": 1.18,
+    "DKK": 0.134,
+    "SEK": 0.088,
+    "NOK": 0.085,
+    "PLN": 0.235,
+    "HUF": 0.0025,
+    "RON": 0.2,
+    "MXN": 0.048,
+    "BRL": 0.165,
+    "JPY": 0.0061,
+    "BGN": 0.51
+  },
+  "markets": [
+    {
+      "code": "nl_nl",
+      "country": "NL",
+      "lang": "nl",
+      "name": "Dutch (NL/BE) — Tier 2",
+      "avg_editions_per_title": 2.8,
+      "titles_with_free": 3,
+      "free_block_pct": 30.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 2.74,
+      "paid_q25_eur": 1.99,
+      "paid_q75_eur": 5.49,
+      "paid_median_local": 2.74,
+      "currency": "EUR",
+      "total_ratings_sum": 11,
+      "avg_ratings_per_title": 1.1,
+      "paid_ratings_sum": 0,
+      "paid_editions_count": 24,
+      "details": [
+        {
+          "author": "Marcellus Emants",
+          "title": "Een nagelaten bekentenis",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Frederik van Eeden",
+          "title": "Van de koele meren des doods",
+          "editions": 3,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Louis Couperus",
+          "title": "Van oude menschen",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Multatuli",
+          "title": "Woutertje Pieterse",
+          "editions": 7,
+          "has_free": true,
+          "ratings": 5,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Carry van Bruggen",
+          "title": "Eva",
+          "editions": 3,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Stijn Streuvels",
+          "title": "De vlaschaard",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Cyriel Buysse",
+          "title": "Het recht van de sterkste",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Jacob van Lennep",
+          "title": "Ferdinand Huyck",
+          "editions": 4,
+          "has_free": true,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Bosboom-Toussaint",
+          "title": "Majoor Frans",
+          "editions": 6,
+          "has_free": true,
+          "ratings": 6,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Herman Gorter",
+          "title": "Mei",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "fr_fr",
+      "country": "FR",
+      "lang": "fr",
+      "name": "French (FR/CA/CH/BE/LU) — Tier 2",
+      "avg_editions_per_title": 37.9,
+      "titles_with_free": 10,
+      "free_block_pct": 100.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 2.99,
+      "paid_q25_eur": 1.49,
+      "paid_q75_eur": 4.99,
+      "paid_median_local": 2.99,
+      "currency": "EUR",
+      "total_ratings_sum": 920,
+      "avg_ratings_per_title": 92.0,
+      "paid_ratings_sum": 5,
+      "paid_editions_count": 360,
+      "details": [
+        {
+          "author": "Émile Zola",
+          "title": "La Bête humaine",
+          "editions": 58,
+          "has_free": true,
+          "ratings": 193,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Émile Zola",
+          "title": "L'Assommoir",
+          "editions": 59,
+          "has_free": true,
+          "ratings": 180,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Honoré de Balzac",
+          "title": "Illusions perdues",
+          "editions": 36,
+          "has_free": true,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Guy de Maupassant",
+          "title": "Pierre et Jean",
+          "editions": 57,
+          "has_free": true,
+          "ratings": 250,
+          "paid_ratings": 0
+        },
+        {
+          "author": "George Sand",
+          "title": "La Mare au diable",
+          "editions": 39,
+          "has_free": true,
+          "ratings": 244,
+          "paid_ratings": 5
+        },
+        {
+          "author": "Barbey d'Aurevilly",
+          "title": "Les Diaboliques",
+          "editions": 29,
+          "has_free": true,
+          "ratings": 10,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Villiers de l'Isle-Adam",
+          "title": "L'Ève future",
+          "editions": 15,
+          "has_free": true,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Eugène Fromentin",
+          "title": "Dominique",
+          "editions": 11,
+          "has_free": true,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Alphonse Daudet",
+          "title": "Tartarin de Tarascon",
+          "editions": 43,
+          "has_free": true,
+          "ratings": 18,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Octave Mirbeau",
+          "title": "Le Journal d'une femme de chambre",
+          "editions": 32,
+          "has_free": true,
+          "ratings": 25,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "es_es",
+      "country": "ES",
+      "lang": "es",
+      "name": "Spanish (ES) — Tier 2",
+      "avg_editions_per_title": 24.1,
+      "titles_with_free": 6,
+      "free_block_pct": 60.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 2.49,
+      "paid_q25_eur": 0.99,
+      "paid_q75_eur": 3.49,
+      "paid_median_local": 2.49,
+      "currency": "EUR",
+      "total_ratings_sum": 971,
+      "avg_ratings_per_title": 97.1,
+      "paid_ratings_sum": 38,
+      "paid_editions_count": 229,
+      "details": [
+        {
+          "author": "Benito Pérez Galdós",
+          "title": "Misericordia",
+          "editions": 33,
+          "has_free": true,
+          "ratings": 118,
+          "paid_ratings": 5
+        },
+        {
+          "author": "Benito Pérez Galdós",
+          "title": "Doña Perfecta",
+          "editions": 59,
+          "has_free": true,
+          "ratings": 182,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Benito Pérez Galdós",
+          "title": "Trafalgar",
+          "editions": 49,
+          "has_free": true,
+          "ratings": 543,
+          "paid_ratings": 33
+        },
+        {
+          "author": "Pío Baroja",
+          "title": "Zalacaín el aventurero",
+          "editions": 3,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Valle-Inclán",
+          "title": "Sonata de otoño",
+          "editions": 12,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Emilia Pardo Bazán",
+          "title": "La madre naturaleza",
+          "editions": 24,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Juan Valera",
+          "title": "Juanita la Larga",
+          "editions": 14,
+          "has_free": true,
+          "ratings": 63,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Pedro Antonio de Alarcón",
+          "title": "El sombrero de tres picos",
+          "editions": 22,
+          "has_free": true,
+          "ratings": 41,
+          "paid_ratings": 0
+        },
+        {
+          "author": "José María de Pereda",
+          "title": "Peñas arriba",
+          "editions": 13,
+          "has_free": true,
+          "ratings": 24,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Armando Palacio Valdés",
+          "title": "La hermana San Sulpicio",
+          "editions": 12,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "es_mx",
+      "country": "MX",
+      "lang": "es",
+      "name": "Spanish LatAm (MX) — Tier 2",
+      "avg_editions_per_title": 19.0,
+      "titles_with_free": 4,
+      "free_block_pct": 40.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 1.87,
+      "paid_q25_eur": 1.2,
+      "paid_q75_eur": 3.79,
+      "paid_median_local": 39.0,
+      "currency": "MXN",
+      "total_ratings_sum": 208,
+      "avg_ratings_per_title": 20.8,
+      "paid_ratings_sum": 83,
+      "paid_editions_count": 186,
+      "details": [
+        {
+          "author": "Benito Pérez Galdós",
+          "title": "Misericordia",
+          "editions": 30,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Benito Pérez Galdós",
+          "title": "Doña Perfecta",
+          "editions": 49,
+          "has_free": false,
+          "ratings": 5,
+          "paid_ratings": 5
+        },
+        {
+          "author": "Mariano Azuela",
+          "title": "Los de abajo",
+          "editions": 7,
+          "has_free": true,
+          "ratings": 81,
+          "paid_ratings": 55
+        },
+        {
+          "author": "Ricardo Palma",
+          "title": "Tradiciones peruanas",
+          "editions": 37,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Horacio Quiroga",
+          "title": "Anaconda",
+          "editions": 14,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "José Mármol",
+          "title": "Amalia",
+          "editions": 9,
+          "has_free": true,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Ignacio Manuel Altamirano",
+          "title": "Clemencia",
+          "editions": 18,
+          "has_free": false,
+          "ratings": 18,
+          "paid_ratings": 18
+        },
+        {
+          "author": "Manuel Payno",
+          "title": "Los bandidos de Río Frío",
+          "editions": 3,
+          "has_free": true,
+          "ratings": 59,
+          "paid_ratings": 0
+        },
+        {
+          "author": "José Eustasio Rivera",
+          "title": "La vorágine",
+          "editions": 15,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Federico Gamboa",
+          "title": "Santa",
+          "editions": 8,
+          "has_free": true,
+          "ratings": 45,
+          "paid_ratings": 5
+        }
+      ]
+    },
+    {
+      "code": "pt_br",
+      "country": "BR",
+      "lang": "pt",
+      "name": "Portuguese Brazil (BR) — Tier 2",
+      "avg_editions_per_title": 13.6,
+      "titles_with_free": 3,
+      "free_block_pct": 30.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 1.8,
+      "paid_q25_eur": 0.81,
+      "paid_q75_eur": 4.36,
+      "paid_median_local": 10.9,
+      "currency": "BRL",
+      "total_ratings_sum": 295,
+      "avg_ratings_per_title": 29.5,
+      "paid_ratings_sum": 177,
+      "paid_editions_count": 133,
+      "details": [
+        {
+          "author": "Machado de Assis",
+          "title": "Quincas Borba",
+          "editions": 45,
+          "has_free": false,
+          "ratings": 88,
+          "paid_ratings": 88
+        },
+        {
+          "author": "Machado de Assis",
+          "title": "Esaú e Jacó",
+          "editions": 17,
+          "has_free": false,
+          "ratings": 20,
+          "paid_ratings": 20
+        },
+        {
+          "author": "Lima Barreto",
+          "title": "Clara dos Anjos",
+          "editions": 16,
+          "has_free": false,
+          "ratings": 47,
+          "paid_ratings": 47
+        },
+        {
+          "author": "Eça de Queirós",
+          "title": "A Ilustre Casa de Ramires",
+          "editions": 16,
+          "has_free": true,
+          "ratings": 23,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Eça de Queirós",
+          "title": "A Cidade e as Serras",
+          "editions": 23,
+          "has_free": true,
+          "ratings": 52,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Camilo Castelo Branco",
+          "title": "A Queda dum Anjo",
+          "editions": 1,
+          "has_free": true,
+          "ratings": 43,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Júlio Dinis",
+          "title": "Uma Família Inglesa",
+          "editions": 2,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Aluísio Azevedo",
+          "title": "Casa de Pensão",
+          "editions": 7,
+          "has_free": false,
+          "ratings": 17,
+          "paid_ratings": 17
+        },
+        {
+          "author": "Graça Aranha",
+          "title": "Canaã",
+          "editions": 2,
+          "has_free": false,
+          "ratings": 5,
+          "paid_ratings": 5
+        },
+        {
+          "author": "Visconde de Taunay",
+          "title": "Inocência",
+          "editions": 7,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "pt_pt",
+      "country": "PT",
+      "lang": "pt",
+      "name": "Portuguese Portugal (PT) — Tier 2",
+      "avg_editions_per_title": 9.1,
+      "titles_with_free": 7,
+      "free_block_pct": 70.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 2.49,
+      "paid_q25_eur": 1.49,
+      "paid_q75_eur": 5.24,
+      "paid_median_local": 2.49,
+      "currency": "EUR",
+      "total_ratings_sum": 225,
+      "avg_ratings_per_title": 22.5,
+      "paid_ratings_sum": 0,
+      "paid_editions_count": 81,
+      "details": [
+        {
+          "author": "Eça de Queirós",
+          "title": "A Ilustre Casa de Ramires",
+          "editions": 19,
+          "has_free": true,
+          "ratings": 26,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Eça de Queirós",
+          "title": "A Cidade e as Serras",
+          "editions": 23,
+          "has_free": true,
+          "ratings": 105,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Eça de Queirós",
+          "title": "A Relíquia",
+          "editions": 21,
+          "has_free": true,
+          "ratings": 16,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Camilo Castelo Branco",
+          "title": "A Queda dum Anjo",
+          "editions": 1,
+          "has_free": true,
+          "ratings": 38,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Camilo Castelo Branco",
+          "title": "Novelas do Minho",
+          "editions": 7,
+          "has_free": true,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Júlio Dinis",
+          "title": "Uma Família Inglesa",
+          "editions": 2,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Júlio Dinis",
+          "title": "A Morgadinha dos Canaviais",
+          "editions": 4,
+          "has_free": true,
+          "ratings": 40,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Alexandre Herculano",
+          "title": "Eurico, o Presbítero",
+          "editions": 7,
+          "has_free": true,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Almeida Garrett",
+          "title": "Frei Luís de Sousa",
+          "editions": 2,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Raul Brandão",
+          "title": "Húmus",
+          "editions": 5,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "de_de",
+      "country": "DE",
+      "lang": "de",
+      "name": "German DE/AT — Tier 2",
+      "avg_editions_per_title": 19.7,
+      "titles_with_free": 3,
+      "free_block_pct": 30.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 1.99,
+      "paid_q25_eur": 0.99,
+      "paid_q75_eur": 3.12,
+      "paid_median_local": 1.99,
+      "currency": "EUR",
+      "total_ratings_sum": 42,
+      "avg_ratings_per_title": 4.2,
+      "paid_ratings_sum": 6,
+      "paid_editions_count": 194,
+      "details": [
+        {
+          "author": "Theodor Fontane",
+          "title": "Der Stechlin",
+          "editions": 33,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Theodor Fontane",
+          "title": "Irrungen, Wirrungen",
+          "editions": 25,
+          "has_free": false,
+          "ratings": 6,
+          "paid_ratings": 6
+        },
+        {
+          "author": "Adalbert Stifter",
+          "title": "Der Nachsommer",
+          "editions": 15,
+          "has_free": true,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Wilhelm Raabe",
+          "title": "Die Chronik der Sperlingsgasse",
+          "editions": 11,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Theodor Storm",
+          "title": "Pole Poppenspäler",
+          "editions": 18,
+          "has_free": true,
+          "ratings": 36,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Conrad Ferdinand Meyer",
+          "title": "Jürg Jenatsch",
+          "editions": 6,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Gottfried Keller",
+          "title": "Die Leute von Seldwyla",
+          "editions": 35,
+          "has_free": true,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Marie von Ebner-Eschenbach",
+          "title": "Das Gemeindekind",
+          "editions": 9,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Arthur Schnitzler",
+          "title": "Leutnant Gustl",
+          "editions": 13,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Joseph Roth",
+          "title": "Radetzkymarsch",
+          "editions": 32,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "de_ch",
+      "country": "CH",
+      "lang": "de",
+      "name": "German Switzerland (CH) — Tier 2",
+      "avg_editions_per_title": 17.6,
+      "titles_with_free": 2,
+      "free_block_pct": 20.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 2.12,
+      "paid_q25_eur": 1.06,
+      "paid_q75_eur": 4.24,
+      "paid_median_local": 2.0,
+      "currency": "CHF",
+      "total_ratings_sum": 0,
+      "avg_ratings_per_title": 0.0,
+      "paid_ratings_sum": 0,
+      "paid_editions_count": 174,
+      "details": [
+        {
+          "author": "Theodor Fontane",
+          "title": "Der Stechlin",
+          "editions": 33,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Adalbert Stifter",
+          "title": "Der Nachsommer",
+          "editions": 16,
+          "has_free": true,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Wilhelm Raabe",
+          "title": "Die Chronik der Sperlingsgasse",
+          "editions": 11,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Conrad Ferdinand Meyer",
+          "title": "Jürg Jenatsch",
+          "editions": 6,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Gottfried Keller",
+          "title": "Die Leute von Seldwyla",
+          "editions": 36,
+          "has_free": true,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Jeremias Gotthelf",
+          "title": "Uli der Knecht",
+          "editions": 14,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Robert Walser",
+          "title": "Jakob von Gunten",
+          "editions": 6,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Arthur Schnitzler",
+          "title": "Leutnant Gustl",
+          "editions": 13,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Joseph Roth",
+          "title": "Radetzkymarsch",
+          "editions": 32,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Marie von Ebner-Eschenbach",
+          "title": "Das Gemeindekind",
+          "editions": 9,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "en_us",
+      "country": "US",
+      "lang": "en",
+      "name": "English (US) — Tier 2",
+      "avg_editions_per_title": 58.0,
+      "titles_with_free": 10,
+      "free_block_pct": 100.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 1.83,
+      "paid_q25_eur": 0.91,
+      "paid_q75_eur": 4.59,
+      "paid_median_local": 1.99,
+      "currency": "USD",
+      "total_ratings_sum": 1249,
+      "avg_ratings_per_title": 124.9,
+      "paid_ratings_sum": 105,
+      "paid_editions_count": 547,
+      "details": [
+        {
+          "author": "Anthony Trollope",
+          "title": "The Way We Live Now",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 129,
+          "paid_ratings": 0
+        },
+        {
+          "author": "George Gissing",
+          "title": "New Grub Street",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 18,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Wilkie Collins",
+          "title": "Armadale",
+          "editions": 59,
+          "has_free": true,
+          "ratings": 49,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Elizabeth Gaskell",
+          "title": "Wives and Daughters",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 223,
+          "paid_ratings": 6
+        },
+        {
+          "author": "Arnold Bennett",
+          "title": "The Old Wives' Tale",
+          "editions": 42,
+          "has_free": true,
+          "ratings": 14,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Edith Wharton",
+          "title": "The Custom of the Country",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 220,
+          "paid_ratings": 50
+        },
+        {
+          "author": "Theodore Dreiser",
+          "title": "Sister Carrie",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 71,
+          "paid_ratings": 12
+        },
+        {
+          "author": "Sherwood Anderson",
+          "title": "Winesburg, Ohio",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 171,
+          "paid_ratings": 37
+        },
+        {
+          "author": "Joseph Conrad",
+          "title": "Nostromo",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 35,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Thomas Hardy",
+          "title": "The Mayor of Casterbridge",
+          "editions": 59,
+          "has_free": true,
+          "ratings": 319,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "hu_hu",
+      "country": "HU",
+      "lang": "hu",
+      "name": "Hungarian (HU) — Tier 2",
+      "avg_editions_per_title": 3.8,
+      "titles_with_free": 0,
+      "free_block_pct": 0.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 1.25,
+      "paid_q25_eur": 1.0,
+      "paid_q75_eur": 2.0,
+      "paid_median_local": 499.0,
+      "currency": "HUF",
+      "total_ratings_sum": 32,
+      "avg_ratings_per_title": 3.2,
+      "paid_ratings_sum": 32,
+      "paid_editions_count": 38,
+      "details": [
+        {
+          "author": "Jókai Mór",
+          "title": "Fekete gyémántok",
+          "editions": 2,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Jókai Mór",
+          "title": "Egy magyar nábob",
+          "editions": 6,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Mikszáth Kálmán",
+          "title": "Különös házasság",
+          "editions": 3,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Mikszáth Kálmán",
+          "title": "Beszterce ostroma",
+          "editions": 4,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Móricz Zsigmond",
+          "title": "Rokonok",
+          "editions": 5,
+          "has_free": false,
+          "ratings": 6,
+          "paid_ratings": 6
+        },
+        {
+          "author": "Móricz Zsigmond",
+          "title": "Légy jó mindhalálig",
+          "editions": 6,
+          "has_free": false,
+          "ratings": 8,
+          "paid_ratings": 8
+        },
+        {
+          "author": "Kosztolányi Dezső",
+          "title": "Pacsirta",
+          "editions": 3,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Kosztolányi Dezső",
+          "title": "Aranysárkány",
+          "editions": 3,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Krúdy Gyula",
+          "title": "A vörös postakocsi",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Gárdonyi Géza",
+          "title": "A láthatatlan ember",
+          "editions": 5,
+          "has_free": false,
+          "ratings": 18,
+          "paid_ratings": 18
+        }
+      ]
+    },
+    {
+      "code": "da_dk",
+      "country": "DK",
+      "lang": "da",
+      "name": "Danish (DK) — Tier 2",
+      "avg_editions_per_title": 4.7,
+      "titles_with_free": 2,
+      "free_block_pct": 20.0,
+      "titles_with_zero_editions": 0,
+      "paid_median_eur": 6.57,
+      "paid_q25_eur": 5.43,
+      "paid_q75_eur": 10.59,
+      "paid_median_local": 49.0,
+      "currency": "DKK",
+      "total_ratings_sum": 0,
+      "avg_ratings_per_title": 0.0,
+      "paid_ratings_sum": 0,
+      "paid_editions_count": 45,
+      "details": [
+        {
+          "author": "Steen Steensen Blicher",
+          "title": "Brudstykker af en Landsbydegns Dagbog",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Steen Steensen Blicher",
+          "title": "Hosekræmmeren",
+          "editions": 3,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Henrik Pontoppidan",
+          "title": "Det forjættede Land",
+          "editions": 8,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Henrik Pontoppidan",
+          "title": "Nattevagt",
+          "editions": 3,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Herman Bang",
+          "title": "Tine",
+          "editions": 11,
+          "has_free": true,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Herman Bang",
+          "title": "Stuk",
+          "editions": 7,
+          "has_free": true,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Jeppe Aakjær",
+          "title": "Vredens Børn",
+          "editions": 2,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Gustav Wied",
+          "title": "Livsens Ondskab",
+          "editions": 3,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Martin Andersen Nexø",
+          "title": "Pelle Erobreren",
+          "editions": 7,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Meïr Aron Goldschmidt",
+          "title": "En Jøde",
+          "editions": 2,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        }
+      ]
+    },
+    {
+      "code": "nb_no",
+      "country": "NO",
+      "lang": "nb",
+      "name": "Norwegian (NO) — Tier 2",
+      "avg_editions_per_title": 9.5,
+      "titles_with_free": 3,
+      "free_block_pct": 30.0,
+      "titles_with_zero_editions": 2,
+      "paid_median_eur": 2.12,
+      "paid_q25_eur": 1.02,
+      "paid_q75_eur": 5.02,
+      "paid_median_local": 25.0,
+      "currency": "NOK",
+      "total_ratings_sum": 16,
+      "avg_ratings_per_title": 1.6,
+      "paid_ratings_sum": 0,
+      "paid_editions_count": 87,
+      "details": [
+        {
+          "author": "Henrik Ibsen",
+          "title": "Vildanden",
+          "editions": 5,
+          "has_free": true,
+          "ratings": 16,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Henrik Ibsen",
+          "title": "Hedda Gabler",
+          "editions": 60,
+          "has_free": true,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Knut Hamsun",
+          "title": "Victoria",
+          "editions": 19,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Knut Hamsun",
+          "title": "Mysterier",
+          "editions": 2,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Alexander Kielland",
+          "title": "Skipper Worse",
+          "editions": 4,
+          "has_free": true,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Jonas Lie",
+          "title": "Kommandørens Døtre",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Amalie Skram",
+          "title": "Constance Ring",
+          "editions": 3,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Arne Garborg",
+          "title": "Fred",
+          "editions": 1,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Bjørnstjerne Bjørnson",
+          "title": "En glad Gut",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        },
+        {
+          "author": "Camilla Collett",
+          "title": "Amtmandens Døtre",
+          "editions": 0,
+          "has_free": false,
+          "ratings": 0,
+          "paid_ratings": 0
+        }
+      ]
+    }
+  ]
+}
