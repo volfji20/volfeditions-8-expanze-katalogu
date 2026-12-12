@@ -1,0 +1,398 @@
+# SK vlna 2: kurátorovaný výběr podle STRATEGIE.md (agent E, 10. 12. 2026)
+# Všichni: vylouceni.py = PONECHAT, bez vydání zdarma, nejlevnější placené ≥ 1,99 EUR (min_tier 4), < 5 vydání.
+# Aktivní jen díla se zdrojem sk.wikisource.org; Zlatý fond SME stahni.py neumí → zakomentováno (# ZLATYFOND: url).
+# slova: u Wikizdrojů počet slov stránky, u Zlatého fondu odhad.
+
+# --- aktivní: zdroj sk.wikisource.org (4) ----------------------------------------
+[[dilo]]
+autor = "Andrej Sládkovič"
+nazev = "Detvan"
+rok = 1853
+zanr = "digte"
+skupina = "A"
+slova = 14500
+zdroj = "https://sk.wikisource.org/wiki/Detvan"
+# rýmovaná poéma, výjimka: povinné čítanie; konkurence 1× 3,99 EUR; původ textu na Wikizdrojích neuveden (stránka z r. 2012), ověřit, že nejde o kopii Zlatého fondu
+
+[[dilo]]
+autor = "Jozef Miloslav Hurban"
+nazev = "Od Silvestra do Troch kráľov"
+rok = 1847
+zanr = "roman"
+skupina = "B"
+slova = 25000
+zdroj = "https://sk.wikisource.org/wiki/Od_Silvestra_do_Troch_kr%C3%A1%C4%BEov"
+# konkurence 1× 2,99 EUR
+
+[[dilo]]
+autor = "Jonáš Záborský"
+nazev = "Dva dni v Chujave"
+rok = 1873
+zanr = "roman"
+skupina = "B"
+slova = 21000
+zdroj = "https://sk.wikisource.org/wiki/Dva_dni_v_Chujave"
+# stránka má šablónu Upraviť: zkontrolovat čištění; zdroj Klasici.sk
+
+[[dilo]]
+autor = "Jozef Miloslav Hurban"
+nazev = "Svadba kráľa veľkomoravského"
+rok = 1844
+zanr = "noveller"
+skupina = "C"
+slova = 12000
+zdroj = "https://sk.wikisource.org/wiki/Svadba_kr%C3%A1le_ve%C4%BEkomoravsk%C3%A9ho"
+# motto J. Kollára česky
+
+# --- zakomentováno: zdroj Zlatý fond SME (35), skupiny A 15, B 14, C 6 ----------
+# NEODKOMENTOVÁVAT bez licence: texty ZF jsou CC BY-NC-ND 2.5 + databázové právo Petit Press (komerční extrakce jen se
+# smlouvou), viz STRATEGIE.md. Díla samotná jsou volná: jiný zdroj (Slovakiana/Kramerius SNK) lze dosadit do `zdroj`.
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/18/Hviezdoslav_Hajnikova-zena
+# [[dilo]]
+# autor = "Pavol Országh Hviezdoslav"
+# nazev = "Hájnikova žena"
+# rok = 1886
+# zanr = "digte"
+# skupina = "A"
+# slova = 36000  # odhad
+# # rýmovaný epos, výjimka (povinné čítanie), bez vydání; text je i na https://sk.wikisource.org/wiki/H%C3%A1jnikova_%C5%BEena, ale převzatý ze Zlatého fondu (licence ZF, viz STRATEGIE)
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/22/Kukucin_Dom-v-strani
+# [[dilo]]
+# autor = "Martin Kukučín"
+# nazev = "Dom v stráni"
+# rok = 1904
+# zanr = "roman"
+# skupina = "A"
+# slova = 75000  # odhad
+# # konkurence 2× od 2,99
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/185/Kukucin_Ked-bacik-z-Chocholova-umrie
+# [[dilo]]
+# autor = "Martin Kukučín"
+# nazev = "Keď báčik z Chochoľova umrie"
+# rok = 1890
+# zanr = "noveller"
+# skupina = "A"
+# slova = 12000  # odhad
+# # konkurence 1× 1,99 (= naše dno)
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/200/Kukucin_Mlade-leta
+# [[dilo]]
+# autor = "Martin Kukučín"
+# nazev = "Mladé letá"
+# rok = 1889
+# zanr = "roman"
+# skupina = "A"
+# slova = 30000  # odhad
+# # konkurence 1× 2,49
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/106/Kukucin_Neprebudeny
+# [[dilo]]
+# autor = "Martin Kukučín"
+# nazev = "Neprebudený"
+# rok = 1886
+# zanr = "noveller"
+# skupina = "A"
+# slova = 9000  # odhad
+# # bez vydání
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/3050/Slancikova-Timrava_Tapakovci
+# [[dilo]]
+# autor = "Božena Slančíková-Timrava"
+# nazev = "Ťapákovci"
+# rok = 1914
+# zanr = "roman"
+# skupina = "A"
+# slova = 10500  # odhad
+# # konkurence 2× od 2,49
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/3059/Slancikova-Timrava_Hrdinovia
+# [[dilo]]
+# autor = "Božena Slančíková-Timrava"
+# nazev = "Hrdinovia"
+# rok = 1918
+# zanr = "roman"
+# skupina = "A"
+# slova = 30000  # odhad
+# # bez vydání
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/462/Tajovsky_Statky-zmatky
+# [[dilo]]
+# autor = "Jozef Gregor Tajovský"
+# nazev = "Statky-zmätky"
+# rok = 1909
+# zanr = "drama"
+# skupina = "A"
+# slova = 15000  # odhad
+# # konkurence 1× 2,99
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/894/GregorTajovsky_Zensky-zakon
+# [[dilo]]
+# autor = "Jozef Gregor Tajovský"
+# nazev = "Ženský zákon"
+# rok = 1900
+# zanr = "drama"
+# skupina = "A"
+# slova = 12000  # odhad
+# # konkurence 1× 2,99
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/164/Jesensky_Demokrati-prvy-diel + https://zlatyfond.sme.sk/dielo/181/Jesensky_Demokrati-druhy-diel
+# [[dilo]]
+# autor = "Janko Jesenský"
+# nazev = "Demokrati"
+# rok = 1934
+# zanr = "roman"
+# skupina = "A"
+# slova = 90000  # odhad
+# # bez vydání; 2 díly v jedné knize; vydáno 1934–38, autor †1945
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/70/Jesensky_Malomestske-rozpravky
+# [[dilo]]
+# autor = "Janko Jesenský"
+# nazev = "Malomestské rozprávky"
+# rok = 1913
+# zanr = "noveller"
+# skupina = "A"
+# slova = 40000  # odhad
+# # konkurence 1× 4,99
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/219/Vajansky_Sucha-ratolest
+# [[dilo]]
+# autor = "Svetozár Hurban Vajanský"
+# nazev = "Suchá ratolesť"
+# rok = 1884
+# zanr = "roman"
+# skupina = "A"
+# slova = 70000  # odhad
+# # bez vydání
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/67/Kalinciak_Restavracia-Obrazy-z-nedavnych-cias
+# [[dilo]]
+# autor = "Ján Kalinčiak"
+# nazev = "Reštavrácia"
+# rok = 1860
+# zanr = "roman"
+# skupina = "A"
+# slova = 60000  # odhad
+# # konkurence 1× 3,49
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/199/Nadasi-Jege_Adam-Sangala
+# [[dilo]]
+# autor = "Ladislav Nádaši-Jégé"
+# nazev = "Adam Šangala"
+# rok = 1923
+# zanr = "roman"
+# skupina = "A"
+# slova = 90000  # odhad
+# # bez vydání
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/243/Palarik_Zmierenie-alebo-Dobrodruzstvo-pri-obzinkoch
+# [[dilo]]
+# autor = "Ján Palárik"
+# nazev = "Zmierenie alebo Dobrodružstvo pri obžinkoch"
+# rok = 1862
+# zanr = "drama"
+# skupina = "A"
+# slova = 20000  # odhad
+# # bez vydání
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/442/Kukucin_Lukas-Blahosej-Krason
+# [[dilo]]
+# autor = "Martin Kukučín"
+# nazev = "Lukáš Blahosej Krasoň"
+# rok = 1890
+# zanr = "roman"
+# skupina = "B"
+# slova = 25000  # odhad
+# # bez vydání
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/1115/Kukucin_Zo-stupna-na-stupen
+# [[dilo]]
+# autor = "Martin Kukučín"
+# nazev = "Zo stupňa na stupeň"
+# rok = 1885
+# zanr = "noveller"
+# skupina = "B"
+# slova = 20000  # odhad
+# # bez vydání
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/1120/Kukucin_Ticha-voda
+# [[dilo]]
+# autor = "Martin Kukučín"
+# nazev = "Tichá voda"
+# rok = 1892
+# zanr = "noveller"
+# skupina = "B"
+# slova = 18000  # odhad
+# # bez vydání
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/3044/Slancikova-Timrava_Bez-hrdosti
+# [[dilo]]
+# autor = "Božena Slančíková-Timrava"
+# nazev = "Bez hrdosti"
+# rok = 1905
+# zanr = "roman"
+# skupina = "B"
+# slova = 25000  # odhad
+# # konkurence 1× 3,49
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/3036/Slancikova-Timrava_Velke-stastie
+# [[dilo]]
+# autor = "Božena Slančíková-Timrava"
+# nazev = "Veľké šťastie"
+# rok = 1907
+# zanr = "roman"
+# skupina = "B"
+# slova = 20000  # odhad
+# # konkurence 2× od 2,49
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/3064/Slancikova-Timrava_Skon-Pala-Rocku
+# [[dilo]]
+# autor = "Božena Slančíková-Timrava"
+# nazev = "Skon Paľa Ročku"
+# rok = 1908
+# zanr = "noveller"
+# skupina = "B"
+# slova = 10000  # odhad
+# # bez vydání
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/885/Tajovsky_Smrt-Durka-Langsfelda
+# [[dilo]]
+# autor = "Jozef Gregor Tajovský"
+# nazev = "Smrť Ďurka Langsfelda"
+# rok = 1923
+# zanr = "drama"
+# skupina = "B"
+# slova = 10000  # odhad
+# # bez vydání
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/160/Vajansky_Letiace-tiene
+# [[dilo]]
+# autor = "Svetozár Hurban Vajanský"
+# nazev = "Letiace tiene"
+# rok = 1883
+# zanr = "roman"
+# skupina = "B"
+# slova = 50000  # odhad
+# # bez vydání
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/383/Vajansky_Kotlin-Cast-prva + https://zlatyfond.sme.sk/dielo/384/Vajansky_Kotlin-Cast-druha + https://zlatyfond.sme.sk/dielo/385/Vajansky_Kotlin-Cast-tretia
+# [[dilo]]
+# autor = "Svetozár Hurban Vajanský"
+# nazev = "Kotlín"
+# rok = 1901
+# zanr = "roman"
+# skupina = "B"
+# slova = 120000  # odhad
+# # bez vydání; 3 části v jedné knize
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/1491/Royova_Bez-Boha-na-svete
+# [[dilo]]
+# autor = "Kristína Royová"
+# nazev = "Bez Boha na svete"
+# rok = 1893
+# zanr = "roman"
+# skupina = "B"
+# slova = 30000  # odhad
+# # bez vydání
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/178/Razus_Marosko
+# [[dilo]]
+# autor = "Martin Rázus"
+# nazev = "Maroško"
+# rok = 1932
+# zanr = "roman"
+# skupina = "B"
+# slova = 30000  # odhad
+# # bez vydání
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/293/Vansova_Sirota-Podhradskych
+# [[dilo]]
+# autor = "Terézia Vansová"
+# nazev = "Sirota Podhradských"
+# rok = 1889
+# zanr = "roman"
+# skupina = "B"
+# slova = 60000  # odhad
+# # konkurence 1× 3,99
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/141/Marothy-Soltesova_Moje-deti
+# [[dilo]]
+# autor = "Elena Maróthy-Šoltésová"
+# nazev = "Moje deti"
+# rok = 1923
+# zanr = "memoir"
+# skupina = "B"
+# slova = 60000  # odhad
+# # konkurence 1× 5,49
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/5/Palarik_Inkognito
+# [[dilo]]
+# autor = "Ján Palárik"
+# nazev = "Inkognito"
+# rok = 1858
+# zanr = "drama"
+# skupina = "B"
+# slova = 18000  # odhad
+# # bez vydání
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/1118/Kukucin_Koniec-a-zaciatok
+# [[dilo]]
+# autor = "Martin Kukučín"
+# nazev = "Koniec a začiatok"
+# rok = 1922
+# zanr = "noveller"
+# skupina = "C"
+# slova = 15000  # odhad
+# # konkurence 1× 2,99
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/3062/Slancikova-Timrava_Vsetko-za-narod
+# [[dilo]]
+# autor = "Božena Slančíková-Timrava"
+# nazev = "Všetko za národ"
+# rok = 1926
+# zanr = "noveller"
+# skupina = "C"
+# slova = 12000  # odhad
+# # bez vydání
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/184/Razus_Marosko-studuje
+# [[dilo]]
+# autor = "Martin Rázus"
+# nazev = "Maroško študuje"
+# rok = 1933
+# zanr = "roman"
+# skupina = "C"
+# slova = 40000  # odhad
+# # bez vydání
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/117/Kalinciak_Mnich
+# [[dilo]]
+# autor = "Ján Kalinčiak"
+# nazev = "Mních"
+# rok = 1846
+# zanr = "noveller"
+# skupina = "C"
+# slova = 20000  # odhad
+# # konkurence 1× 1,99 (= naše dno)
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/198/Zaborsky_Faustiada
+# [[dilo]]
+# autor = "Jonáš Záborský"
+# nazev = "Faustiáda"
+# rok = 1864
+# zanr = "digte"
+# skupina = "C"
+# slova = 15000  # odhad
+# # bez vydání; satirický epos (zčásti veršem)
+
+# ZLATYFOND: https://zlatyfond.sme.sk/dielo/47/Hurban_Olejkar
+# [[dilo]]
+# autor = "Jozef Miloslav Hurban"
+# nazev = "Olejkár"
+# rok = 1845
+# zanr = "noveller"
+# skupina = "C"
+# slova = 20000  # odhad
+# # bez vydání

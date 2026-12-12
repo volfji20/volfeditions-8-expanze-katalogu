@@ -1,0 +1,85 @@
+# Deutschsprachige Autoren (Original deutsch), Tod ≤ 1955; Ergänzung zum Kanon in katalog.py (Agent E, 10. 12. 2026)
+Gustav Freytag|1816|1895
+Felix Dahn|1834|1912
+Peter Rosegger|1843|1918
+Ludwig Anzengruber|1839|1889
+Ludwig Thoma|1867|1921
+Hermann Löns|1866|1914
+Clara Viebig|1860|1952
+Ricarda Huch|1864|1947
+Fanny Lewald|1811|1889
+Eugenie Marlitt|1825|1887
+Ludwig Tieck|1773|1853
+Clemens Brentano|1778|1842
+Achim von Arnim|1781|1831
+Jean Paul|1763|1825
+Gotthold Ephraim Lessing|1729|1781
+Christoph Martin Wieland|1733|1813
+Friedrich de la Motte Fouqué|1777|1843
+Adelbert von Chamisso|1781|1838
+Wilhelm Busch|1832|1908
+Christian Morgenstern|1871|1914
+Georg Trakl|1887|1914
+Georg Heym|1887|1912
+Else Lasker-Schüler|1869|1945
+Kurt Tucholsky|1890|1935
+Joachim Ringelnatz|1883|1934
+Hermann Sudermann|1857|1928
+Detlev von Liliencron|1844|1909
+Hermann Bahr|1863|1934
+Peter Altenberg|1859|1919
+Karl Kraus|1874|1936
+Ödön von Horváth|1901|1938
+Robert Musil|1880|1942
+Egon Friedell|1878|1938
+Bertha von Suttner|1843|1914
+Friedrich Gerstäcker|1816|1872
+Charles Sealsfield|1793|1864
+Balduin Möllhausen|1825|1905
+Karl Gutzkow|1811|1878
+Friedrich Spielhagen|1829|1911
+Berthold Auerbach|1812|1882
+Fritz Reuter|1810|1874
+Klabund|1890|1928
+Gustav Schwab|1792|1850
+Ludwig Bechstein|1801|1860
+Otto Ludwig|1813|1865
+Karl Immermann|1796|1840
+Ernst Wiechert|1887|1950
+Waldemar Bonsels|1880|1952
+Hans Fallada|1893|1947
+Ernst Toller|1893|1939
+Max Dauthendey|1867|1918
+Agnes Günther|1863|1911
+Gustav Frenssen|1863|1945
+Arno Holz|1863|1929
+Heinrich Zschokke|1771|1848
+Friedrich Rückert|1788|1866
+Nikolaus Lenau|1802|1850
+Ferdinand Raimund|1790|1836
+Johann Nestroy|1801|1862
+Ludwig Uhland|1787|1862
+Theodor Körner|1791|1813
+# vlna 3 (agent E, 11. 12. 2026)
+Egon Erwin Kisch|1885|1948
+Fritz Oswald Bilse|1878|1951
+Walter Bloem|1868|1951
+Knut Hamsun|1859|1952
+Rudolf Hans Bartsch|1873|1952
+Wilhelmine von Hillern|1836|1916
+Wilhelmine Heimburg|1848|1912
+Alexander Roda Roda|1872|1945
+Wilhelm Speyer|1887|1952
+Max Dreyer|1862|1946
+Adolph Müllner|1774|1829
+Ernst von Wolzogen|1855|1934
+Pauline Wengeroff|1833|1916
+Ida Boy-Ed|1852|1928
+Johanna Spyri|1827|1901
+Marie Bernhard|1852|1937
+Paul Adler|1878|1946
+Hermann Essig|1878|1918
+Otto Ernst|1862|1926
+Hermann Heiberg|1840|1910
+E. Werner|1838|1918
+Carl Schurz|1829|1906

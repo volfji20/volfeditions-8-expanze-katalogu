@@ -1,0 +1,108 @@
+# Návrhy oprav zdrojů de, dávka de-v3-2 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/de/opravy.toml (čte opravy_zdroju.py).
+# Všechny vzory ověřeny simulací main() z opravy_zdroju.py (trh de) nad data/cache/zdroje-surove/<slug>.json; každý najde přesně, co má.
+# „nazvy“ je v opravy_zdroju.py slovník, proto podtabulka [".nazvy"].
+
+["heimburg-antons-erben"]
+# Zdroj = de.wikisource „Antons Erben“ (Die Gartenlaube 1898, Heft 1–14), technicky rozdělený na podstránky /I a /II → 2 kapitoly.
+# Gartenlaube nemá číslované kapitoly; oddíly děj odděluje vodorovnou čarou ({{line|5}}): 14 v části /I, 15 v /II (+ závěrečná).
+# Hranice /I–/II (konec 7. pokračování, „„Christel!“ stöhnt er.“ → „Auf der Landstraße fährt ein Wagen“, o půl roku později)
+# je zároveň předěl děje. Celkem tedy 31 oddílů → kapitoly I–XXXI. Před každý první odstavec za čarou se vloží značka
+# (nahradit, každá ×1) a vlozit_nadpis ji promění v nadpis (značka se spotřebuje, text odstavce zůstane celý).
+# Podnadpis časopisu „Roman von W. Heimburg.“ (1. odstavec) pryč.
+smazat_odstavce = ["Roman von W. Heimburg."]
+nahradit = [
+  ["Anton – seine alte Mutter, die verwitwete", "§II§Anton – seine alte Mutter, die verwitwete"],
+  ["Am andern Morgen, als Anton in Braunschweig ist", "§III§Am andern Morgen, als Anton in Braunschweig ist"],
+  ["Zwei Jahre sind verflossen. Es ist an einem kalten", "§IV§Zwei Jahre sind verflossen. Es ist an einem kalten"],
+  ["Bei Pastors hat die Kunde von dem Verkauf Wartaus", "§V§Bei Pastors hat die Kunde von dem Verkauf Wartaus"],
+  ["Fräulein Tonette sitzt an diesem Abend im Zimmer", "§VI§Fräulein Tonette sitzt an diesem Abend im Zimmer"],
+  ["Was Christel im Pfarrhaus gesehen und gehört", "§VII§Was Christel im Pfarrhaus gesehen und gehört"],
+  ["Droben in ihrer Mädchenstube", "§VIII§Droben in ihrer Mädchenstube"],
+  ["Das Weihnachtsfest ist vorübergezogen, ganz still.", "§IX§Das Weihnachtsfest ist vorübergezogen, ganz still."],
+  ["Am folgenden Tage steht sie wieder fest auf ihren Füßen", "§X§Am folgenden Tage steht sie wieder fest auf ihren Füßen"],
+  ["Auf dem Gottesacker sind die Leidtragenden", "§XI§Auf dem Gottesacker sind die Leidtragenden"],
+  ["Es ist gerade, als ob es in der Luft liege", "§XII§Es ist gerade, als ob es in der Luft liege"],
+  ["Sie ist fort und bleibt fort – Mohrmanns lassen sich scheiden!", "§XIII§Sie ist fort und bleibt fort – Mohrmanns lassen sich scheiden!"],
+  ["Am fünften März haben die Altwitzer reisen wollen", "§XIV§Am fünften März haben die Altwitzer reisen wollen"],
+  ["Vor dem „Hotel Schweizerhof“ in Luzern", "§XV§Vor dem „Hotel Schweizerhof“ in Luzern"],
+  ["Am folgenden Tage lernt Frau Pastorin die Wirtschaft kennen", "§XVII§Am folgenden Tage lernt Frau Pastorin die Wirtschaft kennen"],
+  ["Im Speisezimmer auf Schloß Wartau brennen die Lampen", "§XVIII§Im Speisezimmer auf Schloß Wartau brennen die Lampen"],
+  ["Nun ist’s einen Tag vor der Taufe.", "§XIX§Nun ist’s einen Tag vor der Taufe."],
+  ["Wie das tobt in den Lüften auf einmal!", "§XX§Wie das tobt in den Lüften auf einmal!"],
+  ["„Nur Mut, die Sonne muß wieder scheinen,“ hat Anton", "§XXI§„Nur Mut, die Sonne muß wieder scheinen,“ hat Anton"],
+  ["Anton hat am Begräbnistage einen Kranz geschickt", "§XXII§Anton hat am Begräbnistage einen Kranz geschickt"],
+  ["Ueber Wartau liegt der Novemberhimmel", "§XXIII§Ueber Wartau liegt der Novemberhimmel"],
+  ["„So! Nun sind wir ja so weit,“ sagt Fräulein Tonette", "§XXIV§„So! Nun sind wir ja so weit,“ sagt Fräulein Tonette"],
+  ["Der Winter schleicht vorüber, furchtbar öde und still.", "§XXV§Der Winter schleicht vorüber, furchtbar öde und still."],
+  ["Anton sitzt die halbe Nacht auf mit seinem Inspektor", "§XXVI§Anton sitzt die halbe Nacht auf mit seinem Inspektor"],
+  ["Wieder einmal Herbst, Spätherbst!", "§XXVII§Wieder einmal Herbst, Spätherbst!"],
+  ["Christel schleppt sich ein paar Tage weiter", "§XXVIII§Christel schleppt sich ein paar Tage weiter"],
+  ["Das ist eine Lust in der Kinderstube des Rödershofes!", "§XXIX§Das ist eine Lust in der Kinderstube des Rödershofes!"],
+  ["Scorodowo heißt das Gut", "§XXX§Scorodowo heißt das Gut"],
+  ["„Die Frau is kein Mannsen mehr, die Frau is ein Weibsen", "§XXXI§„Die Frau is kein Mannsen mehr, die Frau is ein Weibsen"],
+]
+vlozit_nadpis = [["§II§", "II"], ["§III§", "III"], ["§IV§", "IV"], ["§V§", "V"], ["§VI§", "VI"], ["§VII§", "VII"], ["§VIII§", "VIII"], ["§IX§", "IX"], ["§X§", "X"], ["§XI§", "XI"], ["§XII§", "XII"], ["§XIII§", "XIII"], ["§XIV§", "XIV"], ["§XV§", "XV"], ["§XVII§", "XVII"], ["§XVIII§", "XVIII"], ["§XIX§", "XIX"], ["§XX§", "XX"], ["§XXI§", "XXI"], ["§XXII§", "XXII"], ["§XXIII§", "XXIII"], ["§XXIV§", "XXIV"], ["§XXV§", "XXV"], ["§XXVI§", "XXVI"], ["§XXVII§", "XXVII"], ["§XXVIII§", "XXVIII"], ["§XXIX§", "XXIX"], ["§XXX§", "XXX"], ["§XXXI§", "XXXI"]]
+
+["heimburg-antons-erben".nazvy]
+"Antons Erben." = "I"
+"II – II" = "XVI"
+
+["roda-schwabylon-oder-der-sturmfreie-junggeselle"]
+# Titulní list (podtitul, „1921“, „Rösl & Cie. / München“, „1.-5. Tausend“, Copyright) před věnováním pryč;
+# věnování Duschanu Petrowitschovi zůstává jako vlastní kapitola „Widmung“ (poznámky přepisovatele a Inhalt odstraňují patičky).
+zacatek = "Dem Oberstleutnant"
+# Za závěrečnou básní „Todesfall“ reklama nakladatele („Von Roda Roda sind erschienen …“) a tiráž tiskárny pryč.
+konec = "Und vom Juristenball."
+# Autorovy poznámky [A]–[D] (písmena) zůstávají; formát je stejný jako „[1] Text.“.
+# „Münchener Sittlichkeit“: tabulka Ehebrüche (3 města × 3 roky) rozsypaná do 15 jednoslovných odstavců → jeden odstavec
+# s řádky (\n); jednotlivé buňky pryč (vzor je ukotvený, jinde v knize takové samostatné odstavce nejsou).
+smazat_vzor = ["^(München|Wien|Berlin|191[789]|0,0[34]\\d)$"]
+nahradit = [["Ehebrüche in", "Ehebrüche in\nMünchen – Wien – Berlin\n1917: 0,047 – 0,048 – 0,048\n1918: 0,046 – 0,039 – 0,046\n1919: 0,047 – 0,049 – 0,047"]]
+
+["roda-schwabylon-oder-der-sturmfreie-junggeselle".nazvy]
+# řecký název knihy na titulním listu → věnování
+"Σχϝαβυλων" = "Widmung"
+# záhlaví „B. G. Nuschitsch nacherzählt“ slepené s názvem kusu (v Inhalt jen „Das Vertrauen der Öffentlichkeit“, „Die Schwabinger Alp“)
+"B. G. Nuschitsch nacherzählt Das Vertrauen der Öffentlichkeit" = "Das Vertrauen der Öffentlichkeit (B. G. Nuschitsch nacherzählt)"
+"B. G. Nuschitsch nacherzählt Die Schwabinger Alp" = "Die Schwabinger Alp (B. G. Nuschitsch nacherzählt)"
+
+["bartsch-vom-sterbenden-rokoko"]
+# Jediná poznámka („Anm. d. Herausgebers“, fiktivní vydavatel = Bartschův text) nebyla převedena: značka „Butter1.“ a poznámka „1 Er war …“
+nahradit = [
+  ["ein wenig Butter1.", "ein wenig Butter[1]."],
+  ["1 Er war also auch der Erfinder der Sandwiches. Anm. d. Herausgebers.", "[1] Er war also auch der Erfinder der Sandwiches. Anm. d. Herausgebers."],
+]
+
+["speyer-wie-wir-einst-so-glucklich-waren"]
+# Tvrdé zalomení řádků prózy (kap. 1, 2 a 9–13, 226 odstavců) → mezera; verše jsou v samostatných odstavcích bez \n, nic nerozbije.
+nahradit_vzor = [["\n", " "]]
+# Za posledním odstavcem reklama Albert Langen (Heinrich: Karl Asenkofer; Holm: Thomas Kerkhoven, recenze) a tiráž tiskárny pryč.
+konec = "Baum und stürzte nieder."
+
+["dreyer-die-siedler-von-hohenmoor"]
+# Tvrdé zalomení řádků prózy téměř ve všech odstavcích (1 951) → mezera; 3× „Kraft-\nund“ apod. dá správně „Kraft- und“.
+# Verše (závěrečná píseň, „Da sprach der Horst …“) jsou samostatné odstavce bez \n.
+nahradit_vzor = [["\n", " "]]
+# Za závěrečnou písní reklama Staackmann („Vom gleichen Verfasser erschienen …“, recenze, prospekt) pryč.
+konec = "Wir machen dich frei!"
+
+["mullner-der-kaliber"]
+# Titulní listy „Müllner’s Novellen“ a „Erster Theil.“ (Der Kaliber. Leipzig, 1829. Verlag von Carl Focke …) pryč.
+vyhodit_kapitoly = "^(Der Kaliber|Erster Theil\\.)$"
+# Patitul „Der Kaliber“ s mottem z „Die Schuld“ je přilepený na konec „Vorwort.“ → vlastní oddíl s plným názvem novely
+# z titulního listu (motto celé novely). Název nesmí být jen „Der Kaliber“: kapitolu shodnou s názvem knihy cisti_knihu maže.
+vlozit_nadpis = [["Der Kaliber", "Der Kaliber. Aus den Papieren eines Criminalbeamten."]]
+# Tři Müllnerovy poznámky pod čarou ztratily na Wikisource značku a stojí jako „↑ …“ → „[1] …“ a značka na místo odkazu
+# (XIII „Geldrollen-Holz“; XVIII Rebhahnova otázka po kulce; XX konec rozsudku).
+nahradit = [
+  ["ein Geldrollen-Holz seyn können.“", "ein Geldrollen-Holz[1] seyn können.“"],
+  ["↑ Ein kurzer, hölzerner Cylinder,", "[1] Ein kurzer, hölzerner Cylinder,"],
+  ["„Was? Kugel? Kugel aus der Leiche? ist sie da?“", "„Was? Kugel? Kugel aus der Leiche? ist sie da?“[1]"],
+  ["↑ Daß Rebhahn erst jetzt darnach fragte,", "[1] Daß Rebhahn erst jetzt darnach fragte,"],
+  ["in einem Zucht- oder Arbeits-Hause zu verwahren, von Rechtswegen.“", "in einem Zucht- oder Arbeits-Hause zu verwahren, von Rechtswegen.“[1]"],
+  ["↑ Dieses Urthel ist fast noch charakteristischer", "[1] Dieses Urthel ist fast noch charakteristischer"],
+]
+
+["mullner-der-kaliber".nazvy]
+# „ÿ“ = frakturová varianta y (jinde v textu „psychisch“ není), pro čtenáře e-knihy normalizovat
+"XXI. Der psÿchische Arzt." = "XXI. Der psychische Arzt."

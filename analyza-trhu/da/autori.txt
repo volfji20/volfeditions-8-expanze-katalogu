@@ -1,0 +1,35 @@
+# Danske forfattere (original dansk), død ≤ 1955; supplement til kanon i katalog.py (Agent E, 10. 12. 2026)
+Knud Rasmussen|1879|1933
+Frederik Paludan-Müller|1809|1876
+Hans Egede Schack|1820|1859
+Carsten Hauch|1790|1872
+Erik Bøgh|1822|1899
+Emma Gad|1852|1921
+Edvard Brandes|1847|1931
+Erik Skram|1847|1923
+Amalie Skram|1846|1905
+Laurids Bruun|1864|1935
+Gustav Esmann|1860|1904
+Ernesto Dalgas|1871|1899
+Valdemar Rørdam|1872|1946
+Sophus Bauditz|1850|1915
+Ludvig Mylius-Erichsen|1872|1907
+Schack von Staffeldt|1769|1826
+Christian Hviid Bredahl|1784|1860
+Thomas Kingo|1634|1703
+Hans Adolph Brorson|1694|1764
+Sophus Michaëlis|1865|1932
+Thøger Larsen|1875|1928
+Hans Christian Ørsted|1777|1851
+Frederik Christian Sibbern|1785|1872
+# vlna 3 (agent E, 11. 12. 2026)
+Søren Kierkegaard|1813|1855
+Leonora Christina Ulfeldt|1621|1698
+C. Henrik Scharling|1836|1920
+Herman Bang|1857|1912
+Sophus Schandorph|1836|1901
+Harald Kidde|1878|1918
+Peter Nansen|1861|1918
+Christian Winther|1796|1876
+Niccolò Machiavelli|1469|1527
+Gustaf af Geijerstam|1858|1909

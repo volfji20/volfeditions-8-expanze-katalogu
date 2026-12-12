@@ -1,0 +1,151 @@
+# DA: kurátorovaný výběr podle STRATEGIE.md (agent E). Soubor založen ve vlně 3 (dříve pro da neexistoval).
+# Každé dílo ověřeno: vylouceni.py dilo → PONECHAT, katalog.json (trh da, všechny statusy) bez shody,
+# iTunes Search API country=dk podle názvu (11. 12. 2026): žádné vydání zdarma, nejvýš 4 vydání,
+# nejlevnější placené ≥ 15 DKK (min_tier 4). Slova spočítaná z textu zdroje.
+
+# ---------- Vlna 3 (agent E, 11. 12. 2026) ----------
+
+[[dilo]]
+autor = "Søren Kierkegaard"
+narozen = 1813
+zemrel = 1855
+nazev = "Philosophiske Smuler"
+rok = 1844
+zanr = "essay"
+skupina = "A"
+slova = 33000
+zdroj = "https://raw.githubusercontent.com/kb-dk/SKS_tei/master/data/v1.9/ps/txt.xml"
+
+[[dilo]]
+autor = "Søren Kierkegaard"
+narozen = 1813
+zemrel = 1855
+nazev = "Kjerlighedens Gjerninger"
+rok = 1847
+zanr = "essay"
+skupina = "A"
+slova = 145000
+zdroj = "https://raw.githubusercontent.com/kb-dk/SKS_tei/master/data/v1.9/kg/txt.xml"
+
+[[dilo]]
+autor = "Søren Kierkegaard"
+narozen = 1813
+zemrel = 1855
+nazev = "Indøvelse i Christendom"
+rok = 1850
+zanr = "essay"
+skupina = "A"
+slova = 85000
+zdroj = "https://raw.githubusercontent.com/kb-dk/SKS_tei/master/data/v1.9/ic/txt.xml"
+
+[[dilo]]
+autor = "Leonora Christina Ulfeldt"
+narozen = 1621
+zemrel = 1698
+nazev = "Jammers-Minde"
+rok = 1869
+zanr = "memoir"
+skupina = "A"
+slova = 92000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/41072/pg41072-images.html"
+
+[[dilo]]
+autor = "C. Henrik Scharling"
+narozen = 1836
+zemrel = 1920
+nazev = "Ved Nytaarstid i Nøddebo Præstegaard"
+rok = 1862
+zanr = "roman"
+skupina = "B"
+slova = 83000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/38220/pg38220-images.html"
+
+[[dilo]]
+autor = "Knud Rasmussen"
+narozen = 1879
+zemrel = 1933
+nazev = "Under Nordenvindens Svøbe"
+rok = 1906
+zanr = "memoir"
+skupina = "B"
+slova = 55000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/34747/pg34747-images.html"
+
+[[dilo]]
+autor = "Herman Bang"
+narozen = 1857
+zemrel = 1912
+nazev = "Liv og Død"
+rok = 1899
+zanr = "noveller"
+skupina = "A"
+slova = 21000
+zdroj = "wsmulti:da:En Fortælling om Lykken|En Fortælling om Elskov|En Fortælling om dem der skal dø"
+
+[[dilo]]
+autor = "Sophus Schandorph"
+narozen = 1836
+zemrel = 1901
+nazev = "Det gamle Apothek"
+rok = 1885
+zanr = "roman"
+skupina = "B"
+slova = 98000
+zdroj = "wsmulti:da:Det gamle Apothek/1|Det gamle Apothek/2|Det gamle Apothek/3|Det gamle Apothek/4|Det gamle Apothek/5|Det gamle Apothek/6|Det gamle Apothek/7|Det gamle Apothek/8|Det gamle Apothek/9|Det gamle Apothek/10|Det gamle Apothek/11|Det gamle Apothek/12|Det gamle Apothek/13|Det gamle Apothek/14|Det gamle Apothek/15|Det gamle Apothek/16|Det gamle Apothek/17|Det gamle Apothek/18|Det gamle Apothek/19|Det gamle Apothek/20|Det gamle Apothek/21|Det gamle Apothek/22|Det gamle Apothek/23|Det gamle Apothek/24|Det gamle Apothek/25|Det gamle Apothek/26|Det gamle Apothek/27|Det gamle Apothek/28|Det gamle Apothek/29|Det gamle Apothek/30|Det gamle Apothek/31|Det gamle Apothek/32|Det gamle Apothek/33"
+
+[[dilo]]
+autor = "Harald Kidde"
+narozen = 1878
+zemrel = 1918
+nazev = "Den Anden"
+rok = 1909
+zanr = "roman"
+skupina = "B"
+slova = 35000
+zdroj = "wsmulti:da:Den Anden/1|Den Anden/2|Den Anden/3|Den Anden/4"
+
+[[dilo]]
+autor = "Peter Nansen"
+narozen = 1861
+zemrel = 1918
+nazev = "Unge Mennesker"
+rok = 1883
+zanr = "noveller"
+skupina = "B"
+slova = 26000
+zdroj = "wsmulti:da:Unge Mennesker/Ansigt til Ansigt|Unge Mennesker/Fra et Dødsleje|Unge Mennesker/Kærlighed|Unge Mennesker/Ægypteres Gæstebud|Unge Mennesker/En famille|Unge Mennesker/Kornmod|Unge Mennesker/Aftenvisiter|Unge Mennesker/Den sidste"
+
+[[dilo]]
+autor = "Christian Winther"
+narozen = 1796
+zemrel = 1876
+nazev = "Fire Noveller"
+rok = 1843
+zanr = "noveller"
+skupina = "B"
+slova = 31000
+zdroj = "wsmulti:da:Skriftestolen|En Hevn|Et Hjertes Gaade|En Aftenscene"
+
+[[dilo]]
+autor = "Niccolò Machiavelli"
+narozen = 1469
+zemrel = 1527
+nazev = "Fyrsten"
+rok = 1532
+zanr = "essay"
+skupina = "B"
+slova = 30000
+zdroj = "wsmulti:da:Fyrsten/Første Kapitel|Fyrsten/Andet Kapitel|Fyrsten/Tredje Kapitel|Fyrsten/Fjerde Kapitel|Fyrsten/Femte Kapitel|Fyrsten/Sjette Kapitel|Fyrsten/Syvende Kapitel|Fyrsten/Ottende Kapitel|Fyrsten/Niende Kapitel|Fyrsten/Tiende Kapitel|Fyrsten/Ellevte Kapitel|Fyrsten/Tolvte Kapitel|Fyrsten/Trettende Kapitel|Fyrsten/Fjortende Kapitel|Fyrsten/Femtende Kapitel|Fyrsten/Sextende Kapitel|Fyrsten/Syttende Kapitel|Fyrsten/Attende Kapitel|Fyrsten/Nittende Kapitel|Fyrsten/Tyvende Kapitel|Fyrsten/Et og Tyvende Kapitel|Fyrsten/To og Tyvende Kapitel|Fyrsten/Tre og Tyvende Kapitel|Fyrsten/Fire og Tyvende Kapitel|Fyrsten/Fem og Tyvende Kapitel|Fyrsten/Sex og Tyvende Kapitel"
+prekladatel = "J. C. Barth (dánský překlad vyšel 1876)"
+
+[[dilo]]
+autor = "Gustaf af Geijerstam"
+narozen = 1858
+zemrel = 1909
+nazev = "Fattigfolk"
+rok = 1884
+zanr = "noveller"
+skupina = "C"
+slova = 48000
+zdroj = "wsmulti:da:Fattigfolk/Mellem Øerne|Fattigfolk/Forbrydere|Fattigfolk/Karin|Fattigfolk/Alene i den store By"
+prekladatel = "Peter Nansen (†1918)"

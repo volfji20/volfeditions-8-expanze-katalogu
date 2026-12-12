@@ -1,0 +1,17 @@
+{
+  "trh": "da",
+  "country": "dk",
+  "autoru": 75,
+  "autoru_s_nabidkou": 65,
+  "del_s_nabidkou": 1339,
+  "del_blokovanych_zdarma": 18,
+  "vydani": 1584,
+  "vydani_zdarma": 19,
+  "placenych_vydani": 1565,
+  "cena_min": 8.0,
+  "cena_kvartil1": 49.0,
+  "cena_median": 69.0,
+  "cena_kvartil3": 79.0,
+  "hodnoceni_celkem": 47,
+  "del_s_hodnocenim": 4
+}

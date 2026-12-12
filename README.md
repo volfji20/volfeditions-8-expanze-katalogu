@@ -1,6 +1,6 @@
 # Libri Perennes — Expanze katalogu (`de` / `pt` / `da`)
 
-Reusable end-to-end publishing pipeline for the top 3 commercially highest-potential Apple Books markets (German `de` — DE/AT/CH, Portuguese `pt` — BR/PT, Danish `da` — DK; see `../srovnani-trhu.md`) published under unified imprint **Libri Perennes** on Apple Books (`jiujirka@seznam.cz`, provider `JiriVolf105181411221`, prefix `LP_`).
+Reusable end-to-end publishing pipeline for the top 3 commercially highest-potential Apple Books markets (German `de` — DE/AT/CH, Portuguese `pt` — BR/PT, Danish `da` — DK; see `analyza-trhu/analyza-trhu.md`) published under unified imprint **Libri Perennes** on Apple Books (`jiujirka@seznam.cz`, provider `JiriVolf105181411221`, prefix `LP_`).
 
 ## Prerequisites
 
@@ -67,7 +67,24 @@ python3 stahni.py
 
 *(Optional / Recommended)* Add localized editorial apparatus in `redakce/<slug>.json` before steps 4–5 so each book includes introduction, afterword, author portrait, chronology, reading guide, and store blurb.
 
-### 3. Generate Covers (`obalky.py`)
+### 3. Covers: `obalky_lp` (new books from 11. 12. 2026)
+
+Every new book gets an original pen-and-ink drawing on the standard Libri Perennes cover (dark cloth, gold frame, author at the top, light drawing in the middle, title below). Everything is plain Python (Pillow, numpy, google-genai) with no HTML or browser. Settings live in `obalky_lp/nastaveni.py`. Fonts (SIL OFL) are in `obalky_lp/pisma/`.
+
+```zsh
+PY=../3-obalka/.venv/bin/python
+$PY -m obalky_lp stav                 # what is missing; budget used and left
+$PY -m obalky_lp kresli --nanecisto   # free dry run
+$PY -m obalky_lp kresli               # paid Gemini batch, 1 attempt per book, cap 600 images since 8. 12. (shared with agent C)
+$PY -m obalky_lp nahled               # review sheets → obalky-podklady/nahledy/; Claude writes verdicts to obalky-podklady/kontrola.jsonl
+$PY -m obalky_lp schval               # ok → kresby-lp/<slug>.png
+$PY -m obalky_lp sazej                # → obalky/<slug>.jpg (read by epub_builder.py and balicky.py)
+$PY -m obalky_lp nahled --obalky      # review sheets of finished covers
+```
+
+Motifs are written by Claude in session (`obalky-podklady/MOTIVY-BRIEF.md` → `motivy.jsonl`). To override a title, author, subtitle or palette on one cover, add a `[slug]` section to `obalky-podklady/upravy-obalek.toml`.
+
+### 3b. Older covers (`obalky.py`, HTML + Playwright; books uploaded before 11. 12. 2026)
 
 Generates 1600×2400 RGB JPEG covers (`obalky/<slug>.jpg`). Automatically uses Illustrated Plate Mode if `ilustrace/<slug>.jpg` or `.png` exists, otherwise Typographic Nordic Edition. Requires the `3-obalka` venv:
 
@@ -108,6 +125,8 @@ python3 balicky.py
 ```
 
 ### 6. Verify & Upload via Apple Transporter (`nahraj.sh`)
+
+> **From 12. 12. 2026 new books are uploaded only through the GitHub Actions queue** (`4.5-automatize-nahravani-knih/gh-upload`, section B2 of its README). The source is `4.5-automatize-nahravani-knih/fronta-expanze-lp.tsv` and the account is jiujirka. Locally, use only `verify`. **Never** run `./nahraj.sh upload` without arguments: it would upload the queued books a second time. Exceptions are takedowns and metadata updates of books that are already live.
 
 Always run `verify` before `upload`. Concurrency is hard-capped at `PARALEL=2` Transporter instances. Successful uploads are recorded in `logy/upload.tsv` and automatically skipped on re-runs.
 

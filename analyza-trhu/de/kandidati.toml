@@ -1,0 +1,676 @@
+# DE vlna 2: kurátorovaný výběr podle STRATEGIE.md (agent E, 10. 12. 2026)
+# Jen autoři z analýzy trhu (analyza-trhu/de/raw). Každé dílo ověřeno: vylouceni.py dilo → PONECHAT,
+# katalog.json (trh de) bez shody, Apple Books DE cíleným dotazem (autor + název, 10. 12. 2026):
+# žádné vydání zdarma, nejvýš 4 vydání, nejlevnější placené ≥ 0,99 EUR.
+# Slova: u PG spočítaná z textu, u Wikisource odhad podle počtu stran (Gartenlaube ~1 100 slov/str.).
+
+# --- A: kánon a díla autorů s doloženou poptávkou ------------------------------
+
+[[dilo]]
+autor = "Gottfried Keller"
+nazev = "Das verlorene Lachen"
+rok = 1874
+zanr = "noveller"
+skupina = "A"
+slova = 40000
+zdroj = "https://de.wikisource.org/wiki/Das_verlorene_Lachen"
+
+[[dilo]]
+autor = "Marie von Ebner-Eschenbach"
+nazev = "Dorf- und Schloßgeschichten"
+rok = 1883
+zanr = "noveller"
+skupina = "A"
+slova = 78000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/79749/pg79749-images.html"
+
+[[dilo]]
+autor = "Gustav Freytag"
+nazev = "Das Nest der Zaunkönige"
+rok = 1873
+zanr = "roman"
+skupina = "A"
+slova = 95000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/51151/pg51151-images.html"
+
+[[dilo]]
+autor = "Peter Rosegger"
+nazev = "Erdsegen"
+rok = 1900
+zanr = "roman"
+skupina = "A"
+slova = 95000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/57076/pg57076-images.html"
+
+[[dilo]]
+autor = "Ludwig Thoma"
+nazev = "Briefwechsel eines bayrischen Landtagsabgeordneten"
+rok = 1909
+zanr = "roman"
+skupina = "A"
+slova = 20000
+zdroj = "https://de.wikisource.org/wiki/Briefwechsel_eines_bayrischen_Landtagsabgeordneten"
+
+# --- B: známá díla bez levného vydání ---------------------------------------------
+
+[[dilo]]
+autor = "Peter Rosegger"
+nazev = "Die Försterbuben"
+rok = 1907
+zanr = "roman"
+skupina = "B"
+slova = 70000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/67991/pg67991-images.html"
+
+[[dilo]]
+autor = "Peter Rosegger"
+nazev = "Sonderlinge"
+rok = 1875
+zanr = "noveller"
+skupina = "B"
+slova = 105000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/75532/pg75532-images.html"
+
+[[dilo]]
+autor = "Heinrich Zschokke"
+nazev = "Abaellino der große Bandit"
+rok = 1794
+zanr = "roman"
+skupina = "B"
+slova = 24000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/52718/pg52718-images.html"
+
+[[dilo]]
+autor = "Ricarda Huch"
+nazev = "Lebenslauf des heiligen Wonnebald Pück"
+rok = 1904
+zanr = "noveller"
+skupina = "B"
+slova = 23000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/31834/pg31834-images.html"
+
+[[dilo]]
+autor = "Friedrich Spielhagen"
+nazev = "Was will das werden?"
+rok = 1887
+zanr = "roman"
+skupina = "B"
+slova = 180000
+zdroj = "https://de.wikisource.org/wiki/Was_will_das_werden%3F"
+
+[[dilo]]
+autor = "Friedrich Spielhagen"
+nazev = "Was die Schwalbe sang"
+rok = 1872
+zanr = "roman"
+skupina = "B"
+slova = 105000
+zdroj = "https://de.wikisource.org/wiki/Was_die_Schwalbe_sang"
+
+[[dilo]]
+autor = "Hermann Sudermann"
+nazev = "Stein unter Steinen"
+rok = 1905
+zanr = "drama"
+skupina = "B"
+slova = 22000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/62132/pg62132-images.html"
+
+[[dilo]]
+autor = "Peter Altenberg"
+nazev = "Pròdromos"
+rok = 1906
+zanr = "essay"
+skupina = "B"
+slova = 25000
+zdroj = "https://de.wikisource.org/wiki/Pr%C3%B2dromos"
+
+[[dilo]]
+autor = "Karl Kraus"
+nazev = "Die demolirte Literatur"
+rok = 1897
+zanr = "essay"
+skupina = "B"
+slova = 10000
+zdroj = "https://de.wikisource.org/wiki/Die_demolirte_Literatur"
+
+[[dilo]]
+autor = "Ludwig Ganghofer"
+nazev = "Dschapei"
+rok = 1884
+zanr = "roman"
+skupina = "B"
+slova = 45000
+zdroj = "https://de.wikisource.org/wiki/Dschapei"
+
+[[dilo]]
+autor = "Friedrich Gerstäcker"
+nazev = "Die Moderatoren"
+rok = 1865
+zanr = "noveller"
+skupina = "B"
+slova = 26000
+zdroj = "https://de.wikisource.org/wiki/Die_Moderatoren"
+
+[[dilo]]
+autor = "Waldemar Bonsels"
+nazev = "Blut"
+rok = 1909
+zanr = "noveller"
+skupina = "B"
+slova = 40000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/47202/pg47202-images.html"
+
+[[dilo]]
+autor = "Paul Heyse"
+nazev = "Vetter Gabriel"
+rok = 1868
+zanr = "noveller"
+skupina = "B"
+slova = 19000
+zdroj = "https://de.wikisource.org/wiki/Vetter_Gabriel"
+
+# --- C: doplněk (známí autoři, díla bez vydání nebo jen s drahými vydáními) --------
+
+[[dilo]]
+autor = "Peter Rosegger"
+nazev = "Feierabende"
+rok = 1882
+zanr = "noveller"
+skupina = "C"
+slova = 113000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/60500/pg60500-images.html"
+
+[[dilo]]
+autor = "Peter Rosegger"
+nazev = "Das Buch der Novellen. Erster Band"
+rok = 1886
+zanr = "noveller"
+skupina = "C"
+slova = 100000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/63498/pg63498-images.html"
+
+[[dilo]]
+autor = "Peter Rosegger"
+nazev = "Geschichten aus Steiermark"
+rok = 1871
+zanr = "noveller"
+skupina = "C"
+slova = 87000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/77123/pg77123-images.html"
+
+[[dilo]]
+autor = "Peter Rosegger"
+nazev = "Der Adlerwirt von Kirchbrunn"
+rok = 1908
+zanr = "noveller"
+skupina = "C"
+slova = 29000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/75761/pg75761-images.html"
+
+[[dilo]]
+autor = "Ricarda Huch"
+nazev = "Das Judengrab; Aus Bimbos Seelenwanderungen"
+rok = 1916
+zanr = "noveller"
+skupina = "C"
+slova = 15000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/33827/pg33827-images.html"
+
+[[dilo]]
+autor = "Peter Altenberg"
+nazev = "Neues Altes"
+rok = 1911
+zanr = "noveller"
+skupina = "C"
+slova = 30000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/52463/pg52463-images.html"
+
+[[dilo]]
+autor = "Peter Altenberg"
+nazev = "Fechsung"
+rok = 1915
+zanr = "noveller"
+skupina = "C"
+slova = 50000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/60304/pg60304-images.html"
+
+[[dilo]]
+autor = "Else Lasker-Schüler"
+nazev = "Gesichte"
+rok = 1913
+zanr = "essay"
+skupina = "C"
+slova = 30000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/53239/pg53239-images.html"
+
+[[dilo]]
+autor = "Ludwig Uhland"
+nazev = "Walther von der Vogelweide"
+rok = 1822
+zanr = "essay"
+skupina = "C"
+slova = 31000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/48086/pg48086-images.html"
+
+[[dilo]]
+autor = "Friedrich Gerstäcker"
+nazev = "Aus zwei Welttheilen"
+rok = 1854
+zanr = "noveller"
+skupina = "C"
+slova = 155000
+zdroj = "pgmulti:50187+53100"
+
+[[dilo]]
+autor = "Friedrich Gerstäcker"
+nazev = "Kreuz und Quer"
+rok = 1869
+zanr = "noveller"
+skupina = "C"
+slova = 190000
+zdroj = "pgmulti:54555+54875+55163"
+
+[[dilo]]
+autor = "Friedrich Gerstäcker"
+nazev = "Ruine Wildenfels"
+rok = 1866
+zanr = "noveller"
+skupina = "C"
+slova = 33000
+zdroj = "https://de.wikisource.org/wiki/Ruine_Wildenfels"
+
+[[dilo]]
+autor = "Balduin Möllhausen"
+nazev = "Engelid"
+rok = 1882
+zanr = "noveller"
+skupina = "C"
+slova = 24000
+zdroj = "https://de.wikisource.org/wiki/Engelid"
+
+[[dilo]]
+autor = "Balduin Möllhausen"
+nazev = "Das Haus in der Schlucht"
+rok = 1879
+zanr = "noveller"
+skupina = "C"
+slova = 23000
+zdroj = "https://de.wikisource.org/wiki/Das_Haus_in_der_Schlucht"
+
+[[dilo]]
+autor = "Paul Heyse"
+nazev = "Marthas Briefe an Maria"
+rok = 1897
+zanr = "noveller"
+skupina = "C"
+slova = 19000
+zdroj = "https://de.wikisource.org/wiki/Marthas_Briefe_an_Maria"
+
+[[dilo]]
+autor = "Paul Heyse"
+nazev = "Fräulein Johanne"
+rok = 1899
+zanr = "noveller"
+skupina = "C"
+slova = 14000
+zdroj = "https://de.wikisource.org/wiki/Fr%C3%A4ulein_Johanne"
+
+[[dilo]]
+autor = "Paul Heyse"
+nazev = "Lorenz und Lore"
+rok = 1868
+zanr = "noveller"
+skupina = "C"
+slova = 13000
+zdroj = "https://de.wikisource.org/wiki/Lorenz_und_Lore"
+
+[[dilo]]
+autor = "Fanny Lewald"
+nazev = "Josias"
+rok = 1888
+zanr = "noveller"
+skupina = "C"
+slova = 30000
+zdroj = "https://de.wikisource.org/wiki/Josias"
+
+[[dilo]]
+autor = "Bertha von Suttner"
+nazev = "Ketten und Verkettungen"
+rok = 1882
+zanr = "noveller"
+skupina = "C"
+slova = 13000
+zdroj = "https://de.wikisource.org/wiki/Ketten_und_Verkettungen"
+
+# ---------- Vlna 3 (agent E, 11. 12. 2026) ----------
+# Každé dílo ověřeno: vylouceni.py dilo (výsledek u záznamu), katalog.json (de, všechny statusy) a kandidati.toml
+# bez shody, iTunes Search podle NÁZVU (country=de, media=ebook, 11. 12. 2026): jen německá vydání téhož díla,
+# žádné zdarma, nejvýš 4 vydání, nejlevnější placené ≥ 0,99 EUR. Slova: u PG spočítaná z textu, u Wikisource
+# z vykresleného textu (action=render). Autor, překladatel i editor zemřeli nejpozději 1955.
+
+# Kisch (†1948), reportáž o aféře plukovníka Redla; edice „Außenseiter der Gesellschaft“, vyd. Rudolf Leonhard
+# (†1953). iTunes: 1 vydání (5,49). vylouceni: PONECHAT.
+[[dilo]]
+autor = "Egon Erwin Kisch"
+narozen = 1885
+zemrel = 1948
+nazev = "Der Fall des Generalstabschefs Redl"
+rok = 1924
+zanr = "essay"
+skupina = "B"
+slova = 15000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/63991/pg63991-images.html"
+
+# Kisch, pražské reportáže a skici (1912). iTunes: 3 vydání (2,49–5,49). vylouceni: PONECHAT.
+[[dilo]]
+autor = "Egon Erwin Kisch"
+narozen = 1885
+zemrel = 1948
+nazev = "Aus Prager Gassen und Nächten"
+rok = 1912
+zanr = "essay"
+skupina = "B"
+slova = 55000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/63984/pg63984-images.html"
+
+# Bilse (†1951), skandální román o posádkovém městě (soudní proces 1903). iTunes: 1 vydání (5,49). PONECHAT.
+[[dilo]]
+autor = "Fritz Oswald Bilse"
+narozen = 1878
+zemrel = 1951
+nazev = "Aus einer kleinen Garnison"
+rok = 1903
+zanr = "roman"
+skupina = "C"
+slova = 49000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/44719/pg44719-images.html"
+
+# Bloem (†1951), román z divadelního prostředí. iTunes: 2 vydání (1,49 a 5,49). PONECHAT.
+[[dilo]]
+autor = "Walter Bloem"
+narozen = 1868
+zemrel = 1951
+nazev = "Komödiantinnen"
+rok = 1914
+zanr = "roman"
+skupina = "C"
+slova = 75000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/44647/pg44647-images.html"
+
+# Hamsun (†1952), přel. Mathilde Mann (†1925); obsah: Sklaven der Liebe, Der Sohn der Sonne, Zachäus,
+# Über das Meer, Ein Erzschelm, Vater und Sohn. iTunes: 2 vydání (5,49 a 6,49). vylouceni: RUCNE 0,65 jen kvůli
+# plánovanému překladu „Segen der Erde“ (jiné dílo) → ponechat. Hamsun v katalogu de není.
+[[dilo]]
+autor = "Knut Hamsun"
+narozen = 1859
+zemrel = 1952
+nazev = "Sklaven der Liebe und andere Novellen"
+rok = 1922
+zanr = "noveller"
+skupina = "B"
+slova = 28000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/41931/pg41931-images.html"
+prekladatel = "Mathilde Mann (†1925)"
+
+# Bechstein (†1860), první sbírka (1823): Selinde, Harald von Eichen, Die Böhlershöhle, Der Riesenlöffel.
+# Wikisource „fertig“, 4 samostatné stránky → wsmulti. iTunes: žádné vydání (dotazy „Thüringische
+# Volksmährchen“ i „Bechstein Volksmärchen“). Katalog de ani nahrané knihy Bechsteina nemají. PONECHAT.
+[[dilo]]
+autor = "Ludwig Bechstein"
+narozen = 1801
+zemrel = 1860
+nazev = "Thüringische Volksmährchen"
+rok = 1823
+zanr = "eventyr"
+skupina = "C"
+slova = 26000
+zdroj = "wsmulti:de:Selinde (Bechstein)|Harald von Eichen|Die Böhlershöhle|Der Riesenlöffel"
+
+# Bartsch (†1952), rakouský romanopisec; historický román z Innsbrucku (řada „Grenzen der Menschheit“).
+# Rok 1. vydání podle řady asi 1918 (PG bez data). iTunes: 1 vydání (5,49). PONECHAT.
+[[dilo]]
+autor = "Rudolf Hans Bartsch"
+narozen = 1873
+zemrel = 1952
+nazev = "Der Satansgedanke"
+rok = 1918
+zanr = "roman"
+skupina = "C"
+slova = 37000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/49940/pg49940-images.html"
+
+# Hillern (†1916, autorka Geier-Wally), román z Gartenlaube 1870; Wikisource „fertig“, podstránky /I a /II
+# (render: asi 136 000 slov včetně záhlaví). iTunes: žádné vydání. PONECHAT.
+[[dilo]]
+autor = "Wilhelmine von Hillern"
+narozen = 1836
+zemrel = 1916
+nazev = "Aus eigener Kraft"
+rok = 1870
+zanr = "roman"
+skupina = "C"
+slova = 125000
+zdroj = "https://de.wikisource.org/wiki/Aus_eigener_Kraft_(Wilhelmine_von_Hillern)"
+
+# Heimburg (†1912), román z Gartenlaube 1898; Wikisource „korrigiert“, podstránky /I a /II (render: asi
+# 115 000 slov). iTunes: žádné vydání. PONECHAT.
+[[dilo]]
+autor = "Wilhelmine Heimburg"
+narozen = 1848
+zemrel = 1912
+nazev = "Antons Erben"
+rok = 1898
+zanr = "roman"
+skupina = "C"
+slova = 105000
+zdroj = "https://de.wikisource.org/wiki/Antons_Erben"
+
+# Roda Roda (†1945), humoristický román z mnichovského Schwabingu (1921). iTunes: 1 vydání (5,49). PONECHAT.
+[[dilo]]
+autor = "Alexander Roda Roda"
+narozen = 1872
+zemrel = 1945
+nazev = "Schwabylon oder Der sturmfreie Junggeselle"
+rok = 1921
+zanr = "roman"
+skupina = "B"
+slova = 56000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/56281/pg56281-images.html"
+
+# Bartsch, novely (1909): Die Schauer im Don Giovanni, Der frivole Vaudreuil, Der Liebestrank, Die kleine
+# Blanchefleure, Madame Dorette und die Natur, Der Salon der Frau von Vermillon. iTunes: 1 vydání (5,49). PONECHAT.
+[[dilo]]
+autor = "Rudolf Hans Bartsch"
+narozen = 1873
+zemrel = 1952
+nazev = "Vom sterbenden Rokoko"
+rok = 1909
+zanr = "noveller"
+skupina = "C"
+slova = 33000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/57765/pg57765-images.html"
+
+# Wilhelm (Willy) Speyer (†1952), novela, Albert Langen (asi 1909). iTunes: 1 vydání (5,49). PONECHAT.
+[[dilo]]
+autor = "Wilhelm Speyer"
+narozen = 1887
+zemrel = 1952
+nazev = "Wie wir einst so glücklich waren!"
+rok = 1909
+zanr = "noveller"
+skupina = "C"
+slova = 15000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/59186/pg59186-images.html"
+
+# Max Dreyer (†1946), poválečný román o osadnících („Ein Buch des Zornes und der Zuversicht“, 1922). iTunes: 2 vydání (5,49 a 9,99). PONECHAT.
+[[dilo]]
+autor = "Max Dreyer"
+narozen = 1862
+zemrel = 1946
+nazev = "Die Siedler von Hohenmoor"
+rok = 1922
+zanr = "roman"
+skupina = "C"
+slova = 79000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/57872/pg57872-images.html"
+
+# Müllner (†1829), „Der Kaliber. Aus den Papieren eines Criminalbeamten“, pokládán za první německou
+# detektivku. Wikisource „fertig“, celý text na jedné stránce (vložené strany knihy; render asi 25 000 slov).
+# iTunes: 1 vydání (9,99). PONECHAT.
+[[dilo]]
+autor = "Adolph Müllner"
+narozen = 1774
+zemrel = 1829
+nazev = "Der Kaliber"
+rok = 1829
+zanr = "noveller"
+skupina = "B"
+slova = 24000
+zdroj = "https://de.wikisource.org/wiki/Der_Kaliber"
+
+# Wolzogen (†1934, zakladatel kabaretu Überbrettl), satirický cestopis/román o Americe (1912).
+# iTunes: 4 vydání (1,49–5,49), žádné zdarma. PONECHAT.
+[[dilo]]
+autor = "Ernst von Wolzogen"
+narozen = 1855
+zemrel = 1934
+nazev = "Der Dichter in Dollarica"
+rok = 1912
+zanr = "roman"
+skupina = "C"
+slova = 74000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/40391/pg40391-images.html"
+
+# Wengeroff (†1916), paměti o židovském životě v Rusku 19. stol., psané německy; Band I (1908, předmluva
+# Gustav Karpeles †1909) + Band II (1910) v PG zvlášť → pgmulti. iTunes: každý svazek 1 vydání (5,49). PONECHAT.
+[[dilo]]
+autor = "Pauline Wengeroff"
+narozen = 1833
+zemrel = 1916
+nazev = "Memoiren einer Grossmutter"
+rok = 1908
+zanr = "memoir"
+skupina = "C"
+slova = 110000
+zdroj = "pgmulti:45488+46307"
+
+# Ida Boy-Ed (†1928), lübecká romanopiskyně; román z Gartenlaube 1895, Wikisource „korrigiert“, celý text na
+# jedné stránce (vložené strany, render asi 73 000 slov). iTunes: žádné vydání. PONECHAT.
+[[dilo]]
+autor = "Ida Boy-Ed"
+narozen = 1852
+zemrel = 1928
+nazev = "Die Lampe der Psyche"
+rok = 1895
+zanr = "roman"
+skupina = "C"
+slova = 70000
+zdroj = "https://de.wikisource.org/wiki/Die_Lampe_der_Psyche"
+
+# Spyri (†1901), první z dvou příběhů sbírky „Heimatlos“ (1878; druhý, Wie Wiselis Weg gefunden wird, je
+# v katalogu jako ZDARMA_VYNECHAT, proto ne celá sbírka). Wikisource „fertig“ (vyd. 1920), jedna stránka,
+# render asi 33 000 slov. iTunes: samostatně žádné vydání; sbírka Heimatlos 4 vydání od 0,99. PONECHAT.
+[[dilo]]
+autor = "Johanna Spyri"
+narozen = 1827
+zemrel = 1901
+nazev = "Am Silser- und am Gardasee"
+rok = 1878
+zanr = "noveller"
+skupina = "B"
+slova = 32000
+zdroj = "https://de.wikisource.org/wiki/Am_Silser-_und_am_Gardasee"
+
+# Marie Bernhard (†1937), román z Gartenlaube 1894 (sešity 1–20), Wikisource „korrigiert“, jedna stránka
+# (render asi 85 000 slov). iTunes: žádné vydání. PONECHAT.
+[[dilo]]
+autor = "Marie Bernhard"
+narozen = 1852
+zemrel = 1937
+nazev = "Die Perle"
+rok = 1894
+zanr = "roman"
+skupina = "C"
+slova = 80000
+zdroj = "https://de.wikisource.org/wiki/Die_Perle_(Bernhard)"
+
+# Paul Adler (†1946), expresionistická próza, Hellerauer Verlag 1914. Wikisource „fertig“, jedna stránka
+# (render asi 19 000 slov). iTunes: žádné vydání. PONECHAT.
+[[dilo]]
+autor = "Paul Adler"
+narozen = 1878
+zemrel = 1946
+nazev = "Elohim"
+rok = 1914
+zanr = "roman"
+skupina = "C"
+slova = 18000
+zdroj = "https://de.wikisource.org/wiki/Elohim"
+
+# Hermann Essig (†1918, Kleistova cena 1913), veselohra v pěti dějstvích, Paul Cassirer 1909. Wikisource
+# „fertig“, 5 podstránek (render asi 21 600 slov). iTunes: 1 vydání (2,99). PONECHAT.
+[[dilo]]
+autor = "Hermann Essig"
+narozen = 1878
+zemrel = 1918
+nazev = "Die Weiber von Weinsberg"
+rok = 1909
+zanr = "drama"
+skupina = "C"
+slova = 21000
+zdroj = "https://de.wikisource.org/wiki/Die_Weiber_von_Weinsberg_(Essig)"
+
+# Otto Ernst (Schmidt, †1926), „kirchenkritisches Drama in 5 Akten“, Conrad Kloss 1895. Wikisource „fertig“,
+# jedna stránka (render asi 26 000 slov). iTunes: 1 vydání (2,99); výbor „Für die Bühne“ 0,99. PONECHAT.
+[[dilo]]
+autor = "Otto Ernst"
+narozen = 1862
+zemrel = 1926
+nazev = "Die größte Sünde"
+rok = 1895
+zanr = "drama"
+skupina = "C"
+slova = 25000
+zdroj = "https://de.wikisource.org/wiki/Die_gr%C3%B6%C3%9Fte_S%C3%BCnde"
+
+# Heiberg (†1910), román z Gartenlaube 1890 (sešity 15–21), Wikisource „fertig“, jedna stránka (render asi
+# 64 000 slov). iTunes: samostatně žádné vydání (jen souborné „Werke“ za 2,99). PONECHAT.
+[[dilo]]
+autor = "Hermann Heiberg"
+narozen = 1840
+zemrel = 1910
+nazev = "Ein Mann"
+rok = 1890
+zanr = "roman"
+skupina = "C"
+slova = 60000
+zdroj = "https://de.wikisource.org/wiki/Ein_Mann_(Roman)"
+
+# E. Werner (Elisabeth Bürstenbinder, †1918), román z Gartenlaube 1883; Wikisource „fertig“ ve dvou stránkách
+# (sešity 1–14 a 15–29) → wsmulti; render asi 56 000 + 57 000 slov. iTunes: 1 vydání (2,99). PONECHAT.
+[[dilo]]
+autor = "E. Werner"
+narozen = 1838
+zemrel = 1918
+nazev = "Gebannt und erlöst"
+rok = 1883
+zanr = "roman"
+skupina = "C"
+slova = 110000
+zdroj = "wsmulti:de:Gebannt und erlöst|Gebannt und erlöst (Teil 2)"
+
+# Carl Schurz (†1906), paměti I: mládí v Porýní, revoluce 1848/49, útěk a osvobození Gottfrieda Kinkela
+# (samostatně čitelný svazek; II a III jsou americká léta). Wikisource „fertig“ (Reimer, vyd. 1911): hlavní
+# stránka asi 76 000 slov + podstránka /Weiter asi 55 000 slov. fetch_wikisource podstránky bere jen u hlavní
+# stránky pod 1 000 slov, proto wsmulti. iTunes: 1 vydání (1,49). PONECHAT.
+[[dilo]]
+autor = "Carl Schurz"
+narozen = 1829
+zemrel = 1906
+nazev = "Lebenserinnerungen bis zum Jahre 1852"
+rok = 1906
+zanr = "memoir"
+skupina = "B"
+slova = 125000
+zdroj = "wsmulti:de:Lebenserinnerungen bis zum Jahre 1852|Lebenserinnerungen bis zum Jahre 1852/Weiter"

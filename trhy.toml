@@ -11,7 +11,7 @@
 apple_id = "jiujirka@seznam.cz"
 provider = "JiriVolf105181411221"
 keychain_service = "volf-itms-jiujirka"
-imprint = "Libri Perennes"
+imprint = "Volf Libri Perennes"
 vendor_prefix = "LP"  # např. LP_DE_0001, LP_PT_0001, LP_DA_0001
 drm_free = false
 datum_vydani = "2026-12-05"
@@ -610,3 +610,48 @@ afterword = "Pabaigos žodis"
 author_bio = "Apie autorių"
 chronology = "Chronologija"
 reading_guide = "Skaitymo gidas ir žodynėlis"
+
+# ============================================================================
+# SLOVENŠTINA (sk / SK / EUR) – domácí klasika, plán 2. ligy (STAV-LIGY.md), agent E 10. 12. 2026.
+# Ceny předběžně jako FI (1,99–2,99 €); upravit podle analyza-trhu/sk/STRATEGIE.md.
+# ============================================================================
+[trhy.sk]
+name = "Slovakia"
+native_name = "Slovensko"
+country = "sk"
+territory = "SK"
+currency = "EUR"
+bcp47 = "sk"
+apple_lang = "slo"
+vendor_code = "SK"
+min_tier = 4  # minimum 1,99 EUR (předběžně, podle analýzy)
+cover_subtitle = "S úvodom, portrétom autora a doslovom"
+
+[trhy.sk.tiers_by_words]
+do_5000 = 4
+do_25000 = 4
+do_60000 = 5
+do_110000 = 6
+vic = 6
+
+[trhy.sk.price_tiers]
+"1" = 0.49
+"2" = 0.99
+"3" = 1.49
+"4" = 1.99
+"5" = 2.49
+"6" = 2.99
+"7" = 3.49
+"8" = 3.99
+"9" = 4.49
+"10" = 4.99
+
+[trhy.sk.labels]
+toc = "Obsah"
+title_page = "Titulná strana"
+colophon = "Tiráž"
+editorial_intro = "Úvod"
+afterword = "Doslov"
+author_bio = "O autorovi"
+chronology = "Chronológia"
+reading_guide = "Sprievodca čítaním a slovník"

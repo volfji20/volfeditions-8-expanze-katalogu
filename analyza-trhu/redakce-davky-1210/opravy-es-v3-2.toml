@@ -1,0 +1,182 @@
+# Návrhy oprav zdrojů es, dávka es-v3-2 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/es/opravy.toml (čte opravy_zdroju.py).
+# Všechny vzory ověřeny simulací main() z opravy_zdroju.py nad data/cache/zdroje-surove/<slug>.json (každý najde přesně, co má).
+# „nazvy“ je v opravy_zdroju.py slovník, proto podtabulka [".nazvy"]; „nazvy_poradi“ = indexy kapitol po vyhození (před vložením nadpisů).
+
+["gonzalez-la-alhambra"]
+# PG 49660 (Madrid 1856, ilustrované vydání). Text úplný (7 legend + Epílogo, chronologie a autorovy poznámky NOTAS).
+# „PAUTA para la colocacion de las láminas“ = seznam ilustrací se stránkami pro knihaře → pryč.
+vyhodit_kapitoly = "^PAUTA para la colocacion de las láminas\\.$"
+# kap. XVI Leyendy VI: nadpis „XVII.“ stojí jako samostatný odstavec uvnitř kapitoly (PG) → vlastní kapitola
+vlozit_nadpis = [["XVII.", "XVII."]]
+# „APUNTES HISTÓRICOS“ (jen podtitul „en que se da una breve noticia…“) + následující „I.“ → jedna kapitola (název viz nazvy_poradi)
+sloucit = [131]
+
+["gonzalez-la-alhambra".nazvy]
+# titulní nadpis knihy slepený s nadpisem 1. legendy
+"LA ALHAMBRA – LEYENDA I. EL REY NAZAR. – I. LA COLINA ROJA." = "LEYENDA I. EL REY NAZAR. – I. LA COLINA ROJA."
+"NOTAS:" = "NOTAS"
+
+["gonzalez-la-alhambra".nazvy_poradi]
+# Leyenda VI (podle obsahu originálu „La torre de los Siete Suelos“) ve zdroji nemá nadpis, začíná holým „I.“
+"77" = "LEYENDA VI. LA TORRE DE LOS SIETE SUELOS. – I."
+# tisková chyba číslování v originále/PG: po LIII. následuje „XLIV.“ (= LIV.)
+"129" = "LIV."
+# Apuntes históricos: podtitul jako samostatná kapitola + „I.“ → sloučit (viz sloucit), číslování „III., V., V.“ → „III., IV., V.“
+"130" = "APUNTES HISTÓRICOS – I."
+"134" = "IV."
+# Leyenda VII: dvakrát „XII.“ (Las cañas… / La batalla) → druhé je XIII.
+"158" = "XIII. LA BATALLA."
+
+["laval-cuentos-chilenos-de-nunca-acabar"]
+# PG 69164 (Santiago de Chile, Imprenta Cervantes, 1910). Text úplný. Cizí texty uvnitř: pehuenčská pohádka v překladu
+# Rodolfa Lenze (†1938) a portugalská „Carochiña“ v překladu Clementa Barahony Vegy (1863–1918) → obojí volné, ponechat.
+# Lavalova vložka „Plata, hongos i talero“ je srovnávací vložka k č. 24 (citát z Lenzových Estudios Araucanos), ne samostatné číslo:
+# nadpis vrátit jako odstavec za uvozující větu a kapitolu připojit k předchozí
+vlozit_odstavce = [["pájinas 293-296:", ["Plata, hongos i talero. Cuento de un viejo que subió al cielo"]]]
+sloucit = [26]
+# autorovy poznámky (NOTAS:) jsou slepené s posledním číslem „La Pava“ → vlastní kapitola
+vlozit_nadpis = [["NOTAS:", "NOTAS"]]
+
+["laval-cuentos-chilenos-de-nunca-acabar".nazvy]
+# úvodní vyprávění o mama Antuce nemá v originále nadpis, ve zdroji nese titulní list
+"CUENTOS CHILENOS DE NUNCA ACABAR POR Ramón A. Laval" = "Introducción"
+# značky poznámek v názvech kapitol (v obsahu rušivé; precedent pereda-pachin-gonzalez)
+"3. El Gato sarapo[9]" = "3. El Gato sarapo"
+"13. El Zorzal[14]" = "13. El Zorzal"
+"14. El Fililo[17]" = "14. El Fililo"
+"22. La Tenquita[25]" = "22. La Tenquita"
+# tisková chyba originálu: dvakrát „24.“ → další čísla posunout
+"24. La Mata de Cóguiles" = "25. La Mata de Cóguiles"
+"25. La Pava" = "26. La Pava"
+
+["lopez-la-novia-del-hereje-o-la-inquisicion-de-lima"]
+# es.wikisource (text 2. vydání, Buenos Aires 1870; Carta-prólogo z Montevidea 7. 9. 1854). Text úplný (38 kapitol + Conclusión, Apéndice
+# = verše Barca Centenery z „La Argentina“, 1602, součást originálu).
+# „Prefacio“ = nepodepsaná poznámka nakladatele ke 2. vydání (autor neznámý → podle pravidla trhu es pryč);
+# „V. F. LÓPEZ.“ = podpis Carta-prólogo, pod nímž stažení uložilo jen moderní poznámku Wikisource („↑ Miguel Navarro Viola, abogado…“) → pryč
+vyhodit_kapitoly = "^(Prefacio|V\\. F\\. LÓPEZ\\.)$"
+# podpis vrátit na konec dopisu
+vlozit_odstavce = [["afectísimo amigo y compañero.", ["V. F. LÓPEZ."]]]
+# 1) mezera po odstraněné značce poznámky v oslovení dopisu; 2) OCR „HSc“ = „Hæc“ (Vergilius, Aen. VI 852);
+# 3)–6) odstavce rozdělené uprostřed věty (Wikisource) → spojit s následujícím (ten pak smazat_odstavce)
+nahradit = [
+  ["Sr. Dr. D. MIGUEL NAVARRO VIOLA .", "Sr. Dr. D. MIGUEL NAVARRO VIOLA."],
+  ["«HSc tibi erunt artes", "«Hæc tibi erunt artes"],
+  ["-le decía Henderson a doña", "-le decía Henderson a doña María, mientras que la Isabel impelida por un fresco viento del sudoeste volaba sobre la rizada superficie del Pacífico haciendo bullir las aguas que rompía con su proa."],
+  ["los libros y los papeles que buscáis son", "los libros y los papeles que buscáis son mi propiedad. Con ellos debo yo responder ante mi Rey de los caudales en que merecí su excelsa confianza; y antes me quitaréis la vida que recibir uno solo de mis manos, consagrando el insigne salteo que habéis hecho."],
+  ["Decidme, hombre, dijo Drake", "Decidme, hombre, dijo Drake levantándose con una visible alarma: ¿nos habremos equivocado? ¿no era ese el buque en que iba el situado?"],
+  ["voy también a poner en movimiento resortes poderosos", "voy también a poner en movimiento resortes poderosos -dijo, y se dirigió a la puerta con prisa-. ¡Adiós, señor!"],
+]
+smazat_odstavce = ["María, mientras que la Isabel impelida por un fresco viento del sudoeste volaba sobre la rizada superficie del Pacífico haciendo bullir las aguas que rompía con su proa.", "mi propiedad. Con ellos debo yo responder ante mi Rey de los caudales en que merecí su excelsa confianza; y antes me quitaréis la vida que recibir uno solo de mis manos, consagrando el insigne salteo que habéis hecho.", "levantándose con una visible alarma: ¿nos habremos equivocado? ¿no era ese el buque en que iba el situado?", "-dijo, y se dirigió a la puerta con prisa-. ¡Adiós, señor!"]
+
+["lopez-la-novia-del-hereje-o-la-inquisicion-de-lima".nazvy]
+# „Capítulo I : …“ → „Capítulo I: …“ (mezera před dvojtečkou z Wikisource); oddíly II–V kap. I označit kapitolou
+"Capítulo I : Lima en el año de 1578 – I" = "Capítulo I: Lima en el año de 1578 – I"
+"Capítulo II : Trágico fin de la historia del rey don Sebastián y de su caballo blanco" = "Capítulo II: Trágico fin de la historia del rey don Sebastián y de su caballo blanco"
+"Capítulo III : ¡Ha salido!... God Damn!!!" = "Capítulo III: ¡Ha salido!... God Damn!!!"
+"Capítulo IV : Peligros que en aquel siglo corrían los que salían al mar con oro y perlas" = "Capítulo IV: Peligros que en aquel siglo corrían los que salían al mar con oro y perlas"
+"Capítulo V : El amor no está tan lejos del terror y del odio como algunos se lo figuran" = "Capítulo V: El amor no está tan lejos del terror y del odio como algunos se lo figuran"
+"Capítulo VI : El lobo viejo" = "Capítulo VI: El lobo viejo"
+"Capítulo VII : Desde los tiempos de Homero y de Virgilio es costumbre entre los poetas servirse de las estrellas y de las tormentas para enredar los pleitos de amor" = "Capítulo VII: Desde los tiempos de Homero y de Virgilio es costumbre entre los poetas servirse de las estrellas y de las tormentas para enredar los pleitos de amor"
+"Capítulo VIII : Ir por lana y salir trasquilado" = "Capítulo VIII: Ir por lana y salir trasquilado"
+"Capítulo X : Este desenlace, como muchos otros, solo sirvió para complicar más los sucesos de la vida" = "Capítulo X: Este desenlace, como muchos otros, solo sirvió para complicar más los sucesos de la vida"
+"Capítulo XI : Entra el diablo a intervenir en el asunto" = "Capítulo XI: Entra el diablo a intervenir en el asunto"
+"Capítulo XII : El padre, el novio y la criada" = "Capítulo XII: El padre, el novio y la criada"
+"Capítulo XIII : ¡Italiam!... ¡Italiam!..." = "Capítulo XIII: ¡Italiam!... ¡Italiam!..."
+"Capítulo XIV : Dos teólogos y un burro" = "Capítulo XIV: Dos teólogos y un burro"
+"Capítulo XV : El león y el zorro" = "Capítulo XV: El león y el zorro"
+"Capítulo XVI : Lado positivo de los negocios humanos" = "Capítulo XVI: Lado positivo de los negocios humanos"
+"Capítulo XVII : La justicia del hombre y la justicia del cielo" = "Capítulo XVII: La justicia del hombre y la justicia del cielo"
+"Capítulo XVIII : De la casa a la cárcel" = "Capítulo XVIII: De la casa a la cárcel"
+"Capítulo XIX : Una conversión" = "Capítulo XIX: Una conversión"
+"Capítulo XX : Los recuerdos" = "Capítulo XX: Los recuerdos"
+"Capítulo XXI : Lima a ojo de rata" = "Capítulo XXI: Lima a ojo de rata"
+"Capítulo XXII : La casa del señor fiscal de puertas adentro" = "Capítulo XXII: La casa del señor fiscal de puertas adentro"
+"Capítulo XXIII : Método de aquel tiempo para alegar de bien probado" = "Capítulo XXIII: Método de aquel tiempo para alegar de bien probado"
+"Capítulo XXIV : Cada uno con su secreto" = "Capítulo XXIV: Cada uno con su secreto"
+"Capítulo XXV : La opinión pública al través de una botica" = "Capítulo XXV: La opinión pública al través de una botica"
+"Capítulo XXVI : ¿Es amigo o enemigo?" = "Capítulo XXVI: ¿Es amigo o enemigo?"
+"Capítulo XXVII : El bando" = "Capítulo XXVII: El bando"
+"Capítulo XXVIII : Drake y Henderson" = "Capítulo XXVIII: Drake y Henderson"
+"Capítulo XXIX : Henderson y Oxenhan" = "Capítulo XXIX: Henderson y Oxenhan"
+"Capítulo XXX : La partida" = "Capítulo XXX: La partida"
+"Capítulo XXXI : Las ruinas de Pachacamac" = "Capítulo XXXI: Las ruinas de Pachacamac"
+"Capítulo XXXII : Gato por liebre" = "Capítulo XXXII: Gato por liebre"
+"Capítulo XXXIII : La novena y la timbirimba" = "Capítulo XXXIII: La novena y la timbirimba"
+"Capítulo XXXIV : El viaje y el rabioso" = "Capítulo XXXIV: El viaje y el rabioso"
+"Capítulo XXXV : Grandes medidas" = "Capítulo XXXV: Grandes medidas"
+"Capítulo XXXVI : La crisis" = "Capítulo XXXVI: La crisis"
+"Capítulo XXXVII : El terremoto de 1579" = "Capítulo XXXVII: El terremoto de 1579"
+"Capítulo XXXVIII : En el mar" = "Capítulo XXXVIII: En el mar"
+"II" = "Capítulo I – II"
+"III" = "Capítulo I – III"
+"IV" = "Capítulo I – IV"
+"V" = "Capítulo I – V"
+
+["cervantes-caramuru"]
+# es.wikisource (montevidejský přetisk 1865, autorova Advertencia „Madrid-1848“). Text úplný (Advertencia + kap. I–XIX).
+# Na konci Epílogo „NOTA.-La calificación de histórica…“ + podpis „Teodomiro Real y Prado.“ = poznámka vydavatele přetisku;
+# data života vydavatele nedohledána (limit es 1945) → pryč (smazat_odstavce)
+smazat_odstavce = [
+  "NOTA.-La calificación de histórica dada en el título a esta novela, es puramente nuestra; pues no se encuentra en el ejemplar que nos ha servido para la reimpresión. A pedido del autor, hacemos esta advertencia.",
+  "Teodomiro Real y Prado.",
+]
+# překlepy zdroje: „D. Nero“ (jinde vždy D. Nereo), „entro ella“; čárka místo tečky na konci odstavce (5×, další odstavec začíná novou větou)
+nahradit = [
+  ["Este es D. Nero Abreu", "Este es D. Nereo Abreu"],
+  ["mediaban entro ella y su raptor", "mediaban entre ella y su raptor"],
+  ["de las que no siempre salía victorioso,", "de las que no siempre salía victorioso."],
+  ["y salió a su encuentro,", "y salió a su encuentro."],
+  ["les indicaban su dirección,", "les indicaban su dirección."],
+  ["para que no le oyesen los demás,", "para que no le oyesen los demás:"],
+  ["y le tiende a sus pies de una cuchillada,", "y le tiende a sus pies de una cuchillada."],
+]
+
+["daireaux-los-dioses-de-la-pampa"]
+# es.wikisource (Buenos Aires 1902), originál španělsky, Prólogo podepsané „G. D.“ (autor). Text úplný (Prólogo + kap. I–XXXV).
+# Názvy kapitol jsou jen čísla podstránek Wikisource („01“ … „36“) → skutečné názvy podle obsahu Wikisource
+# (ve stažení „01 – 01“ = podstránka + nadpis; Índice: „Prólogo“, „Capítulo I: La Diosa Pampa“ … „Capítulo XXXV: Fraternidad“)
+# překlepy přepisu Wikisource (kap. XXIII „El caballo“, XXXV „Fraternidad“)
+nahradit = [
+  ["probo su carne, y le gusto a la par", "probó su carne, y le gustó a la par"],
+  ["le hizo entender quede este animal", "le hizo entender que de este animal"],
+  ["necesita por adornos pedrerías reglas", "necesita por adornos pedrerías regias"],
+]
+
+["daireaux-los-dioses-de-la-pampa".nazvy]
+"01 – 01" = "Prólogo"
+"02 – 02" = "I. La Diosa Pampa"
+"03 – 03" = "II. Hermosura Cimarrona"
+"04 – 04" = "III. Quejidos musicales"
+"05 – 05" = "IV. Familia de locos"
+"06 – 06" = "V. Pastos y Flores"
+"07 – 07" = "VI. Mojones"
+"08 – 08" = "VII. El Genio de los cañadones"
+"09 – 09" = "VIII. La Querencia"
+"10 – 10" = "IX. La Sequía"
+"11 – 11" = "X. La Diosa Roja"
+"12 – 12" = "XI. Aguas claras"
+"13 – 13" = "XII. Dioses Desvanecidos"
+"14 – 14" = "XIII. Dioses Protectores"
+"15 – 15" = "XIV. Dioses Malvados"
+"16 – 16" = "XV. Gobierno Celestial"
+"17 – 17" = "XVI. Justicia criolla"
+"18 – 18" = "XVII. Sátiros"
+"19 – 19" = "XVIII. Silvanos y Faunos"
+"20 – 20" = "XIX. Soledad"
+"21 – 21" = "XX. Tertulia de Estrellas"
+"22 – 22" = "XXI. Lares y Penates"
+"23 – 23" = "XXII. Regalos Divinos"
+"24 – 24" = "XXIII. El caballo"
+"25 – 25" = "XXIV. Concejo de Dioses"
+"26 – 26" = "XXV. El Alma Latina"
+"27 – 27" = "XXVI. Neblina"
+"28 – 28" = "XXVII. Oración de la Lluvia"
+"29 – 29" = "XXVIII. El Padre del Mar"
+"30 – 30" = "XXIX. Osamentas fecundas"
+"31 – 31" = "XXX. Augures"
+"32 – 32" = "XXXI. El Vellocino de Oro"
+"33 – 33" = "XXXII. El Presente de Osiris"
+"34 – 34" = "XXXIII. Tellus Alma Mater"
+"35 – 35" = "XXXIV. Deidades Modernas"
+"36 – 36" = "XXXV. Fraternidad"

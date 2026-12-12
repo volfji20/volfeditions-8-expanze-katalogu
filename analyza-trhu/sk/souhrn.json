@@ -1,0 +1,17 @@
+{
+  "trh": "sk",
+  "country": "sk",
+  "autoru": 32,
+  "autoru_s_nabidkou": 27,
+  "del_s_nabidkou": 173,
+  "del_blokovanych_zdarma": 8,
+  "vydani": 180,
+  "vydani_zdarma": 8,
+  "placenych_vydani": 172,
+  "cena_min": 0.99,
+  "cena_kvartil1": 1.99,
+  "cena_median": 2.49,
+  "cena_kvartil3": 3.49,
+  "hodnoceni_celkem": 216,
+  "del_s_hodnocenim": 11
+}

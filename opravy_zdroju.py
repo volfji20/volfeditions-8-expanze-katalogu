@@ -38,7 +38,7 @@ SMETI_RE = re.compile(
 # recenze a anotace z novin (moderní, chráněné) – jen v krátkých odstavcích na okrajích knihy
 RECENZE_RE = re.compile(r"aftenposten|dagbladet|morgenbladet|tidende|verdens gang|«aftenposten»|bergens tidende|"
                         r"ved harald beyer|i denne sin siste bok|bokens dramatiske|er en selvbiografisk", re.I)
-ZNAK_SUM = re.compile(r"[a-zæøåäöü][0-9|^]|[0-9][a-zæøåäöü]|[^\w.,;:!?'\"()«»„“”‘’\-–—]")
+ZNAK_SUM = re.compile(r"[a-zæøåäöü][0-9|^]|[0-9][a-zæøåäöü]|[^\w.,;:!?¡¿'\"()«»„“”‘’\-–—]")
 KONEC_VETY = tuple(".!?»\"”…)—–")
 VYPIS = "--nahled" in sys.argv
 
@@ -121,6 +121,95 @@ def zahlavi_vzory(e: dict) -> list[re.Pattern]:
     return [re.compile(x, re.I if False else 0) for x in v]
 
 
+# technické patičky digitálních knihoven (PG, DBNL, Runeberg): pryč vždy; obsah jen krátký
+PATICKY_RE = re.compile(
+    r"(?i)^(?:[^–]{0,40}– )?(in dezelfde reeks.*|nieuwe romans\.?|bij denzelfden uitgever.*|verlagsanzeigen?|anzeigen|"
+    r"correcties|corrections|notes|anmerkungen \(wikisource\)|opmerkingen van de bewerker|overzicht aangebrachte correcties|documentgeschiedenis|externe referenties|verbeteringen|codering|colofon\b.*|metadata|"
+    r"afskriverens rettelser|lista de erros corrigidos|transcriber.?s? notes?:?|anmerkungen zur transkription|hinweise zur transkription|"
+    r"notas? del transcriptor.*|notas? do transcritor.*|errata|end of (the )?project gutenberg.*)[.:]?$")
+PREPIS_RE = re.compile(r"(?i)^(anmerkungen zur transkription|hinweise zur transkription|afskriverens (bemærkninger|rettelser)|"
+                       r"notas? del transcriptor|notas? do transcritor|nota de transcrição|notas de transcrição|"
+                       r"correcties gemaakt door|opmerkingen van de bewerker|transcriber.?s? notes?|errata corrigida)")
+PREPIS_OBSAH_RE = re.compile(r"(?i)transcriptor|presente transcripci|transcrição|transcritor|transkription|transkribiert|"
+                             r"afskriver|bewerker|libro electrónico|livro electrónico|e-book|ebook|project gutenberg|"
+                             r"dominio público|domínio público|public domain|publiek domein|gemeinfrei|offentlig ejendom")
+OBSAH_RE = re.compile(r"(?i)^([íi]ndice|inhalt|inhaltsverzeichni(s|ß|ss)|inhalt des \w+ (bandes|theil(e)?s|teil(e)?s)|inhoud|inhoudsopgave|indholds?(fortegnelse)?|innhold|in vorbereitung:?|"
+                      r"(obras )?do mesmo au(c)?tor|obras de .*)\.?$")
+
+
+CISLO_STRANY_RE = re.compile(r"\s?\{\d{1,4}\.?\}")
+
+
+def pryc_cisla_stran(z: dict) -> list[str]:
+    """Čísla stran PG (<span class="pn">{12}</span>) vlepená do textu; odstavec jen s číslem pryč."""
+    n, n_ini = 0, [0]
+    for c in z.get("chapters") or []:
+        nove = []
+        for odst in c.get("paragraphs") or []:
+            o2 = CISLO_STRANY_RE.sub("", odst)
+            if o2 != odst:
+                n += 1
+                if not o2.strip():
+                    continue
+            nove.append(o2)
+        # iniciála jako samostatný odstavec („H“ + „et was…“) → spojit
+        spoj = []
+        for odst in nove:
+            if spoj and len(spoj[-1]) == 1 and spoj[-1].isupper() and odst[:1].islower():
+                spoj[-1] += odst
+                n_ini[0] += 1
+            else:
+                spoj.append(odst)
+        c["paragraphs"] = spoj
+    return ([f"čísla stran {{n}}: {n} odstavců"] if n else []) + ([f"iniciály spojeny: {n_ini[0]}"] if n_ini[0] else [])
+
+
+# úvodní/závěrečná kapitola, která začíná poznámkou přepisovatele (es/pt PG: titulní list, seznamy nakladatele, cizí medailon)
+TRANSKRIPCE_KAP_RE = re.compile(r"(?i)^\s*(notas? de(l)? transcrip|notas? del? transcriptor|notas? do transcritor|nota de transcrição|"
+                                r"transcriber.?s note|anmerkungen zur transkription|opmerkingen van de bewerker)")
+
+
+def pryc_paticky(z: dict) -> list[str]:
+    ch = z.get("chapters") or []
+    nove, pryc = [], []
+    for i_c, c in enumerate(ch):
+        par0 = (c.get("paragraphs") or [""])[0] if c.get("paragraphs") else ""
+        if (i_c == 0 or i_c == len(ch) - 1) and len(ch) > 2 and TRANSKRIPCE_KAP_RE.match(par0) \
+                and sum(len(p.split()) for p in c["paragraphs"]) < 700:
+            pryc.append(f"{(c.get('title') or '')[:30]} (poznámka přepisovatele + titulní list)")
+            continue
+        t = (c.get("title") or "").strip()
+        w = sum(len(p.split()) for p in c.get("paragraphs") or [])
+        if (PATICKY_RE.match(t) and w < 3000) or (OBSAH_RE.match(t) and w < 1000 and len(ch) > 1):
+            pryc.append(t)
+        else:
+            nove.append(c)
+    z["chapters"] = nove
+    zmeny = [f"patičky/obsah pryč: {', '.join(pryc)}"] if pryc else []
+    # poznámky přepisovatele uvnitř odstavců: na konci knihy vše od nich dál, na začátku jen ony (+ text hned za nadpisem)
+    if nove:
+        # v každé kapitole (spojené díly mají poznámky přepisovatele na konci každého dílu): od nadpisu poznámek do konce kapitoly
+        for ci, c in enumerate(nove):
+            par = c["paragraphs"]
+            for j in range(max(0, len(par) - 80), len(par)):
+                if PREPIS_RE.match(par[j].strip()) and not (j < 3 and len(par) > 15):  # poznámka na začátku dlouhé kapitoly: řeší se níže
+                    zmeny.append(f"{'konec' if ci == len(nove) - 1 else f'kap. {ci}'}: poznámky přepisovatele pryč ({len(par) - j} odst.)")
+                    del par[j:]
+                    break
+        par = nove[0]["paragraphs"]
+        pred = len(par)
+        par[:] = [x for i_, x in enumerate(par) if i_ >= 10 or not PREPIS_OBSAH_RE.search(x)]
+        if len(par) != pred:
+            zmeny.append(f"začátek: věty přepisovatele pryč ({pred - len(par)} odst.)")
+        for j in range(min(10, len(par)) - 1, -1, -1):
+            if PREPIS_RE.match(par[j].strip()):
+                konec = j + 2 if len(par[j].split()) <= 5 and j + 1 < len(par) else j + 1
+                zmeny.append(f"začátek: poznámka přepisovatele pryč ({konec - j} odst.)")
+                del par[j:konec]
+        z["chapters"] = [c for c in nove if c["paragraphs"]]
+    return zmeny
+
+
 def cisti_knihu(z: dict, opr: dict, e: dict | None = None) -> list[str]:
     zmeny: list[str] = []
     ch = [c for c in z.get("chapters") or [] if c.get("paragraphs")]
@@ -135,6 +224,14 @@ def cisti_knihu(z: dict, opr: dict, e: dict | None = None) -> list[str]:
     # obsah (SISÄLLYS) jako samostatná krátká kapitola pryč
     ch = [c for c in ch if not (re.match(r"(?i)^(sisällys|sisällysluettelo)\b", c["title"].strip())
                                 and sum(len(p.split()) for p in c["paragraphs"]) < 300 and len(ch) > 1)]
+    if opr.get("spojit_zalomene"):  # natvrdo zalomené řádky prózy → mezera; krátké řádky (verše) zůstávají
+        rx_z = re.compile(r"(?<=[^\n]{%d})\n(?=\S)" % int(opr["spojit_zalomene"]))
+        n_z = 0
+        for c in ch:
+            nove_p = [rx_z.sub(" ", p) for p in c["paragraphs"]]
+            n_z += sum(a != b for a, b in zip(nove_p, c["paragraphs"]))
+            c["paragraphs"] = nove_p
+        zmeny.append(f"zalomené řádky spojeny v {n_z} odst.")
     for vz, repl in opr.get("nahradit_vzor", []):
         rx = re.compile(vz)
         for c in ch:
@@ -210,6 +307,9 @@ def cisti_knihu(z: dict, opr: dict, e: dict | None = None) -> list[str]:
             (nove[-1]["paragraphs"] if nove else uvod).append(p)
         if uvod and nove:
             nove[0]["paragraphs"] = uvod + nove[0]["paragraphs"] if not opr.get("uvod_pryc") else nove[0]["paragraphs"]
+        for i_ in range(len(nove) - 2, -1, -1):  # prázdný nadpis („Zweites Buch“) → předpona dalšího („Zweites Buch – 1“)
+            if not nove[i_]["paragraphs"]:
+                nove[i_ + 1]["title"] = f"{nove[i_]['title']} – {nove[i_ + 1]['title']}"
         nove = [c for c in nove if c["paragraphs"]]
         zmeny.append(f"rozděleno na {len(nove)} kapitol")
         ch = nove
@@ -438,7 +538,7 @@ def cisti_knihu(z: dict, opr: dict, e: dict | None = None) -> list[str]:
     # automaticky: začátek (titulní listy, reklamy) – jen v prvních odstavcích knihy
     while ch:
         par = ch[0]["paragraphs"]
-        while par and je_smeti_odstavec(par[0], okraj=True):
+        while par and not opr.get("bez_smeti") and je_smeti_odstavec(par[0], okraj=True):
             zmeny.append(f"pryč úvodní „{par[0][:40]}“")
             par.pop(0)
         if par:
@@ -447,7 +547,7 @@ def cisti_knihu(z: dict, opr: dict, e: dict | None = None) -> list[str]:
     # konec (reklamy, lístky, recenze, errata, smetí za poslední větou)
     while ch:
         par = ch[-1]["paragraphs"]
-        while par and je_smeti_odstavec(par[-1], okraj=True):
+        while par and not opr.get("bez_smeti") and je_smeti_odstavec(par[-1], okraj=True):
             # skutečný závěr knihy se slepenou reklamou / lístkem: uříznout jen od smetí
             m = SMETI_RE.search(par[-1]) or RECENZE_RE.search(par[-1])
             pred_t = par[-1][:m.start()].rstrip() if m else ""
@@ -460,6 +560,8 @@ def cisti_knihu(z: dict, opr: dict, e: dict | None = None) -> list[str]:
                 break
             zmeny.append(f"pryč koncový „{par[-1][:40]}“")
             par.pop()
+        if par and opr.get("bez_smeti"):  # PG/TEI texty: konec neořezávat (uřízlo by závěrečné „"“ nebo „)“)
+            break
         if par:
             orez = orez_konec_odstavce(par[-1])
             if orez != par[-1]:
@@ -496,16 +598,29 @@ def cisti_knihu(z: dict, opr: dict, e: dict | None = None) -> list[str]:
                     c["paragraphs"][j] = p[:mm[-1].end()]
                     zmeny.append(f"{c['title'][:15]}: uříznuto „{p[mm[-1].end():][:40]}“")
         vse = list(c["paragraphs"])
-        c["paragraphs"] = [p for p in c["paragraphs"] if not je_smeti_odstavec(p, okraj=False)]
+        if not opr.get("bez_smeti"):
+            c["paragraphs"] = [p for p in c["paragraphs"] if not je_smeti_odstavec(p, okraj=False)]
         if len(c["paragraphs"]) != pred:
             zmeny.append(f"{c['title'][:15]}: pryč {pred - len(c['paragraphs'])} odst.")
             if VYPIS:
                 for x in [p for p in vse if je_smeti_odstavec(p, okraj=False)]:
                     zmeny.append(f"      ✂ {x[:110]}")
     out: list[dict] = []
-    for c in ch:
-        if out and (re.search(r"bibliote|trykkeri|forlag", c["title"], re.I) or sum_podil(c["title"]) > 0.3
-                    or sum(len(p.split()) for p in c["paragraphs"]) < 5):
+    predpona = ""  # kapitola jen s nadpisem (název povídky před „I.“): nadpis přejde do další kapitoly
+    for i_c, c in enumerate(ch):
+        if predpona:
+            c["title"] = f"{predpona} – {c['title']}" if c["title"].strip() else predpona
+            predpona = ""
+        kratka = sum(len(p.split()) for p in c["paragraphs"]) < 5
+        if (kratka and opr.get("bez_smeti") and i_c + 1 < len(ch) and c["title"].strip()
+                and not re.search(r"bibliote|trykkeri|forlag", c["title"], re.I) and sum_podil(c["title"]) <= 0.3):
+            predpona = (c["title"].strip() + (" " + " ".join(c["paragraphs"]) if c["paragraphs"] else "")).strip()
+            zmeny.append(f"nadpis „{c['title'][:20]}“ připojen k další kapitole")
+            continue
+        if out and (re.search(r"bibliote|trykkeri|forlag", c["title"], re.I)
+                    or (sum_podil(c["title"]) > 0.3 and sum(len(p.split()) for p in c["paragraphs"]) < 300)
+                    or (sum(len(p.split()) for p in c["paragraphs"]) < 5
+                        and not re.match(r"(?i)^(acto|akt|aufzug|bedrijf|handling|ato|act)\b", c["title"].strip()))):
             prev = out[-1]["paragraphs"]
             par = c["paragraphs"]
             if prev and par and not prev[-1].rstrip().endswith(KONEC_VETY):
@@ -652,6 +767,120 @@ def cisti_knihu(z: dict, opr: dict, e: dict | None = None) -> list[str]:
     return zmeny
 
 
+
+POZN_RE = re.compile(r"^(\d{1,3})\s+(.+?)\s*↑((?:\s*[a-z])*)\s*$", re.S)
+POZN_START = re.compile(r"^(\d{1,3})\s+(\S.*)$", re.S)
+POZN_KONEC = re.compile(r"\s*↑((?:\s*[a-z])*)\s*$")
+
+
+def poznamky_pg(chapters: list[dict], bez_sipky: bool = False) -> tuple[int, int]:
+    """E 11. 12.: poznámky pod čarou z PG („1 Text. ↑“ na konci kapitoly, značka „slovo1“ v textu)
+    → odstavec „[1] Text.“ a značka „slovo[1]“. Poznámka přes víc odstavců: začátek „N …“, šipka až v posledním.
+    „↑ a b“ = víc odkazů na tutéž poznámku. `bez_sipky`: poznámky bez ↑ = souvislý blok „N text“ na konci kapitoly.
+    Značka se hledá v kapitole poznámky, pak v kapitolách před ní (poznámky na konci dílu);
+    bere se první dosud nepoužitý výskyt čísla přilepeného ke slovu nebo interpunkci."""
+    n = n_bez = 0
+    pouzito: set[tuple[int, int, int]] = set()
+    jsou_pozn: set[tuple[int, int]] = set()
+    for ci, c in enumerate(chapters):
+        pars = c.get("paragraphs") or []
+        nalezene: list[tuple[str, int]] = []
+        for i, t in enumerate(pars):
+            mk_ = POZN_KONEC.search(t)
+            if not mk_ or "↑" not in t:
+                continue
+            odkazu = max(1, len(re.findall(r"[a-z]", mk_.group(1))))
+            for j in range(i, max(-1, i - 6), -1):
+                if (ci, j) in jsou_pozn:
+                    break
+                ms = POZN_START.match(pars[j])
+                if ms:
+                    pars[j] = f"[{ms.group(1)}] {ms.group(2)}"
+                    if j == i:
+                        pars[i] = POZN_KONEC.sub("", pars[i])
+                    else:
+                        pars[i] = POZN_KONEC.sub("", pars[i])
+                    for q in range(j, i + 1):
+                        jsou_pozn.add((ci, q))
+                    nalezene.append((ms.group(1), odkazu))
+                    break
+        if bez_sipky and not nalezene:
+            k = len(pars)
+            while k > 0 and POZN_START.match(pars[k - 1]) and len(pars[k - 1]) < 600:
+                k -= 1
+            for i in range(k, len(pars)):
+                ms = POZN_START.match(pars[i])
+                pars[i] = f"[{ms.group(1)}] {ms.group(2)}"
+                jsou_pozn.add((ci, i))
+                nalezene.append((ms.group(1), 1))
+        for num, odkazu in nalezene:
+            n += 1
+            mk = re.compile(r"(?<=[^\W\d_]|[”’»«“\"'!?.,;:)…\]])" + num + r"(?![\d\]])")
+            for _ in range(odkazu):
+                nalez = False
+                for cj in range(ci, -1, -1):
+                    pp = chapters[cj].get("paragraphs") or []
+                    for k2, t in enumerate(pp):
+                        if (cj, k2) in jsou_pozn:
+                            continue
+                        for mm in mk.finditer(t):
+                            if (cj, k2, mm.start()) in pouzito:
+                                continue
+                            pp[k2] = t[:mm.start()] + f"[{num}]" + t[mm.end():]
+                            pouzito.add((cj, k2, mm.start()))
+                            nalez = True
+                            break
+                        if nalez:
+                            break
+                    if nalez:
+                        break
+                if not nalez:
+                    n_bez += 1
+    return n, n_bez
+
+
+
+def presun_poznamky(chapters: list[dict]) -> int:
+    """E 11. 12.: poznámka „[N] …“ (i víceodstavcová: pokračuje až k další poznámce nebo konci kapitoly) na konci
+    kapitoly, jejíž značka [N] je v textu nebo názvu dřívější kapitoly (po rozdělení velké kapitoly nebo kapitola
+    NOTAS na konci knihy) → přesunout na konec té kapitoly (nejbližší dřívější se značkou a bez vlastní poznámky [N])."""
+    poz = re.compile(r"^\[(\d{1,3})\](?: |$)")
+    n = 0
+    for ci in range(len(chapters) - 1, -1, -1):
+        pars = chapters[ci].get("paragraphs") or []
+        idx = [i for i, t in enumerate(pars) if poz.match(t)]
+        if not idx:
+            continue
+        bloky = [(i, (idx[k + 1] if k + 1 < len(idx) else len(pars))) for k, i in enumerate(idx)]
+        text_ci = chapters[ci].get("title", "") + " " + " ".join(t for i, t in enumerate(pars) if not any(a <= i < b for a, b in bloky))
+        presunout: list[tuple[int, int, int]] = []
+        for a, b in bloky:
+            num = poz.match(pars[a]).group(1)
+            if f"[{num}]" in text_ci:
+                continue
+            for cj in range(ci - 1, -1, -1):
+                pj = chapters[cj].get("paragraphs") or []
+                vlastni = any(poz.match(x) and poz.match(x).group(1) == num for x in pj)
+                if not vlastni and (f"[{num}]" in chapters[cj].get("title", "") or any(f"[{num}]" in x for x in pj if not poz.match(x))):
+                    presunout.append((a, b, cj))
+                    break
+        kam: dict[int, list[str]] = {}
+        for a, b, cj in sorted(presunout):
+            blok = pars[a:b]
+            if re.fullmatch(r"\[\d{1,3}\]", blok[0].strip()) and len(blok) > 1:
+                blok = [blok[0].strip() + " " + blok[1]] + blok[2:]
+            kam.setdefault(cj, []).extend(blok)
+            n += 1
+        for a, b, cj in sorted(presunout, reverse=True):
+            del pars[a:b]
+        for cj, bl in kam.items():
+            chapters[cj].setdefault("paragraphs", []).extend(bl)
+    prazdne = [i for i, c in enumerate(chapters) if not (c.get("paragraphs") or [])]
+    for i in reversed(prazdne):
+        del chapters[i]
+    return n
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--trh", required=True)
@@ -732,7 +961,44 @@ def main() -> int:
             spatne = sum(1 for c in kap if re.match(r"^\*$|^[0-9]{1,3}\.\s+\S.*[a-záéíóöőúüű]", c["title"].strip()))
             if len(kap) <= 3 or (su.startswith("https://mek.oszk.hu/") and (su.endswith("/") or spatne > 0.2 * len(kap))):
                 opr.setdefault("rozdelit_verzalky", True)
-        zmeny = cisti_knihu(z, opr, e)
+        zmeny = pryc_cisla_stran(z)
+        zmeny += [] if opr.get("ponechat_paticky") else pryc_paticky(z)
+        # PG/Runeberg trhy první vlny: obecné čištění OCR (pro nb.no) by mazalo repliky („—Sí.“); jen patičky,
+        # zbytek jen podle ručního záznamu v opravy.toml
+        if a.trh in ("de", "nl", "pt", "es", "da"):
+            opr.setdefault("bez_smeti", True)
+        if a.trh not in ("de", "nl", "pt", "es", "da") or slug in opravy:
+            zmeny += cisti_knihu(z, opr, e)
+        if a.trh in ("de", "nl", "pt", "es", "da"):  # E 10. 12.: interpunkce v kódování cp1252 (C1 znaky)
+            tab_c1 = str.maketrans({"\x91": "‘", "\x92": "’", "\x93": "“", "\x94": "”", "\x96": "–", "\x97": "—"})
+            for c in z.get("chapters") or []:
+                c["title"] = c["title"].translate(tab_c1)
+                c["paragraphs"] = [p_.translate(tab_c1) for p_ in c["paragraphs"]]
+        if a.trh in ("de", "nl", "pt", "es", "da"):  # E 10. 12.: zdvojený název „I – I“ (Wikizdroje: podstránka + nadpis)
+            n_dv = 0
+            for c in z.get("chapters") or []:
+                cast = c["title"].split(" – ")
+                while len(cast) >= 2 and cast[0].strip().rstrip(".").lower() == cast[1].strip().rstrip(".").lower():
+                    del cast[0]
+                    n_dv += 1
+                c["title"] = " – ".join(cast)
+            if n_dv:
+                zmeny.append(f"zdvojené názvy: {n_dv}")
+        if opr.get("na_zacatek"):  # E 10. 12.: úvod, který stažení zařadilo za kap. I („Introdução“)
+            ch_ = z.get("chapters") or []
+            for t in reversed(opr["na_zacatek"]):
+                i = next((i for i, c in enumerate(ch_) if c["title"] == t), None)
+                if i is None:
+                    raise SystemExit(f"na_zacatek: nenalezeno „{t}“")
+                ch_.insert(0, ch_.pop(i))
+                zmeny.append(f"na začátek: {t}")
+        if a.trh in ("de", "nl", "pt", "es", "da") and not opr.get("bez_poznamek_pg"):
+            n_pozn, n_bez = poznamky_pg(z.get("chapters") or [], bool(opr.get("poznamky_bez_sipky")))
+            if n_pozn:
+                zmeny.append(f"poznámky PG: {n_pozn} (značka nenalezena u {n_bez})")
+            n_pres = presun_poznamky(z.get("chapters") or [])
+            if n_pres:
+                zmeny.append(f"poznámky přesunuty ke značce: {n_pres}")
         if a.trh == "hu":  # osiřelé značky poznámek i v nadpisech („ELSŐ RÉSZ.1) CYTHERE…“)
             for c in z.get("chapters") or []:
                 c["title"] = re.sub(r"(?<=[^\s\d])\d{1,2}\)", "", c["title"]).strip()

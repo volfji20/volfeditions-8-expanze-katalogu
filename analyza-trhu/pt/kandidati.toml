@@ -1,0 +1,648 @@
+# PT vlna 2: kurátorovaný výběr podle STRATEGIE.md (agent E, 10. 12. 2026)
+# Trh Apple Books Brasil (BRL, dno T3 2,90 BRL). Konkurence ověřena hledáním podle NÁZVU v obchodě BR (iTunes Search),
+# ne jen podle autora: všechna díla mají nejvýš 4 vydání, žádné zdarma, nejlevnější placené ≥ 2,90 BRL.
+# vylouceni.py dilo --trh pt: všechna PONECHAT. Zdroje pt.wikisource: dílo s podstránkami kapitol (jedna úroveň),
+# slova = součet podstránek (wordcount API), zaokrouhleno dolů.
+
+# ---------- A: kánon / školní četba ----------
+
+[[dilo]]
+autor = "Inglês de Sousa"
+nazev = "O Missionário"
+rok = 1891
+zanr = "roman"
+skupina = "A"
+slova = 95000
+zdroj = "https://pt.wikisource.org/wiki/O_missionário"
+# BR: 2 vydání po 3,90. Wikisource: text úplný (14 podstránek), korektura v Index:O missionário.djvu nedokončená → po stažení zkontrolovat OCR chyby.
+
+[[dilo]]
+autor = "Domingos Olímpio"
+nazev = "Luzia-Homem"
+rok = 1903
+zanr = "roman"
+skupina = "A"
+slova = 58000
+zdroj = "https://pt.wikisource.org/wiki/Luzia-Homem"
+# BR: 2 vydání (6,90 a 32,90). Školní četba (naturalismus, sertão).
+
+[[dilo]]
+autor = "Adolfo Caminha"
+nazev = "A Normalista"
+rok = 1893
+zanr = "roman"
+skupina = "A"
+slova = 58000
+zdroj = "https://pt.wikisource.org/wiki/A_Normalista"
+# BR: 2 vydání (19,90 a 32,90).
+
+[[dilo]]
+autor = "Júlio Ribeiro"
+nazev = "A Carne"
+rok = 1888
+zanr = "roman"
+skupina = "A"
+slova = 48000
+zdroj = "https://pt.wikisource.org/wiki/A_Carne"
+# BR: 4 vydání, nejlevnější 2,90 (= naše dno, nesmí jít níž než T3).
+
+[[dilo]]
+autor = "Lima Barreto"
+nazev = "Numa e a Ninfa"
+rok = 1915
+zanr = "roman"
+skupina = "A"
+slova = 56000
+zdroj = "https://pt.wikisource.org/wiki/Numa_e_a_Ninfa"
+# BR: 4 vydání, od 14,90.
+
+[[dilo]]
+autor = "Joaquim Nabuco"
+nazev = "Minha Formação"
+rok = 1900
+zanr = "memoir"
+skupina = "A"
+slova = 64000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/76030/pg76030-images.html"
+# BR: 3 vydání (4,90; 29,90; 29,90). Klasika brazilské memoárové prózy.
+
+[[dilo]]
+autor = "Alexandre Herculano"
+nazev = "O Bobo"
+rok = 1878
+zanr = "roman"
+skupina = "A"
+slova = 60000
+zdroj = "https://pt.wikisource.org/wiki/O_Bobo"
+# BR: 2 vydání (3,90 a 32,90). Historický román, školní četba v Portugalsku. Wikisource podle 8. vyd. 1910.
+
+# ---------- B: známá díla kánonických autorů bez levné konkurence ----------
+
+[[dilo]]
+autor = "Adolfo Caminha"
+nazev = "Tentação"
+rok = 1896
+zanr = "roman"
+skupina = "B"
+slova = 40000
+zdroj = "https://pt.wikisource.org/wiki/Tentação_(Adolfo_Caminha)"
+# BR: 3 vydání, od 9,90.
+
+[[dilo]]
+autor = "Lima Barreto"
+nazev = "Histórias e Sonhos"
+rok = 1920
+zanr = "noveller"
+skupina = "B"
+slova = 50000
+zdroj = "https://pt.wikisource.org/wiki/Historias_e_sonhos_(1920)"
+# BR: 4 vydání, od 2,90. Podstránky obsahují i „Errata“ a „Juizos criticos“ → při čištění vyhodit.
+
+[[dilo]]
+autor = "Aluísio Azevedo"
+nazev = "A Condessa Vésper"
+rok = 1882
+zanr = "roman"
+skupina = "B"
+slova = 105000
+zdroj = "https://pt.wikisource.org/wiki/A_Condessa_Vésper"
+# BR: 3 vydání, od 9,90.
+
+[[dilo]]
+autor = "Aluísio Azevedo"
+nazev = "Livro de uma Sogra"
+rok = 1895
+zanr = "roman"
+skupina = "B"
+slova = 52000
+zdroj = "https://pt.wikisource.org/wiki/Livro_de_uma_Sogra"
+# BR: 3 vydání, od 6,90.
+
+[[dilo]]
+autor = "Aluísio Azevedo"
+nazev = "O Homem"
+rok = 1887
+zanr = "roman"
+skupina = "B"
+slova = 52000
+zdroj = "https://pt.wikisource.org/wiki/O_Homem"
+# BR: 2 vydání po 32,90 (jedno chybně připsané Arturovi de Azevedo).
+
+[[dilo]]
+autor = "Aluísio Azevedo"
+nazev = "Girândola de Amores"
+rok = 1882
+zanr = "roman"
+skupina = "B"
+slova = 93000
+zdroj = "https://pt.wikisource.org/wiki/Girândola_de_Amores"
+# BR: 1 vydání (32,90). Původně „Mistério da Tijuca“; Wikisource podle 2. vyd. Garnier 1900.
+
+[[dilo]]
+autor = "Joaquim Manuel de Macedo"
+nazev = "O Moço Loiro"
+rok = 1845
+zanr = "roman"
+skupina = "B"
+slova = 112000
+zdroj = "https://pt.wikisource.org/wiki/O_moço_loiro"
+# BR: 1 vydání (32,90). Druhý román autora „A Moreninha“ (ta má 12+ vydání).
+
+[[dilo]]
+autor = "Joaquim Manuel de Macedo"
+nazev = "Os Dois Amores"
+rok = 1848
+zanr = "roman"
+skupina = "B"
+slova = 100000
+zdroj = "https://pt.wikisource.org/wiki/Os_Dois_Amores"
+# BR: 1 vydání (32,90).
+
+[[dilo]]
+autor = "Joaquim Manuel de Macedo"
+nazev = "As Mulheres de Mantilha"
+rok = 1870
+zanr = "roman"
+skupina = "B"
+slova = 68000
+zdroj = "https://pt.wikisource.org/wiki/As_Mulheres_de_Mantilha"
+# BR: 2 vydání (6,90 a 32,90). Historický román (Rio 18. stol.), oba svazky v jednom zdroji.
+
+[[dilo]]
+autor = "Bernardo Guimarães"
+nazev = "O Garimpeiro"
+rok = 1872
+zanr = "roman"
+skupina = "B"
+slova = 42000
+zdroj = "https://pt.wikisource.org/wiki/O_Garimpeiro"
+# BR: 3 vydání, od 4,90. Wikisource podle 1. vyd. Garnier 1872.
+
+[[dilo]]
+autor = "Franklin Távora"
+nazev = "O Matuto"
+rok = 1878
+zanr = "roman"
+skupina = "B"
+slova = 75000
+zdroj = "https://pt.wikisource.org/wiki/O_Matuto"
+# BR: 1 vydání (32,90). „Literatura do Norte“ 2.
+
+[[dilo]]
+autor = "Franklin Távora"
+nazev = "Lourenço"
+rok = 1881
+zanr = "roman"
+skupina = "B"
+slova = 60000
+zdroj = "https://pt.wikisource.org/wiki/Lourenço_(Franklin_Távora)"
+# BR: 1 vydání (32,90). „Literatura do Norte“ 3, samostatně čitelné.
+
+[[dilo]]
+autor = "Coelho Neto"
+nazev = "Turbilhão"
+rok = 1906
+zanr = "roman"
+skupina = "B"
+slova = 69000
+zdroj = "https://pt.wikisource.org/wiki/Turbilhão"
+# BR: 2 vydání (32,90 a 49,90). Wikisource podle 2. vyd. Chardron 1919.
+
+[[dilo]]
+autor = "Coelho Neto"
+nazev = "Esfinge"
+rok = 1908
+zanr = "roman"
+skupina = "B"
+slova = 40000
+zdroj = "https://pt.wikisource.org/wiki/Esfinge_(Coelho_Neto)"
+# BR: 3 vydání, od 9,90.
+
+[[dilo]]
+autor = "Euclides da Cunha"
+nazev = "Contrastes e Confrontos"
+rok = 1907
+zanr = "essay"
+skupina = "B"
+slova = 42000
+zdroj = "https://pt.wikisource.org/wiki/Contrastes_e_Confrontos"
+# BR: 1 vydání (32,90). Autor „Os Sertões“ (13 vydání).
+
+[[dilo]]
+autor = "João Simões Lopes Neto"
+nazev = "Casos do Romualdo"
+rok = 1914
+zanr = "noveller"
+skupina = "B"
+slova = 23000
+zdroj = "https://pt.wikisource.org/wiki/Casos_do_Romualdo"
+# BR: 1 vydání (32,90). Vycházelo časopisecky 1914, knižně 1952; autor †1916.
+
+# ---------- C: doplněk ----------
+
+[[dilo]]
+autor = "Aluísio Azevedo"
+nazev = "Mattos, Malta ou Matta?"
+rok = 1885
+zanr = "roman"
+skupina = "C"
+slova = 20000
+zdroj = "https://pt.wikisource.org/wiki/Mattos,_Malta_ou_Matta%3F"
+# BR: 2 vydání (3,90 a 32,90). Wikisource přepsal vydání Nova Fronteira 1985: převzít jen Azevedův text, případné ediční poznámky z r. 1985 vyhodit.
+
+[[dilo]]
+autor = "Manuel Pinheiro Chagas"
+narozen = 1842
+zemrel = 1895
+nazev = "A Flor Secca"
+rok = 1866
+zanr = "roman"
+skupina = "C"
+slova = 45000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/69353/pg69353-images.html"
+# BR: 1 vydání (4,90). Autor s poptávkou v BR (169 hodnocení). PG podle 2. vyd. 1904; na začátku nakladatelský katalog (Camilo, Collecção economica) → vyhodit. Rok 1. vyd. ověřit.
+
+[[dilo]]
+autor = "Maria Amália Vaz de Carvalho"
+narozen = 1847
+zemrel = 1921
+nazev = "Contos e Phantasias"
+rok = 1880
+zanr = "noveller"
+skupina = "C"
+slova = 50000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/63406/pg63406-images.html"
+# BR: 1 vydání (4,90). PG podle 2. vyd. 1905.
+
+[[dilo]]
+autor = "Rodrigo Paganino"
+narozen = 1835
+zemrel = 1863
+nazev = "Os Contos do Tio Joaquim"
+rok = 1861
+zanr = "noveller"
+skupina = "C"
+slova = 57000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/63317/pg63317-images.html"
+# BR: 1 vydání (4,90). PG podle 3. vyd. 1900 (s předmluvou 2. vyd.).
+
+[[dilo]]
+autor = "Bernardo Guimarães"
+nazev = "A Ilha Maldita"
+rok = 1879
+zanr = "roman"
+skupina = "C"
+slova = 36000
+zdroj = "https://pt.wikisource.org/wiki/A_ilha_maldita"
+# BR: 1 vydání (14,90). Wikisource transkluduje stránky skenu (32 podstránek, vykreslený text ~37 000 slov, úplný).
+
+# ---------- Vlna 3 (agent E, 11. 12. 2026) ----------
+# Konkurence podle NÁZVU v iTunes Search, country=pt (EUR, dno T3 = 1,49 EUR) i country=br (BRL, dno 2,90 BRL);
+# počítána jen vydání téhož díla v portugalštině. Bráno jen: žádné vydání zdarma, nejvýš 4 vydání, nejlevnější placené
+# ≥ dno v obou obchodech. vylouceni.py dilo --trh pt: všechna PONECHAT. Zdroje pt.wikisource: dílo s podstránkami
+# (jedna úroveň), slova = součet podstránek (wordcount API), zaokrouhleno dolů.
+
+[[dilo]]
+autor = "João do Rio"
+narozen = 1881
+zemrel = 1921
+nazev = "A Profissão de Jacques Pedreira"
+rok = 1910
+zanr = "roman"
+skupina = "B"
+slova = 50000
+zdroj = "https://pt.wikisource.org/wiki/A_Profissão_de_Jacques_Pedreira"
+# PT: 1 vydání (9,99 EUR); BR: 1 vydání (32,90). Jediný román autora; autor †1921. 13 podstránek.
+
+[[dilo]]
+autor = "Olavo Bilac"
+narozen = 1865
+zemrel = 1918
+nazev = "Através do Brasil"
+rok = 1910
+zanr = "roman"
+skupina = "A"
+slova = 63000
+zdroj = "https://pt.wikisource.org/wiki/Através_do_Brasil"
+# Spoluautor Manoel Bomfim (†1932), Bilac †1918. Slavná školní čítanka-román (cesta dvou bratrů Brazílií), desítky vydání do 1960.
+# PT: 0 vydání; BR: 1 vydání (52,90). 86 podstránek (kapitoly).
+
+[[dilo]]
+autor = "Carmen Dolores"
+narozen = 1852
+zemrel = 1910
+nazev = "A Luta"
+rok = 1911
+zanr = "roman"
+skupina = "C"
+slova = 37000
+zdroj = "https://pt.wikisource.org/wiki/A_Luta"
+# Pseudonym Emílie Moncorvo Bandeira de Melo (†1910), román vyšel posmrtně 1911. PT: 2 vydání (3,49 EUR); BR: 2 (19,90).
+
+[[dilo]]
+autor = "Joaquim Norberto de Sousa Silva"
+narozen = 1820
+zemrel = 1891
+nazev = "Brasileiras Célebres"
+rok = 1862
+zanr = "essay"
+skupina = "C"
+slova = 50000
+zdroj = "https://pt.wikisource.org/wiki/Brasileiras_celebres_(1862)"
+# Životopisy slavných Brazilek (Garnier 1862). PT ani BR: žádné vydání. 10 podstránek.
+
+[[dilo]]
+autor = "Francisco Badaró"
+narozen = 1860
+zemrel = 1921
+nazev = "Fantina"
+rok = 1881
+zanr = "roman"
+skupina = "C"
+slova = 19000
+zdroj = "https://pt.wikisource.org/wiki/Fantina"
+# Francisco Coelho Duarte Badaró, „Fantina: cenas da escravidão“, abolicionistický román. PT: 1 vydání (6,49 EUR); BR: 1 (39,90)
+# (ostatní „Fantina“ v obchodě = výňatek z Hugových Bídníků, jiné dílo). 42 podstránek (transkluze skenu).
+
+[[dilo]]
+autor = "João Simões Lopes Neto"
+narozen = 1865
+zemrel = 1916
+nazev = "A Mandinga"
+rok = 1893
+zanr = "roman"
+skupina = "C"
+slova = 26000
+zdroj = "https://pt.wikisource.org/wiki/A_Mandinga"
+# Fejetonový román (Correio Mercantil, Pelotas, 15. 10.–14. 12. 1893), autor †1916. PT: 1 vydání (9,99 EUR); BR: 1 (32,90). 18 podstránek.
+
+[[dilo]]
+autor = "Pardal Mallet"
+narozen = 1864
+zemrel = 1894
+nazev = "O Hóspede"
+rok = 1887
+zanr = "roman"
+skupina = "C"
+slova = 26000
+zdroj = "https://pt.wikisource.org/wiki/O_Hóspede_(Pardal_Mallet)"
+# João Carlos de Medeiros Pardal Mallet, naturalistický román. PT: 1 vydání (9,99 EUR); BR: 1 (32,90). 30 podstránek.
+
+[[dilo]]
+autor = "Oliveira Lima"
+narozen = 1867
+zemrel = 1928
+nazev = "O Movimento da Independência"
+rok = 1922
+zanr = "essay"
+skupina = "B"
+slova = 140000
+zdroj = "https://pt.wikisource.org/wiki/O_Movimento_da_Independência"
+# Manuel de Oliveira Lima, klasická historie nezávislosti Brazílie 1821–1822 (vyd. k stému výročí). PT: 1 vydání (9,99 EUR);
+# BR: 1 (32,90). 22 podstránek.
+
+[[dilo]]
+autor = "Ana de Castro Osório"
+narozen = 1872
+zemrel = 1935
+nazev = "Às Mulheres Portuguesas"
+rok = 1905
+zanr = "essay"
+skupina = "B"
+slova = 33000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/63943/pg63943-images.html"
+# Zakladatelský text portugalského feminismu. PT: 2 vydání (od 4,99 EUR); BR: 2 (od 19,90). PG podle 1. vyd. 1905.
+
+[[dilo]]
+autor = "Visconde de Taunay"
+narozen = 1843
+zemrel = 1899
+nazev = "Cenas de Viagem"
+rok = 1868
+zanr = "memoir"
+skupina = "C"
+slova = 34000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/33611/pg33611-images.html"
+# „Scenas de viagem: exploração entre os rios Taquary e Aquidauana“, Taunayův cestopis z války s Paraguayí.
+# PT: 2 vydání (5,49 EUR); BR: 2 (29,90). PG: na začátku poznámka editorky PG a na konci seznam oprav → vyhodit.
+
+[[dilo]]
+autor = "Apolinário Porto Alegre"
+narozen = 1844
+zemrel = 1904
+nazev = "O Vaqueano"
+rok = 1872
+zanr = "roman"
+skupina = "B"
+slova = 24000
+zdroj = "https://pt.wikisource.org/wiki/O_Vaqueano"
+# Zakladatelský gaúcho román (regionalismus Rio Grande do Sul). PT: 1 vydání (9,99 EUR); BR: 1 (32,90). 24 podstránek.
+
+[[dilo]]
+autor = "Franklin Távora"
+narozen = 1842
+zemrel = 1888
+nazev = "O Sacrifício"
+rok = 1879
+zanr = "roman"
+skupina = "B"
+slova = 46000
+zdroj = "https://pt.wikisource.org/wiki/O_Sacrifício"
+# Vycházel v Revista Brasileira 1879. PT: 2 vydání (od 1,99 EUR); BR: 2 (od 9,90). 20 podstránek.
+
+[[dilo]]
+autor = "Bruno Seabra"
+narozen = 1837
+zemrel = 1876
+nazev = "Paulo"
+rok = 1861
+zanr = "roman"
+skupina = "C"
+slova = 22000
+zdroj = "https://pt.wikisource.org/wiki/Paulo"
+# Romantický prozaický román (věnování + 22 kapitol). PT ani BR: žádné vydání. Autor „Memórias de um pobre diabo“ (v katalogu).
+
+[[dilo]]
+autor = "Olavo Bilac"
+narozen = 1865
+zemrel = 1918
+nazev = "O Esqueleto"
+rok = 1890
+zanr = "roman"
+skupina = "C"
+slova = 20000
+zdroj = "https://pt.wikisource.org/wiki/O_Esqueleto_(Victor_Leal)"
+# Fejetonový román pod kolektivním pseudonymem „Victor Leal“ (Gazeta de Notícias, 17.–31. 3. 1890); u tohoto díla
+# autoři Olavo Bilac a Pardal Mallet (1864–1894), tak i Wikisource a vydání v obchodě. PT: 1 vydání (9,99 EUR, P. Mallet);
+# BR: 3 vydání (9,90; 9,90; 32,90). 14 podstránek. (Jiné „O Esqueleto“ = Camilo, jiné dílo.)
+
+[[dilo]]
+autor = "Adolfo Coelho"
+narozen = 1847
+zemrel = 1919
+nazev = "Contos Populares Portugueses"
+rok = 1879
+zanr = "eventyr"
+skupina = "B"
+slova = 59000
+zdroj = "https://pt.wikisource.org/wiki/Contos_Populares_Portuguezes"
+# Francisco Adolfo Coelho, první vědecká sbírka portugalských lidových pohádek (75 pohádek + poznámky). PT: 1 vydání (8,99 EUR);
+# BR: 1 (37,90). Hlavní stránka transkluduje rejstřík (≈460 slov) a odkazuje na 76 podstránek.
+
+[[dilo]]
+autor = "Luís Araújo Filho"
+narozen = 1845
+zemrel = 1918
+nazev = "Recordações Gaúchas"
+rok = 1897
+zanr = "noveller"
+skupina = "C"
+slova = 17000
+zdroj = "https://pt.wikisource.org/wiki/Recordações_Gaúchas"
+# Črty ze života gaúchů (11 kapitol). PT ani BR: žádné vydání.
+
+[[dilo]]
+autor = "Teresa Margarida da Silva e Orta"
+narozen = 1711
+zemrel = 1793
+nazev = "Aventuras de Diófanes"
+rok = 1752
+zanr = "roman"
+skupina = "B"
+slova = 68000
+zdroj = "https://pt.wikisource.org/wiki/Aventuras_de_Diófanes"
+# 1. vyd. 1752 jako „Máximas de Virtude e Formosura“ pod pseudonymem Dorothea Engrassia Tavareda Dalmira; považováno
+# za první román autorky narozené v Brazílii (dříve mylně připisováno Alexandru de Gusmão). PT ani BR: žádné vydání. 8 podstránek.
+
+[[dilo]]
+autor = "Godofredo Rangel"
+narozen = 1884
+zemrel = 1951
+nazev = "Vida Ociosa"
+rok = 1920
+zanr = "roman"
+skupina = "B"
+slova = 37000
+zdroj = "https://pt.wikisource.org/wiki/Vida_Ociosa_(2ª_edição)"
+# Předmodernistický román z mineirského venkova (vycházel v Revista do Brasil, knižně 1920); přítel a korespondent
+# Monteira Lobata. PT ani BR: žádné vydání. Wikisource podle 2. vydání, 22 podstránek (transkluze skenu).
+# Při stahování zkontrolovat, že ediční aparát 2. vydání neobsahuje text autora zemřelého po 1955.
+
+[[dilo]]
+autor = "Camilo Castelo Branco"
+narozen = 1825
+zemrel = 1890
+nazev = "Os Brilhantes do Brasileiro"
+rok = 1869
+zanr = "roman"
+skupina = "B"
+slova = 49000
+zdroj = "https://pt.wikisource.org/wiki/Os_Brilhantes_do_Brasileiro"
+# PT: 2 vydání (1,99 a 9,99 EUR); BR: 2 (6,90 a 32,90); i se starým pravopisem „Brazileiro“ nic dalšího.
+# vylouceni.py PONECHAT (není v plánech jiných agentů). 32 podstránek (transkluze skenu).
+
+[[dilo]]
+autor = "Maria Amália Vaz de Carvalho"
+narozen = 1847
+zemrel = 1921
+nazev = "Cenas do Século XVIII em Portugal"
+rok = 1920
+zanr = "essay"
+skupina = "C"
+slova = 44000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/70672/pg70672-images.html"
+# „Scenas do seculo XVIII em Portugal“ (Portugal-Brasil, 1920), historické črty. PT: 1 vydání (5,49 EUR); BR: 1 (29,90).
+# Na začátku seznam autorčiných děl → vyhodit.
+
+[[dilo]]
+autor = "Zeferino Brandão"
+narozen = 1842
+zemrel = 1910
+nazev = "Pero da Covilhã"
+rok = 1897
+zanr = "roman"
+skupina = "C"
+slova = 52000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/32296/pg32296-images.html"
+# „Pero da Covilhan: episodio romantico do seculo XV“, historický román o cestovateli do Etiopie. PT: 2 vydání (5,49 EUR);
+# BR: 2 (29,90). PG: úvodní poznámka k přepisu → vyhodit.
+
+[[dilo]]
+autor = "Carolina Michaëlis de Vasconcelos"
+narozen = 1851
+zemrel = 1925
+nazev = "A Saudade Portuguesa"
+rok = 1914
+zanr = "essay"
+skupina = "C"
+slova = 24000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/79776/pg79776-images.html"
+# Klasická esej o pojmu „saudade“ (Renascença Portuguesa, Porto 1914). PT ani BR: žádné vydání. Na začátku seznam
+# autorčiných děl → vyhodit.
+
+[[dilo]]
+autor = "Monteiro Lobato"
+narozen = 1882
+zemrel = 1948
+nazev = "Mundo da Lua"
+rok = 1923
+zanr = "essay"
+skupina = "B"
+slova = 24000
+zdroj = "https://pt.wikisource.org/wiki/Mundo_da_Lua"
+# Lobatovy deníkové zápisky a úvahy z mládí (Monteiro Lobato & Cia, 1923). PT: 1 vydání (3,49 EUR); BR: 2 (od 4,90).
+# Wikisource: 146 krátkých podstránek (jedna úroveň), transkluze skenu.
+
+[[dilo]]
+autor = "Monteiro Lobato"
+narozen = 1882
+zemrel = 1948
+nazev = "Mister Slang e o Brasil"
+rok = 1927
+zanr = "essay"
+skupina = "B"
+slova = 28000
+zdroj = "https://pt.wikisource.org/wiki/Mister_Slang_e_o_Brasil"
+# „Colloquios com o inglez da Tijuca“: satirické rozhovory o Brazílii (Advertencia, Da balburdia das idéas … Dos trinta
+# homens, Nota final). PT: 1 vydání (1,99 EUR); BR: 2 (od 12,90). 22 podstránek.
+
+[[dilo]]
+autor = "Monteiro Lobato"
+narozen = 1882
+zemrel = 1948
+nazev = "O Escândalo do Petróleo"
+rok = 1936
+zanr = "essay"
+skupina = "C"
+slova = 58000
+zdroj = "https://pt.wikisource.org/wiki/O_Escandalo_do_Petroleo"
+# Lobatova svědectví před vyšetřovací komisí o ropě (Companhia Editora Nacional, 1936). PT: žádné vydání; BR: 1 (19,90).
+# 7 podstránek. Při čištění ověřit, zda nejsou citovány celé dokumenty jiných autorů zemřelých po 1955.
+
+[[dilo]]
+autor = "Conde de Sabugosa"
+narozen = 1854
+zemrel = 1923
+nazev = "Neves de Antanho"
+rok = 1919
+zanr = "essay"
+skupina = "C"
+slova = 72000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/69343/pg69343-images.html"
+# António Maria José de Melo César e Meneses, historické črty z portugalského dvora 16.–19. stol. (Ignez negra; Amores do
+# senhor D. Jorge; D. Brites de Lára; Um romance na Côrte de D. João III; Desculpa de uns amores; A filha de Pedro Nunes;
+# Soror Violante do Céo; D. Francisco Manoel de Mello; Antonia Rodrigues; Amor aos livros; Ramalho Ortigão; Um beija-mão
+# de Anno Bom no Paço da Ajuda). PT: 1 vydání (5,49 EUR); BR: 1 (29,90).
+
+[[dilo]]
+autor = "Maximiliano de Azevedo"
+narozen = 1850
+zemrel = 1911
+nazev = "Histórias das Ilhas"
+rok = 1899
+zanr = "noveller"
+skupina = "C"
+slova = 48000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/75220/pg75220-images.html"
+# „Historias das Ilhas (Reminiscencias dos Açores e da Madeira)“, kresby Celso Hermínio (†1904). PT: 1 vydání (5,49 EUR);
+# BR: 1 (29,90).

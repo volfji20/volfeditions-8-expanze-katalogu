@@ -1,0 +1,93 @@
+# Návrhy oprav zdrojů nl, dávka nl-v3-4 (redaktor, 11. 12. 2026)
+# Formát jako analyza-trhu/nl/opravy.toml (čte opravy_zdroju.py). NEZAPSÁNO do nl/opravy.toml – k převzetí agentem E.
+# Ověřeno nanečisto (cisti_knihu nad data/cache/zdroje-surove/, nic se neukládalo).
+
+["karamati-clara-van-merenstein"]
+# seznam zkratek přepisovatele PG (d.w.z., z.g.) jako poslední kapitola
+vyhodit_kapitoly = "^Afkortingen$"
+
+["groeningen-een-nest-menschen"]
+# kap. „DRUKFOUTEN.“ = errata vydání 1895; všech 11 oprav už PG zapracoval do textu (spleenziek, flarden, twintelende…) → pryč
+vyhodit_kapitoly = "^DRUKFOUTEN\\.$"
+# kap. 0: titulní list (název 2×, autor + „met voorwoord van P. Tideman“, impresum Van Looy 1895) pryč; zbytek je Tidemanův předmluva (P. Tideman † 1943, volná) → název „Voorwoord“
+smazat_vzor = ["^EEN NEST MENSCHEN\\.$", "^DOOR\\nAUG\\. P\\. VAN GROENINGEN\\.\\nMET VOORWOORD VAN\\nP\\. TIDEMAN\\.$", "^AMSTERDAM\\.—S\\. L\\. VAN LOOY\\. 1895\\.$"]
+# poznámka přepisovatele PG uvnitř odstavce (kap. KINDERVREUGD.)
+nahradit = [["opwas[typo? op was]", "op was"]]
+# „II.“ je 2× (Haagsche Leen i Eenzaam) – v obsahu nerozlišitelné; indexy po vyhození DRUKFOUTEN
+nazvy_poradi = {"2" = "HAAGSCHE LEEN. – II.", "6" = "EENZAAM. – I.", "7" = "EENZAAM. – II."}
+
+["groeningen-een-nest-menschen".nazvy]
+"Een nest menschen" = "Voorwoord"
+
+["dioscorides-anno-2070"]
+# celý text je jedna kapitola „VOORBERICHT.“: předmluva k 3. vyd. (1870) + vlastní vyprávění → oddělit; podpis „Dr. Dioscorides.“ zůstává u předmluvy
+vlozit_odstavce = [["Dr. Dioscorides.", ["⟦NADPIS⟧"]]]
+vlozit_nadpis = [["⟦NADPIS⟧", "Een blik in de toekomst"]]
+# autorova poznámka 1 stojí jako osiřelý odstavec na konci knihy (za „ik ontwaakte in mijn leuningstoel“) → vložit do textu za značku, na konci smazat
+nahradit = [["anderen steun.”1", "anderen steun.” [Deze uitdrukkingen worden gevonden in den beroemden brief van Baco: De mirabili potestate artis et naturae, etc., die het eerst in het boek van Claudius Celestinus, De his quae mundo mirabiliter eveniunt, Lutetiae Parisiorum 1542, gedrukt is. Dat Baco echter in zijne wijsgerige droomen zich ook wel eens verleiden liet de grens der mogelijkheid te overschrijden, blijkt uit de aldaar tevens door hem gegeven beschrijving van een vliegwerktuig.]"]]
+smazat_vzor = ["^1 Deze uitdrukkingen worden gevonden in den beroemden brief van Baco"]
+
+["dioscorides-anno-2070".nazvy]
+"VOORBERICHT." = "Voorbericht"
+
+["zola-rome-de-drie-steden"]
+# DOPLNIT do existující sekce v nl/opravy.toml (vyhodit_kapitoly Meulenhoff + Afkortingen tam zůstává).
+# Poznámky překladatele (Roldanus † 1940, volné) jsou na konci každé kapitoly jako odstavce „1 Badhuizen der oude Romeinen. ↑“,
+# v textu značky „Thermen1“. EPUB poznámky pod čarou nepodporuje → vysvětlivku vložit v hranatých závorkách za značku (30×), odstavce poznámek smazat.
+smazat_vzor = ["^\\d{1,2} .*↑$"]
+nahradit = [
+  ["der Thermen1 gekomen", "der Thermen [badhuizen der oude Romeinen] gekomen"],
+  ["den campanile2 zag", "den campanile [klokketorentje] zag"],
+  ["simarra1 met", "simarra [een lang kleed] met"],
+  ["repondant1,", "repondant [iemand, die zich borg stelt voor een leerling, een boek enz.],"],
+  ["“Dio e popolo”1 aan", "“Dio e popolo” [God en volk] aan"],
+  ["de rostra1 ernaast", "de rostra [het beroemde spreekgestoelte] ernaast"],
+  ["cippen,2 op", "cippen [halve, afgeknotte zuilen als symbool van den dood], op"],
+  ["Grieksche woord3 uit", "Grieksche woord [ichthus, waarvan de vijf letters (ch en th zijn beide één letter) de initialen zijn van Ièsous, Christos, Theou, Uios, Soter] uit"],
+  ["cipoline4 en", "cipoline [grijsachtig, geaderd marmer] en"],
+  ["“Eccolo, eccolo!”1 Nu", "“Eccolo, eccolo!” [Daar is hij, daar is hij!] Nu"],
+  ["cimarra2,", "cimarra [lang kleed],"],
+  ["amictus3,", "amictus [een soort schouderbedekking],"],
+  ["Lavabo4 sprenkelden", "Lavabo [gedeelte van de mis, waarin de priester zijn handen wascht en een psalm, aanvangende met dat woord, aanheft] sprenkelden"],
+  ["elevatie5 alle", "elevatie [de opheffing der hostie] alle"],
+  ["papa re!”6 Dan", "papa re!” [Leve de paus-koning!] Dan"],
+  ["petram …”7", "petram …” [“Gij zijt Petrus (de steen) en op dezen steen zal ik mijn kerk bouwen.”]"],
+  ["“O che bellezza!”1", "“O che bellezza!” [Hoe mooi!]"],
+  ["Daterie2,", "Daterie [pauselijke kanselarij],"],
+  ["tartanes1,", "tartanes [overdekt bootje der Middellandsche Zee met een driehoekig zeil],"],
+  ["“Grazie, grazie!”2 toe", "“Grazie, grazie!” [Dank, dank] toe"],
+  ["Poussin’s3 gezien", "Poussin’s [Poussin, een bekend Fransch schilder] gezien"],
+  ["terno1 in", "terno [groep van drie nummers, die alle drie bij één loting moeten uitkomen, om te winnen] in"],
+  ["Eclogae2 zou", "Eclogae [een der werken van Virgilius] zou"],
+  ["Locusta3 was", "Locusta [een van de meest bekende giftmengsters te Rome] was"],
+  ["in ea.”1", "in ea.” [“Vrede zij dit huis.” “En allen, die daarin wonen.”]"],
+  ["dealbabor.”2", "dealbabor.” [“Gij besprenkelt mij met hysop, Heer, en ik zal gereinigd worden; Gij wascht mij, en ik zal witter worden dan sneeuw.”]"],
+  ["Deum …”3", "Deum …” [Ik geloof in den eenigen God]"],
+  ["deliquisti.”4", "deliquisti.” [Moge God door deze heilige zalving en zijn Goddelijke barmhartigheid u al wat gij door uw gezicht, uw gehoor, uw reuk, uw smaak en uw gevoel gezondigd hebt, vergeven!]"],
+  ["embolie5.", "embolie [verstopping van een bloedvat door geronnen bloed]."],
+  ["S. P. Q. R.1 van", "S. P. Q. R. [S(enatus) P(opulus) Q(ue) R(omanus). Senaat en volk van Rome] van"],
+  # OCR: „1“ místo „l“ v n.l. (namelijk), „0“ místo „O“
+  ["n.1. zich", "n.l. zich"],
+  ["“0, het is", "“O, het is"],
+]
+
+["zola-parijs-de-drie-steden"]
+# DOPLNIT do existující sekce v nl/opravy.toml (vyhodit_kapitoly titulní list + Meulenhoff + Afkortingen tam zůstává).
+# Poznámky překladatele jsou na konci každé KNIHY (ne kapitoly): 11 odstavců „1 Hospitaal te Parijs… ↑“ → vložit za značku, odstavce smazat.
+smazat_vzor = ["^\\d{1,2} .*↑$"]
+nahradit = [
+  ["Salpêtrière1 nemen", "Salpêtrière [hospitaal te Parijs voor oude, zieke en gebrekkige vrouwen] nemen"],
+  ["Pas perdus2 met", "Pas perdus [de wandelgang der Kamer] met"],
+  ["Mazas3 slapen", "Mazas [gevangenis voor gedetineerden bij Parijs] slapen"],
+  ["Folies-Bergère4 lieten", "Folies-Bergère [bekende mondaine schouwburg te Parijs] lieten"],
+  ["Homais1 is", "Homais [het type van den halven geleerde, die sterk tegen den godsdienst gekant is] is"],
+  ["phalanstère2 vormde", "phalanstère [zoo wordt in Fourier’s stelsel de kazernewoning voor een “phalanx”, een ongeveer zestienhonderd à tweeduizend zielen omvattende associatie genoemd] vormde"],
+  ["Icaria3 nog", "Icaria [Cabet’s communistische kolonie in Nauvoo (Illinois)] nog"],
+  ["coulissier4,", "coulissier [een niet-officieele makelaar in effecten],"],
+  ["illuminaat5 der", "illuminaat [secte van zieners en dwepers] der"],
+  ["Horreurs1 in", "Horreurs [wat wij gruwelkamer zouden kunnen noemen] in"],
+  ["Macoque1,", "Macoque [een non (1647–1690), die door haar visioenen aanleiding gaf tot de invoering van de vereering van het Heilige Hart van Jezus, en in 1864 door Pius IX heilig verklaard werd],"],
+]
+# členění: 5 knih × 5 kapitol je úplné a ve správném pořadí; jen v obsahu je 20× holé „II.“–„V.“ bez knihy a „VIERDE BOEK.“ má tečku navíc
+# → každé kapitole název s knihou (indexy po vyhození titulního listu)
+nazvy_poradi = {"0" = "EERSTE BOEK – I.", "1" = "EERSTE BOEK – II.", "2" = "EERSTE BOEK – III.", "3" = "EERSTE BOEK – IV.", "4" = "EERSTE BOEK – V.", "5" = "TWEEDE BOEK – I.", "6" = "TWEEDE BOEK – II.", "7" = "TWEEDE BOEK – III.", "8" = "TWEEDE BOEK – IV.", "9" = "TWEEDE BOEK – V.", "10" = "DERDE BOEK – I.", "11" = "DERDE BOEK – II.", "12" = "DERDE BOEK – III.", "13" = "DERDE BOEK – IV.", "14" = "DERDE BOEK – V.", "15" = "VIERDE BOEK – I.", "16" = "VIERDE BOEK – II.", "17" = "VIERDE BOEK – III.", "18" = "VIERDE BOEK – IV.", "19" = "VIERDE BOEK – V.", "20" = "VIJFDE BOEK – I.", "21" = "VIJFDE BOEK – II.", "22" = "VIJFDE BOEK – III.", "23" = "VIJFDE BOEK – IV.", "24" = "VIJFDE BOEK – V."}

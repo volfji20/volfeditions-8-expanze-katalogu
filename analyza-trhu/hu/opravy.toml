@@ -101,3 +101,10 @@ smazat_odstavce = ["ELBESZÉLÉSEK", "IRTA", "JÓKAI MÓR", "A FRANKLIN-TÁRSULA
 
 [jokai-milyenek-a-nok]
 smazat_odstavce = ["ELBESZÉLÉSEK."]
+
+["szerb-utas-es-holdvilag"]
+# E 11. 12. (otázka 31, „opravit a nahrát“): MEK slil nadpis IV. části s jejím epigrafem (℣/℟ liturgického verše)
+nahradit = [["Officium defunctorum.", "A porta inferi erue, Domine, animam eius."]]
+vlozit_odstavce = [["A porta inferi erue, Domine, animam eius.", ["Officium defunctorum."]]]
+["szerb-utas-es-holdvilag".nazvy]
+"V. A porta inferi R. erue, Domine, animam eius." = "IV. rész A pokol kapuja"

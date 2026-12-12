@@ -1,0 +1,267 @@
+# Návrhy oprav zdrojů es, dávka es-v3-4 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/es/opravy.toml (čte opravy_zdroju.py).
+# Všechny vzory ověřeny simulací main() z opravy_zdroju.py nad data/cache/zdroje-surove/<slug>.json (každý najde přesně, co má;
+# u spojených odstavců ověřeno, že text bez mezer je shodný se zdrojem). Nic se neukládalo do zdroje/.
+# Všech 5 děl je ze Wikizdrojů, původně španělsky, bez cizích předmluv a poznámek (autoři † 1875–1917, limit es 1945 splněn).
+# Úplnost: počty slov všech kapitol odpovídají podstránkám Wikizdrojů (En la carrera 21, Los abismos 23, La corona 62, Galerna 10,
+# Página rota 12 podstránek); začátky a konce sedí s indexem i s daty pod textem (1909; Moheda de la Cruz, marzo de 1913;
+# Madrid, marzo de 1863; San Vicente de la Barquera, 1908).
+
+["trigo-en-la-carrera"]
+# Román má tři části (Primera 9, Segunda 7, Tercera 5 kapitol), stažení ztratilo názvy částí → „Capítulo I“ třikrát bez rozlišení.
+# Čtyři odstavce rozdělené zlomem strany uprostřed věty („le contó“ / „todo el lance…“) → spojit (konec 1. části + celá 2. část,
+# 2. část smazat); chyby přepisu: „Antonía“ ×3 (jinde 400× „Antonia“), „la la Merengue“, „sitio'“ (= „sitio!“), „laGamboa“,
+# „Casi las seis, Se fue“, „a vemos“ (= vernos).
+nahradit = [
+  ["Desahogándose, y como a Eduardo, le contó", "Desahogándose, y como a Eduardo, le contó todo el lance a Morita. Antonia no le inquietaba: aparte de no saber si la quería o no la quería (no la conocía, sencillamente) creyó indudable que dejaríala satisfecha poniendo de embusteros a los otros. Si eran capaces, que le probaran la acusación con hechos, ¡con nombres!"],
+  ["¡Imposible, pues, seguir! ¡De", "¡Imposible, pues, seguir! ¡De todo punto imposible, si no querían ser descubiertos y perder hasta el mísero consuelo de las cartas! Grave el caso. Esteban quiso discutirlo; pero Antonia, eléctrica, le alzaba la mano en despedida: «¡Adiós!»... La tomó él y la besaba..., con los primeros besos de amor y de dolor, y sin que ella tuviese otra ansia que escapar; mas no podía; reteníale el novio, y al fin la asombró al oírle como la única salvación que se le había ocurrido: «hablar cuando todos se acostasen»."],
+  ["encima de los dos mil reales", "encima de los dos mil reales proyectados, otros mil; mas no tenían por qué hallarse pesarosos: Antonia, buena hacendista, atenta al orden y al tiempo en la computación del conjunto que forma el alma de toda economía, dejó previsto, y lo iba demostrando, que con los de Badajoz y de Cádiz, y ligerísimas reformas, le sobrarían, por lo menos, tres años trajes y sombreros. Los muebles, sólidos, lindos en su imitación modesta de nogal, necesitaron, en cambio, menos complementos ornativos, porque ya las paredes mismas eran una gala, o una pulida limpieza, al menos, que agradecían a sonrisas de espejos blancos los adornos que de cintas y papeles japoneses súpoles poner a las macetas de dracenas y begonias y a las tulipas de la luz la gentil enamorada."],
+  ["y sólo para la mísera engañada", "y sólo para la mísera engañada vergüenza y vilipendio."],
+  ["Antonía", "Antonia"],
+  ["durmió con la la Merengue", "durmió con la Merengue"],
+  ["¡El mismo sitio' ¡La misma", "¡El mismo sitio! ¡La misma"],
+  ["a laGamboa,", "a la Gamboa,"],
+  ["Casi las seis, Se fue...", "Casi las seis. Se fue..."],
+  ["no volveremos a vemos,", "no volveremos a vernos,"],
+]
+smazat_odstavce = [
+  "todo el lance a Morita. Antonia no le inquietaba: aparte de no saber si la quería o no la quería (no la conocía, sencillamente) creyó indudable que dejaríala satisfecha poniendo de embusteros a los otros. Si eran capaces, que le probaran la acusación con hechos, ¡con nombres!",
+  "todo punto imposible, si no querían ser descubiertos y perder hasta el mísero consuelo de las cartas! Grave el caso. Esteban quiso discutirlo; pero Antonia, eléctrica, le alzaba la mano en despedida: «¡Adiós!»... La tomó él y la besaba..., con los primeros besos de amor y de dolor, y sin que ella tuviese otra ansia que escapar; mas no podía; reteníale el novio, y al fin la asombró al oírle como la única salvación que se le había ocurrido: «hablar cuando todos se acostasen».",
+  "proyectados, otros mil; mas no tenían por qué hallarse pesarosos: Antonia, buena hacendista, atenta al orden y al tiempo en la computación del conjunto que forma el alma de toda economía, dejó previsto, y lo iba demostrando, que con los de Badajoz y de Cádiz, y ligerísimas reformas, le sobrarían, por lo menos, tres años trajes y sombreros. Los muebles, sólidos, lindos en su imitación modesta de nogal, necesitaron, en cambio, menos complementos ornativos, porque ya las paredes mismas eran una gala, o una pulida limpieza, al menos, que agradecían a sonrisas de espejos blancos los adornos que de cintas y papeles japoneses súpoles poner a las macetas de dracenas y begonias y a las tulipas de la luz la gentil enamorada.",
+  "vergüenza y vilipendio.",
+]
+
+["trigo-en-la-carrera".nazvy_poradi]
+# názvy částí podle indexu Wikizdrojů na první kapitolu každé části
+"0" = "Primera parte – Capítulo I"
+"9" = "Segunda parte – Capítulo I"
+"16" = "Tercera parte – Capítulo I"
+
+["trigo-los-abismos"]
+# Stejně jako En la carrera: tři části (9 + 9 + 5 kapitol) bez názvů částí. Chyby přepisu: velké „Y“ uprostřed věty ×2,
+# chybějící tečka mezi větami („de los dos No obstante“), lomítko místo dvojtečky za názvem dramatu.
+nahradit = [
+  ["al que ahora los pagase..., Y en su imaginación", "al que ahora los pagase..., y en su imaginación"],
+  ["autor de Los abismos/gentes que le felicitaban", "autor de Los abismos: gentes que le felicitaban"],
+  ["la santa madre de la hija de los dos No obstante,", "la santa madre de la hija de los dos. No obstante,"],
+  ["cuando hubo de evocarla Y contemplarla", "cuando hubo de evocarla y contemplarla"],
+]
+
+["trigo-los-abismos".nazvy_poradi]
+"0" = "Primera parte – Capítulo I"
+"9" = "Segunda parte – Capítulo I"
+"18" = "Tercera parte – Capítulo I"
+
+["roca-la-corona-de-fuego-o-los-subterraneos-de-las-torres-de-altamira"]
+# 1) Autorovy poznámky pod čarou (vyd. 1863; „Textual e histórico, según la crónica…“, „Hoy se llama…“) ztratily na Wikizdrojích
+#    značku: stojí na konci podstránky jako „Notas:“ + „↑ Text“. → „[n] Text“ a značka „slovo[n]“ na místě <ref> podle wikitextu
+#    Wikizdrojů (22 poznámek). Poznámky [1]–[3] Prologu stojí na konci oddílu XLVII, značky jsou v XVIII a XXXIV: přesune je
+#    presun_poznamky (čísla v Prologu proto 1–3 průběžně, jinde po kapitolách). Nadpisy „Notas:“ pryč.
+# 2) Chyby přepisu: ztracená iniciála „A reina“ (= La reina, oddíl II Prologu), „qua“ ×2 (= una / que), „rogarnos“ (= rogamos),
+#    „infundido 'el valor“, „decir,. en“, „-Sí,. esa“, „Mahoma:.LE GALIB…“, „Junto“ a „Y“ verzálkou uprostřed věty.
+smazat_vzor = ["^Notas:$"]
+nahradit = [
+  ["A reina, que era belicosa en extremo", "La reina, que era belicosa en extremo"],
+  ["rodeada de qua aureola", "rodeada de una aureola"],
+  ["»Lo demás qua tiene referencia", "»Lo demás que tiene referencia"],
+  ["en cuyo discurso rogarnos al lector", "en cuyo discurso rogamos al lector"],
+  ["Dios me ha infundido 'el valor suficiente", "Dios me ha infundido el valor suficiente"],
+  ["iba a decir,. en esta forma:", "iba a decir, en esta forma:"],
+  ["-Sí,. esa era... tu... madre.", "-Sí, esa era... tu... madre."],
+  ["había de pie Junto al rey", "había de pie junto al rey"],
+  ["el conde de Altamira Y otros rebeldes", "el conde de Altamira y otros rebeldes"],
+  # poznámky Prologu (oddíly XVIII a XXXIV, text poznámek na konci XLVII)
+  ["balsamina y amigdálida.", "balsamina y amigdálida[1]."],
+  ["tallo de espino blanco,", "tallo de espino blanco[2],"],
+  ["ruinoso templo de Diana,", "ruinoso templo de Diana[3],"],
+  ["↑ Emblema amoroso que significa", "[1] Emblema amoroso que significa"],
+  ["↑ Significa: Sed discreto y esperad.", "[2] Significa: Sed discreto y esperad."],
+  ["↑ Sobre esta colina empezó", "[3] Sobre esta colina empezó"],
+  # Tercera parte II
+  ["Monte-del-Gozo o del Humilladoiro,", "Monte-del-Gozo o del Humilladoiro[1],"],
+  ["caseríos sembrados en las afueras contrastaban", "caseríos sembrados en las afueras[2] contrastaban"],
+  ["↑ Hoy se llama altura o collado de San Marcos.", "[1] Hoy se llama altura o collado de San Marcos."],
+  ["↑ Hoy se hallan comprendidos dentro del muro", "[2] Hoy se hallan comprendidos dentro del muro"],
+  # Tercera parte VI
+  ["el Monte Sorayo proyectaba", "el Monte Sorayo[1] proyectaba"],
+  ["↑ Llámase hoy del Morovello", "[1] Llámase hoy del Morovello"],
+  # Tercera parte VII
+  ["sectarios de Mahoma:.LE GALIB ILLE ALLAH .", "sectarios de Mahoma: LE GALIB ILLE ALLAH[1]."],
+  ["junto a mi noche y día a Eblis para", "junto a mi noche y día a Eblis[2] para"],
+  ["-Yo era un poderoso arráez argelino", "-Yo era un poderoso arráez[3] argelino"],
+  ["jardines, taifas aguerridas", "jardines, taifas[4] aguerridas"],
+  ["↑ Sólo Dios es grande o vencedor.", "[1] Sólo Dios es grande o vencedor."],
+  ["↑ Demonio o espíritu tentador", "[2] Demonio o espíritu tentador"],
+  ["↑ Capitán de buque árabe", "[3] Capitán de buque árabe"],
+  ["↑ Compañía o partida de gente armada.", "[4] Compañía o partida de gente armada."],
+  # Tercera parte XIV
+  ["el asesinato de su hermano D. Sancho de Castilla.", "el asesinato de su hermano D. Sancho de Castilla[1]."],
+  ["me ha arrojado al Astura,", "me ha arrojado al Astura[2],"],
+  ["un malandrín de cierto jaez.", "un malandrín de cierto jaez[3]."],
+  ["↑ D. Fernando el de Castilla, en su testamento", "[1] D. Fernando el de Castilla, en su testamento"],
+  ["↑ Esla, Ezla, antes Astura", "[2] Esla, Ezla, antes Astura"],
+  ["↑ Textual e histórico, según la crónica", "[3] Textual e histórico, según la crónica"],
+  # Cuarta parte X, XIII, XIV (oddíl VII)
+  ["el último obispo Gudesteo.", "el último obispo Gudesteo[1]."],
+  ["↑ Hay quien afirma que fue su fundador", "[1] Hay quien afirma que fue su fundador"],
+  ["id y decidlo así a vuestro amo.", "id y decidlo así a vuestro amo[1]."],
+  ["↑ Histórico (Fastos de Compostela).", "[1] Histórico (Fastos de Compostela)."],
+  ["-»Allá alto: mira.", "-»Allá alto: mira[1]."],
+  ["↑ Textual e histórico.", "[1] Textual e histórico."],
+  # Quinta parte I
+  ["Yahyah-Ben-Ismail-el-Mahmun,", "Yahyah-Ben-Ismail-el-Mahmun[1],"],
+  ["del cual conservamos más de un recuerdo grato.", "del cual conservamos más de un recuerdo grato[2]."],
+  ["↑ El Afamado. Apellidábanle", "[1] El Afamado. Apellidábanle"],
+  ["↑ Alfonso VI fue aliado constante", "[2] Alfonso VI fue aliado constante"],
+  # Conclusión
+  ["el día 25 de mayo de 1085 Alfonso tomó", "el día 25 de mayo de 1085[1] Alfonso tomó"],
+  ["↑ Hay autores que varían esta fecha.", "[1] Hay autores que varían esta fecha."],
+]
+# 3) Kap. XIV Cuarta parte = jen veršované motto (74 slov), její oddíly I–VII stažení udělalo samostatnými kapitolami „I“…„VII“
+#    → motto + oddíl I sloučit, oddíly pojmenovat „Capítulo XIV. El remolino de los ajusticiados – I…VII“ (indexy před sloučením).
+sloucit = [92]
+
+["roca-la-corona-de-fuego-o-los-subterraneos-de-las-torres-de-altamira".nazvy_poradi]
+# 0: věnování („A mi querido amigo y compatriota D. J. R. y G.“) stojí na Wikizdrojích pod chybným nadpisem „Primera parte“.
+# 2–47: oddíly Prologu II–XLVII (jen „II“ … vedle pozdějších „Capítulo II“ nesrozumitelné).
+# 48–114: „Primera parte : … – Capítulo primero - …“ → jednotný tvar „Primera parte: … – Capítulo I. …“, „Capítulo II. …“;
+# „santo Cristo de la agonía“ a „Justicia de dios“ velkými písmeny jako v textu.
+"0" = "Dedicatoria"
+"2" = "Prólogo – II"
+"3" = "Prólogo – III"
+"4" = "Prólogo – IV"
+"5" = "Prólogo – V"
+"6" = "Prólogo – VI"
+"7" = "Prólogo – VII"
+"8" = "Prólogo – VIII"
+"9" = "Prólogo – IX"
+"10" = "Prólogo – X"
+"11" = "Prólogo – XI"
+"12" = "Prólogo – XII"
+"13" = "Prólogo – XIII"
+"14" = "Prólogo – XIV"
+"15" = "Prólogo – XV"
+"16" = "Prólogo – XVI"
+"17" = "Prólogo – XVII"
+"18" = "Prólogo – XVIII"
+"19" = "Prólogo – XIX"
+"20" = "Prólogo – XX"
+"21" = "Prólogo – XXI"
+"22" = "Prólogo – XXII"
+"23" = "Prólogo – XXIII"
+"24" = "Prólogo – XXIV"
+"25" = "Prólogo – XXV"
+"26" = "Prólogo – XXVI"
+"27" = "Prólogo – XXVII"
+"28" = "Prólogo – XXVIII"
+"29" = "Prólogo – XXIX"
+"30" = "Prólogo – XXX"
+"31" = "Prólogo – XXXI"
+"32" = "Prólogo – XXXII"
+"33" = "Prólogo – XXXIII"
+"34" = "Prólogo – XXXIV"
+"35" = "Prólogo – XXXV"
+"36" = "Prólogo – XXXVI"
+"37" = "Prólogo – XXXVII"
+"38" = "Prólogo – XXXVIII"
+"39" = "Prólogo – XXXIX"
+"40" = "Prólogo – XL"
+"41" = "Prólogo – XLI"
+"42" = "Prólogo – XLII"
+"43" = "Prólogo – XLIII"
+"44" = "Prólogo – XLIV"
+"45" = "Prólogo – XLV"
+"46" = "Prólogo – XLVI"
+"47" = "Prólogo – XLVII"
+"48" = "Primera parte: El castillo de Monforte – Capítulo I. La familia feudal"
+"49" = "Capítulo II. Una batida de monte"
+"50" = "Capítulo III. En que se verá el peligro a que se expuso el capricho de la baronesa"
+"52" = "Capítulo V. Elvira de Monferrato o Benferrato"
+"53" = "Capítulo VI. Sorpresa in fraganti. La provocación"
+"54" = "Capítulo VII. En el cual se despeja una incógnita"
+"55" = "Capítulo VIII. Capitulación"
+"56" = "Segunda parte: Las torres de Altamira – Capítulo I. La gruta de los abismos"
+"57" = "Capítulo II. Un casamiento por razón de Estado"
+"58" = "Capítulo III. La misa de velación"
+"59" = "Capítulo IV. La comida de boda"
+"60" = "Capítulo V. Revista de actores y de sus caracteres"
+"61" = "Capítulo VI. Artificio y plan"
+"62" = "Capítulo VII. El atentado"
+"63" = "Capítulo VIII. La alarma"
+"64" = "Tercera parte: Complicaciones – Capítulo I. El cuadrillero de la Santa Hermandad"
+"65" = "Capítulo II. El ardid"
+"66" = "Capítulo III. La conferencia"
+"67" = "Capítulo IV. Confidencias"
+"68" = "Capítulo V. Tras de la cruz el diablo"
+"69" = "Capítulo VI. A la descubierta"
+"70" = "Capítulo VII. La gruta encantada"
+"71" = "Capítulo VIII. En el cual se complica más el plan con un nuevo misterio"
+"72" = "Capítulo IX. Que es continuación del anterior"
+"73" = "Capítulo X. La sorpresa"
+"74" = "Capítulo XI. Armonías conyugales"
+"75" = "Capítulo XII. Capitulación"
+"76" = "Capítulo XIII. La separación"
+"77" = "Capítulo XIV. El monje de Sahagún"
+"78" = "Cuarta parte: Intrigas, amores y proyectos – Capítulo I. Antecedentes"
+"79" = "Capítulo II. La capilla del Santo Cristo de la Agonía"
+"80" = "Capítulo III. En el cual empieza ya a rasgarse un pliegue del velo"
+"81" = "Capítulo IV. El oso cogido en el lazo"
+"82" = "Capítulo V. Que trata del apuro en que colocara al cuadrillero su doble compromiso"
+"83" = "Capítulo VI. Coloquio"
+"84" = "Capítulo VII. Declaración de amor"
+"85" = "Capítulo VIII. Intimación"
+"86" = "Capítulo IX. En el cual desaparece de la escena uno de los actores"
+"87" = "Capítulo X. El asilo de Santa Susana"
+"88" = "Capítulo XI. El espía"
+"89" = "Capítulo XII. El confesor"
+"90" = "Capítulo XIII. La confesión"
+"91" = "Capítulo XIV. El remolino de los ajusticiados – I"
+"93" = "Capítulo XIV. El remolino de los ajusticiados – II"
+"94" = "Capítulo XIV. El remolino de los ajusticiados – III"
+"95" = "Capítulo XIV. El remolino de los ajusticiados – IV"
+"96" = "Capítulo XIV. El remolino de los ajusticiados – V"
+"97" = "Capítulo XIV. El remolino de los ajusticiados – VI"
+"98" = "Capítulo XIV. El remolino de los ajusticiados – VII"
+"99" = "Quinta parte: En la cual se eleva a plenario la causa – Capítulo I. El juicio"
+"100" = "Capítulo II. Obstinación"
+"101" = "Capítulo III. Órdenes"
+"102" = "Capítulo IV. Segundo interrogatorio, en el cual va aclarándose más el enigma"
+"103" = "Capítulo V. Que es continuación del anterior"
+"104" = "Capítulo VI. El careo"
+"105" = "Capítulo VII. Combinación del plan decisivo"
+"106" = "Capítulo VIII. La madre y el hijo"
+"107" = "Sexta parte: Flores y abrojos – Capítulo I. El emisario de S. A."
+"108" = "Capítulo II. La entrevista"
+"109" = "Capítulo III. El aviso oportuno"
+"110" = "Capítulo IV. Sentencia y protesta"
+"111" = "Capítulo V. La inundación"
+"112" = "Capítulo VI. En el cual se cambian los papeles"
+"113" = "Capítulo VII. Justicia de Dios y de los hombres"
+"114" = "Capítulo VIII. Última escena del drama"
+
+["dicenta-galerna".nazvy_poradi]
+# Názvy kapitol „1 – 1“ … (Wikizdroje: podstránka + nadpis) → jako v indexu Wikizdrojů „Capítulo I“ …
+"0" = "Capítulo I"
+"1" = "Capítulo II"
+"2" = "Capítulo III"
+"3" = "Capítulo IV"
+"4" = "Capítulo V"
+"5" = "Capítulo VI"
+"6" = "Capítulo VII"
+"7" = "Capítulo VIII"
+"8" = "Capítulo IX"
+"9" = "Capítulo X"
+
+["dicenta-pagina-rota".nazvy_poradi]
+# jako Galerna: „1 – 1“ … → „Capítulo I“ … podle indexu Wikizdrojů
+"0" = "Capítulo I"
+"1" = "Capítulo II"
+"2" = "Capítulo III"
+"3" = "Capítulo IV"
+"4" = "Capítulo V"
+"5" = "Capítulo VI"
+"6" = "Capítulo VII"
+"7" = "Capítulo VIII"
+"8" = "Capítulo IX"
+"9" = "Capítulo X"
+"10" = "Capítulo XI"
+"11" = "Capítulo XII"

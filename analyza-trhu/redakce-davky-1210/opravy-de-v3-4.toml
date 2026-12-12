@@ -1,0 +1,95 @@
+# Návrhy oprav zdrojů de, dávka de-v3-4 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/de/opravy.toml (čte opravy_zdroju.py).
+# Ověřeno simulací main() nad kopií data/cache/zdroje-surove/<slug>.json (nic neuloženo do zdroje/).
+# nahradit_vzor se nepoužívá (slučuje bílé znaky), jen přesné „nahradit“. Rozdělení kapitol: „nahradit“ vloží značku §§KAP§§
+# před první slova kapitoly, „vlozit_nadpis“ ji odstraní a založí kapitolu (postup jako kisch v opravy-de-v3-1.toml).
+
+["essig-die-weiber-von-weinsberg"]
+# tiráž tiskárny za „Ende.“ (Wikisource ji vede jen jako DRUCKER, do textu nepatří)
+smazat_vzor = ["^Buchdruckerei Roitzsch, Albert Schulze, Roitzsch\\.$"]
+nahradit = [
+  # autorova poznámka pod čarou ztratila značku a stojí jako „↑ …“ na konci 4. aufzugu → „[1] Text.“ a „slovo[1]“
+  # (Weißenhof = psychiatrická léčebna u Weinsbergu, otevřená 1903; jediný výskyt v textu)
+  ["Er muß auf den Weißenhof.", "Er muß auf den Weißenhof[1]."],
+  ["↑ Neue Irrenanstalt bei Weinsberg.", "[1] Neue Irrenanstalt bei Weinsberg."],
+]
+
+["ernst-die-grosste-sunde"]
+# Celé drama je 1 kapitola; originál (Hamburg: Conrad Kloss 1895) má Vorwort, seznam osob a 5 aktů („1. Akt.“ … „5. Akt.“).
+# → kapitoly Vorwort, Personen, 1.–5. Akt. Před Vorwort: Editionsrichtlinien Wikisource a titulní list pryč, motto (Mt 12,31)
+# zůstává na začátku kapitoly Vorwort.
+smazat_vzor = ["^Hamburg 1895\\.$", "^Verlag von Conrad Kloss\\.$"]
+rozdelit_vzor = "^(Vorwort|Personen:|[1-5]\\. Akt)\\.?$"
+zacatek = "Motto:"
+nazvy = {"Personen:" = "Personen"}
+nahradit = [
+  # složená závorka „}“ ze seznamu osob (Magdalene a Fritz = „beider Kinder“, tj. děti manželů Wöhlersových)
+  ["Magdalene, Behrings Braut, 20 Jahre alt,\nFritz, 12 Jahre alt", "Magdalene, Behrings Braut, 20 Jahre alt, und\nFritz, 12 Jahre alt, beider Kinder."],
+  # autorova poznámka „*)“ (závorky [ ] v Wolfgangově vyprávění lze při inscenaci vynechat) → „[1]“; presun_poznamky ji přesune do 1. aktu
+  ["kindlichen Tone): *) In einem fernen Lande", "kindlichen Tone):[1] In einem fernen Lande"],
+  ["↑ *) Die in [ ] stehenden Stellen", "[1] Die in [ ] stehenden Stellen"],
+]
+smazat_odstavce = ["}", "beider Kinder."]
+
+["heiberg-ein-mann"]
+# titulní kapitola „Ein Mann.“ (jen „Roman von Hermann Heiberg.“) pryč; rozbitá šablona Wikisource „{PRZU}}“ v kap. 2
+vyhodit_kapitoly = "^Ein Mann\\.$"
+nahradit = [["{PRZU}} „Ja, bleibe hier stehen", "„Ja, bleibe hier stehen"]]
+
+["werner-gebannt-und-erlost"]
+# Zdroj = 2 stránky Wikisource (Gartenlaube 1883, Hefte 1–29) bez členění; hranice stránek leží uprostřed kapitoly.
+# Originál dělí román vodorovnými čarami: 11 dlouhých (10em) = 12 kapitol, 5 krátkých (5em) = zlomy scén.
+# → sloučit obě části, 12 kapitol I–XII podle dlouhých čar, zlomy scén jako „* * *“. „Von E. Werner.“ pryč.
+sloucit = [1]
+smazat_vzor = ["^Von E\\. Werner\\.$"]
+nahradit = [
+  ["„Das ist ja ein halsbrechender Weg! Immer aufwärts", "§§KAP§§ „Das ist ja ein halsbrechender Weg! Immer aufwärts"],
+  ["Rosenberg gehörte nicht zu den eigentlichen Gütern", "§§KAP§§ Rosenberg gehörte nicht zu den eigentlichen Gütern"],
+  ["Buchdorf, das Gut, welches der Freiherr", "§§KAP§§ Buchdorf, das Gut, welches der Freiherr"],
+  ["Es war in den Morgenstunden des nächsten Tages, als Raimund von Werd", "§§KAP§§ Es war in den Morgenstunden des nächsten Tages, als Raimund von Werd"],
+  ["Monate waren vergangen, der Winter hatte seine unbestrittene Herrsch", "§§KAP§§ Monate waren vergangen, der Winter hatte seine unbestrittene Herrsch"],
+  ["Im Pfarrhause war der Gemeindevorstand versammelt", "§§KAP§§ Im Pfarrhause war der Gemeindevorstand versammelt"],
+  ["Wieder waren Wochen vergangen. Der Winter herrschte noch immer", "§§KAP§§ Wieder waren Wochen vergangen. Der Winter herrschte noch immer"],
+  ["Auf der Försterei, die inmitten der großen Bergforsten von Felseneck", "§§KAP§§ Auf der Försterei, die inmitten der großen Bergforsten von Felseneck"],
+  ["Es war bereits gegen Abend, als die beiden Herren in Werdenfels anla", "§§KAP§§ Es war bereits gegen Abend, als die beiden Herren in Werdenfels anla"],
+  ["Der Frühling nahte. Drunten in der Ebene begann er sich schon leise", "§§KAP§§ Der Frühling nahte. Drunten in der Ebene begann er sich schon leise"],
+  ["Es war Sommer geworden, und in dem hellen Sonnenschein eines Junitag", "§§KAP§§ Es war Sommer geworden, und in dem hellen Sonnenschein eines Junitag"],
+]
+vlozit_odstavce = [
+  ["leuchtenden Schneegewande in voller Klarheit dastand.", ["* * *"]],
+  ["unter sechszig Jahren entdeckt haben – ich kenne das!“", ["* * *"]],
+  ["seine Schülerin ebenso eifrig und mitleidslos wie er selbst.", ["* * *"]],
+  ["Er ist ja ein Werdenfels – das schließt ihn von Deiner Nähe aus!“", ["* * *"]],
+  ["ungfrau in das Thal niedersteigt, dann bringt sie Verderben!", ["* * *"]],
+]
+vlozit_nadpis = [["§§KAP§§ ", "II"], ["§§KAP§§ ", "III"], ["§§KAP§§ ", "IV"], ["§§KAP§§ ", "V"], ["§§KAP§§ ", "VI"], ["§§KAP§§ ", "VII"],
+                 ["§§KAP§§ ", "VIII"], ["§§KAP§§ ", "IX"], ["§§KAP§§ ", "X"], ["§§KAP§§ ", "XI"], ["§§KAP§§ ", "XII"]]
+nazvy = {"Gebannt und erlöst – Gebannt und erlöst." = "I"}
+
+["schurz-lebenserinnerungen-bis-zum-jahre-1852"]
+# Zdroj = hlavní stránka + /Weiter (Wikisource), 2 kapitoly; originál (Berlin: Georg Reimer, Bd. I) má Vorwort a 13 kapitol
+# s podtituly → 14 kapitol „Erstes Kapitel. Heimat und Vorfahren …“; navigace Wikisource „<< ZURÜCK <<“ pryč.
+smazat_vzor = ["^<< ZURÜCK <<$"]
+rozdelit_vzor = "^(Vorwort|[A-ZÄÖÜ][a-zäöü]+es Kapitel)\\.$"
+smazat_odstavce = [
+  "Heimat und Vorfahren. Erste Jugendjahre.", "Elternhaus und Heimatdorf. Die ersten Schuljahre.", "Auf dem Gymnasium in Köln.",
+  "Der Student.", "Das Jahr der Revolution.", "Der Pfälzisch-badische Aufstand.", "Als Flüchtling in der Schweiz.",
+  "Auf dem Wege zu Kinkels Befreiung.", "Kinkels Befreiung.", "Die Flucht.", "In Paris.", "In London.", "Der Abschied von der alten Welt.",
+]
+[ "schurz-lebenserinnerungen-bis-zum-jahre-1852".nazvy ]
+"Erstes Kapitel" = "Erstes Kapitel. Heimat und Vorfahren. Erste Jugendjahre"
+"Zweites Kapitel" = "Zweites Kapitel. Elternhaus und Heimatdorf. Die ersten Schuljahre"
+"Drittes Kapitel" = "Drittes Kapitel. Auf dem Gymnasium in Köln"
+"Viertes Kapitel" = "Viertes Kapitel. Der Student"
+"Fünftes Kapitel" = "Fünftes Kapitel. Das Jahr der Revolution"
+"Sechstes Kapitel" = "Sechstes Kapitel. Der Pfälzisch-badische Aufstand"
+"Siebentes Kapitel" = "Siebentes Kapitel. Als Flüchtling in der Schweiz"
+"Achtes Kapitel" = "Achtes Kapitel. Auf dem Wege zu Kinkels Befreiung"
+"Neuntes Kapitel" = "Neuntes Kapitel. Kinkels Befreiung"
+"Zehntes Kapitel" = "Zehntes Kapitel. Die Flucht"
+"Elftes Kapitel" = "Elftes Kapitel. In Paris"
+"Zwölftes Kapitel" = "Zwölftes Kapitel. In London"
+"Dreizehntes Kapitel" = "Dreizehntes Kapitel. Der Abschied von der alten Welt"
+
+["hamsun-sklaven-der-liebe-und-andere-novellen"]
+# podtituly slepené s názvem novely bez interpunkce
+nazvy = {"Über das Meer Ein Reisebrief" = "Über das Meer. Ein Reisebrief", "Vater und Sohn Eine Spielergeschichte" = "Vater und Sohn. Eine Spielergeschichte"}

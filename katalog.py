@@ -51,8 +51,8 @@ KONKURENCE_JSON = DATA_DIR / "konkurence.json"
 RUNEBERG_CACHE_HTML = CACHE_DIR / "runeberg_katalog.html"
 RUNEBERG_AUTHORS_CACHE = CACHE_DIR / "runeberg_authors.json"
 
-WORKSPACE_45 = ZDE.parent
-BOOKS_ROOT = WORKSPACE_45.parent
+WORKSPACE_45 = ZDE.parent / "4.5-automatize-nahravani-knih"  # opraveno 10. 12. (E): po přesunu z 4.5-…/expanze-katalog
+BOOKS_ROOT = ZDE.parent
 
 PG_CATALOG_CSV = BOOKS_ROOT / "2-stazeni-titulu" / "data" / "pg_catalog.csv"
 VYBER_TOML = BOOKS_ROOT / "5 - eshop" / "katalog" / "vyber.toml"
@@ -921,6 +921,9 @@ def parse_pg_years(authors_field: str) -> tuple[int | None, int | None]:
 # =============================================================================
 
 
+_VYLOUCENI = None
+
+
 class WorkspaceDedupIndex:
     """Index všech existujících děl a autorů napříč celým pracovním prostorem."""
 
@@ -1060,7 +1063,18 @@ class WorkspaceDedupIndex:
                 pass
 
     def is_same_lang_duplicate(self, lang: str, author: str, title: str) -> bool:
-        """True, pokud již prodáváme stejné dílo ve stejném jazyce."""
+        """True, pokud je dílo ve stejném jazyce na účtech Libri Perennes nebo v plánu (vylouceni.py, verdikt VYLOUCIT).
+
+        Od 10. 12. 2026 rozhoduje vylouceni.py: původní zdroje níže (ceny*.json, vendor-id.json, rozhodnuti.tsv…)
+        se po přesunu složky z 4.5-…/expanze-katalog nenačítají (cesty vedou do prázdna). Shody k ruční kontrole
+        (RUCNE) zachytí až `vylouceni.py kontrola --zapsat`, které se pouští po každém discover / vyber.py.
+        """
+        global _VYLOUCENI
+        if _VYLOUCENI is None:
+            import vylouceni
+            _VYLOUCENI = vylouceni.Index()
+        if any(n["verdikt"] == "VYLOUCIT" for n in _VYLOUCENI.najdi(lang, author, title)):
+            return True
         lang = lang.lower()
         key = dedup_key(author, title)
         if key in self.by_lang_work.get(lang, set()):
@@ -2060,7 +2074,8 @@ def cmd_konkurence(args: argparse.Namespace) -> int:
             e for e in entries
             if e["trh"] == args.trh
             and (args.force or e["vendor_id"] not in konk_cache)
-            and (e.get("pg_id") or e.get("runeberg_url"))
+            and (e.get("pg_id") or e.get("runeberg_url") or getattr(args, "i_bez_zdroje", False))
+            and e.get("status") in ("CEKA", None)  # VYLOUCENO / KONTROLA_VYLOUCENI se neověřují (vylouceni.py)
         ]
         # Seskupit podle autora a seřadit od autorů s nejvíce knihami (1 dotaz limit=200 ověří až 25 knih)
         by_author: dict[str, list[dict[str, Any]]] = {}
@@ -2167,7 +2182,9 @@ def cmd_konkurence(args: argparse.Namespace) -> int:
         # Round-robin napříč trhy bez --trh
         by_market: dict[str, list[dict[str, Any]]] = {}
         for e in entries:
-            if (args.force or e["vendor_id"] not in konk_cache) and (e.get("pg_id") or e.get("runeberg_url")):
+            if ((args.force or e["vendor_id"] not in konk_cache)
+                    and (e.get("pg_id") or e.get("runeberg_url") or getattr(args, "i_bez_zdroje", False))
+                    and e.get("status") in ("CEKA", None)):
                 by_market.setdefault(e["trh"], []).append(e)
         ordered_entries: list[dict[str, Any]] = []
         markets_order = list(trhy_cfg.keys())
@@ -2398,6 +2415,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=None,
         help="Zastavit kontrolu daného trhu, jakmile dosáhne N knih se stavem OK.",
+    )
+    p_konk.add_argument(
+        "--i-bez-zdroje",
+        action="store_true",
+        help="Ověřit i položky bez pg_id/runeberg_url (zdroj se najde až pro díla, která konkurencí projdou).",
     )
     p_konk.add_argument(
         "--force",

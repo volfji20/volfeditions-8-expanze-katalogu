@@ -1,0 +1,17 @@
+{
+  "trh": "de",
+  "country": "de",
+  "autoru": 122,
+  "autoru_s_nabidkou": 122,
+  "del_s_nabidkou": 6086,
+  "del_blokovanych_zdarma": 265,
+  "vydani": 11764,
+  "vydani_zdarma": 346,
+  "placenych_vydani": 11397,
+  "cena_min": 0.49,
+  "cena_kvartil1": 0.99,
+  "cena_median": 1.99,
+  "cena_kvartil3": 2.49,
+  "hodnoceni_celkem": 9520,
+  "del_s_hodnocenim": 198
+}

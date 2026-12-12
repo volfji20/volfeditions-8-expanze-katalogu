@@ -59,7 +59,7 @@ def vlastni_apple_id() -> set[str]:
     global _VLASTNI_ID
     if _VLASTNI_ID is None:
         _VLASTNI_ID = set()
-        for rep in (ZDE.parent / "jiujirka2" / "reporty" / "book").glob("*.txt"):
+        for rep in (ZDE.parent / "4.5-automatize-nahravani-knih" / "jiujirka2" / "reporty" / "book").glob("*.txt"):
             for i, line in enumerate(rep.read_text(encoding="utf-8", errors="ignore").splitlines()):
                 cols = line.split("\t")
                 if i and len(cols) > 4 and cols[4].isdigit():
@@ -129,7 +129,7 @@ _PG: list[dict] | None = None
 def _pg_hledej(autor: str, nazev: str, jazyk: str) -> str | None:
     global _PG
     if _PG is None:
-        _PG = list(csv.DictReader(open(ZDE.parent.parent / "2-stazeni-titulu" / "data" / "pg_catalog.csv", encoding="utf-8")))
+        _PG = list(csv.DictReader(open(ZDE.parent / "2-stazeni-titulu" / "data" / "pg_catalog.csv", encoding="utf-8")))
     prijmeni = autor.split()[-1].lower()
     k = klic(nazev)
     svazky = []
@@ -176,6 +176,8 @@ def main() -> int:
             radky.append([d["autor"], d["nazev"], d.get("skupina"), e.get("status"), "už v katalogu", "", "", e.get("source_url") or ""])
             continue
         birth, death, _ = K.KANON_AUTORI.get(d["autor"], (None, None, None))
+        if d.get("zemrel"):  # data autora přímo v kandidati.toml (autor mimo kánon a autori.tsv)
+            birth, death = d.get("narozen"), int(d["zemrel"])
         if death is None:
             for a_, b_, d_ in A.nacti_autory(trh):
                 if a_ == d["autor"]:
@@ -228,6 +230,9 @@ def main() -> int:
         if status not in ("OK",):
             continue
         slug = K.make_slug(d["autor"], d["nazev"])
+        if slug in slugy:  # E 11. 12.: stejné dílo s jiným zápisem názvu (dedup_key ho nechytil) → nepřidávat znovu
+            print(f"  ! {slug}: slug už v katalogu trhu, nepřidávám", flush=True)
+            continue
         s, n = slug, 2
         while s in slugy:
             s, n = f"{slug}-{n}", n + 1

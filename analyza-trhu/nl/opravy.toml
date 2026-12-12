@@ -1,0 +1,430 @@
+# Ruční opravy zdrojů nl (agent E, 10. 12. 2026), čte opravy_zdroju.py
+
+["louwerse-uit-ouden-tijd"]
+vyhodit_kapitoly = "^Uitgaven van Gebr\\. Kluitman|^„Ons Genoegen\\.”"
+
+["louwerse-janmaat-in-de-oost"]
+nahradit_vzor = [["^De voetnoten zijn verplaatst naar het einde van het bestand.*$", ""]]
+
+["deyssel-multatuli"]  # kap. 5–7: bibliografie B. J. Stokvise (1922), chráněná
+vyhodit_kapitoly = "^BIBLIOGRAPHIE BETREFFENDE|^B\\. – OVER K\\. J\\. L\\.|^TOELICHTING$"
+
+["thijsse-blonde-duinen"]
+vyhodit_kapitoly = "^REGISTER\\.$|^Werken van JAC\\. P\\. THIJSSE"
+
+["thijsse-het-intieme-leven-der-vogels"]
+vyhodit_kapitoly = "^Lijst van Illustraties$"
+
+["shakespeare-de-koopman-van-venetie"]
+vyhodit_kapitoly = "^WERKEN VAN EDWARD B\\. KOSTER"
+
+["sophocles-koning-oedipus-van-sophocles"]
+konec = "EINDE."
+
+["maurik-joris-komijn-op-de-tentoonstelling-humoristische-schets-van-justu"]
+nahradit = [[" — PG.", ""]]
+
+["verne-het-stoomhuis"]  # spojené díly 1/2 + 2/2; za koncem 2. dílu je přidaný „Dokter Ox“
+konec = "is dat geen vijftig?”"
+vyhodit_kapitoly = "^Bij den Uitgever dezes"
+# subagent E 10. 12.: popisky ilustrací („… Blz. 3.“, ~98×) a mapy na konci 1. dílu pryč
+smazat_vzor = ["^.{0,150}\\sBlz\\.? ?\\d{1,3}\\.$", "^Noord Indië\\.$", "^1e kaart\\.$"]
+
+["verne-het-stoomhuis".nazvy]
+"I. – Een vogelvrijverklaarde." = "Eerste deel: De IJzeren Reus – I. – Een vogelvrijverklaarde."
+"Het Stoomhuis: De Waanzinnige der Nerbudda. – I. – De kraal." = "Tweede deel: De Waanzinnige der Nerbudda – I. – De kraal."
+
+# agent E, 10. 12. pozdě večer (redakce nl-af)
+["querido-napoleon"]  # kap. „NAPOLEON“ = titulní list řady Elck 't Beste s reklamou (ƒ 0.40, gratis)
+vyhodit_kapitoly = "^NAPOLEON$"
+
+["daum-h-van-brakel-ing-b-o-w"]
+vyhodit_kapitoly = "^Afkortingen$"
+
+["timmermans-het-kindeken-jezus-in-vlaanderen"]
+smazat_vzor = ["^HET KINDEKEN JEZUS IN VLAANDEREN$", "^DOOR FELIX TIMMERMANS$", "^DERDE DRUK$", "^AMSTERDAM P\\. N\\. VAN KAMPEN & ZOON$", "^Van denzelfden schrijver verschenen vroeger:$", "^(PALLIETER|SCHEMERINGEN VAN DEN DOOD|BOUDEWIJN|DE ZEER SCHOONE UREN|ANNA-MARIE).*\\d+e druk"]
+
+["timmermans-het-kindeken-jezus-in-vlaanderen".nazvy]
+"Het Kindeken Jezus in Vlaanderen" = "Opdracht"
+
+# subagent E 10. 12. (nálezy redaktorů)
+["daum-de-hogerveldt-s"]  # za „EINDE.“ reklama nakladatele a tiráž
+konec = "EINDE."
+
+# subagent E 10. 12.
+["lennep-vermakelijke-anekdoten-en-historische-herinneringen"]
+vyhodit_kapitoly = "^Bij de Uitgevers dezes zijn vroeger verschenen:$"
+smazat_vzor = ["^VERMAKELIJKE\\nANEKDOTEN,\\nEN\\nHISTORISCHE HERINNERINGEN\\.$", "^EEN NALATENSCHAP\\nVAN\\nMr\\. J\\. VAN LENNEP\\.$", "^AMSTERDAM,\\nGEBROEDERS KRAAY\\.\\n1870\\.$"]  # titulní list
+
+# subagent E 10. 12.
+["andriessen-uit-ons-dorp"]  # kap. 0 poznámka přepisovatele PG; titulní list „UIT ONS DORP“ maže obecné pravidlo (název knihy)
+vyhodit_kapitoly = "^Uit ons dorp$"
+
+# subagent E 10. 12.
+["andriessen-de-erfenis-eener-moeder"]  # kap. 0 reklama + popisek portrétu Wilhelminy, kap. 1 titulní list; za koncem reklama Tine van Berken
+vyhodit_kapitoly = "^De [Ee]rfenis eener [Mm]oeder$"
+konec = "„DE ERFENIS EENER MOEDER.”"
+
+# subagent E 10. 12.
+["kieviet-de-twee-broeders"]  # popisek ilustrace (2 odst.) v kap. 2, reklama Kluitman za koncem
+smazat_vzor = ["^…\\. de gordel ontglipte zijn handen en met een doffen slag viel hij ter aarde\\.$", "^\\(Bladz\\. 65\\.\\)$"]
+konec = "nimmer was meer van scheiding sprake."
+
+# ---------- vlna 3 (agent E, 11. 12. 2026) ----------
+
+
+# ---------- vlna 3, dávka nl-v3-1 (subagent E, 11. 12. 2026) ----------
+# Návrhy oprav zdrojů nl, dávka nl-v3-1 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/nl/opravy.toml (čte opravy_zdroju.py).
+# Pozor: nahradit_vzor slučuje bílé znaky ve všech odstavcích (rozbil by verše), proto se zde používá jen přesné „nahradit“.
+
+["kartini-door-duisternis-tot-licht"]
+# kap. 0: tiráž tiskárny (1912) a obsah 3. druku (odkazuje na Register a Lijst van brieven, které v e-knize nebudou);
+# 10 popisků fotografií uprostřed dopisů; na konci REGISTER se stránkami (A. J. H. Engelenberg) a „Brievenindex“ přidaný PG
+smazat_vzor = ["^1912 N\\.V\\. ELECTRISCHE DRUKKERIJ", "^INHOUD\\.$", "^Inleiding\\nVoorwoord bij den tweeden druk",
+  "^Bamboebosch met karbouwen kraal bij Depok \\(Batavia\\)\\.$", "^Strand te Japara \"Klein-Scheveningen\"\\.$",
+  "^Riviergezicht \\(Tjiliwong\\) Depok\\.$", "^Kanarie-laan te Japara\\.$", "^Desa Tjipoetri bij Patjet\\. \\(Preanger-Regentschappen\\)\\.$",
+  "^Regentswoning te Rembang\\.$", "^Haven en visschersdorp te Japara\\.$", "^Regentswoning te Japara met een der paseban's\\.$",
+  "^Op den grooten weg tusschen Depok en Buitenzorg\\.$", "^Tjikeumeuh bij den Cultuurtuin \\(Buitenzorg\\)\\.$",
+  "^REGISTER$", "^\\(ALPHABETISCH INGERICHT\\)\\.", "^Brievenindex$", "^INLEIDING\\.\\nVOORWOORD BIJ DEN TWEEDEN DRUK\\."]
+# kap. „VOORWOORD BIJ DEN DERDEN DRUK.“ (124 000 slov) obsahuje všechny dopisy → rozdělit podle roků jako v obsahu originálu
+# („Brieven van 1899“ … „Brieven van 1904“); značka §§BRIEVEN§§ se vloží před první dopis roku a vlozit_nadpis ji odstraní.
+# Zbytky PG značek zarovnání „/$“ a „$/“ v podpisu předposledního dopisu pryč.
+nahradit = [["JAPARA, 25 Mei 1899. (I.)", "§§BRIEVEN§§ JAPARA, 25 Mei 1899. (I.)"], ["12 Januari 1900. (I.)", "§§BRIEVEN§§ 12 Januari 1900. (I.)"],
+  ["9 Januari 1901. (I.)", "§§BRIEVEN§§ 9 Januari 1901. (I.)"], ["3 Januari 1902. (VIII.)", "§§BRIEVEN§§ 3 Januari 1902. (VIII.)"],
+  ["3 Januari 1903. (VII.)", "§§BRIEVEN§§ 3 Januari 1903. (VII.)"], ["Rembang, 6 Maart 1904. (VIII.)", "§§BRIEVEN§§ Rembang, 6 Maart 1904. (VIII.)"],
+  [" /$ ", " "], ["KARTINI. $/", "KARTINI."]]
+vlozit_nadpis = [["§§BRIEVEN§§ ", "BRIEVEN VAN 1899."], ["§§BRIEVEN§§ ", "BRIEVEN VAN 1900."], ["§§BRIEVEN§§ ", "BRIEVEN VAN 1901."],
+  ["§§BRIEVEN§§ ", "BRIEVEN VAN 1902."], ["§§BRIEVEN§§ ", "BRIEVEN VAN 1903."], ["§§BRIEVEN§§ ", "BRIEVEN VAN 1904."]]
+
+["kartini-door-duisternis-tot-licht".nazvy]
+"RADEN ADJENG KARTINI." = "MOTTO EN GEADRESSEERDEN"  # kap. 0 = motto „Door nacht tot licht“ + klíč římských čísel adresátů
+
+["kruseman-een-huwelijk-in-indie"]
+# kap. 0: titulní list (název 2×, „DOOR MINA KRUSEMAN“, nakladatel 1873, tiskař); motto a předmluva „New-York 1871–1872“ zůstávají
+smazat_vzor = ["^EEN HUWELIJK IN INDIË$", "^DOOR\\s+MINA KRUSEMAN", "^’S GRAVENHAGE\\s+MARTINUS NIJHOFF", "^Gedrukt bij C\\. A\\. VAN REYN"]
+vyhodit_kapitoly = "^Afkortingen$"  # seznam zkratek PG
+nahradit = [["ĳ", "ij"]]  # zpětné odkazy PG za poznámkami (43×); ligatura ĳ (55×) → ij jako ve zbytku textu
+
+["kruseman-een-huwelijk-in-indie".nazvy]  # zdvojené názvy „DEEL – hoofdstuk“ a název motta místo názvu dílu
+"Een huwelijk in Indië" = "VOORWOORD"
+"EERSTE DEEL – HOE ZIJ WAS – La femme au XIXe siècle." = "EERSTE DEEL – HOE ZIJ WAS"
+"EERSTE DEEL – HOE ZIJ WAS – EERSTE HOOFDSTUK – HOE LINA OPGEVOED WERD" = "EERSTE HOOFDSTUK – HOE LINA OPGEVOED WERD"
+"TWEEDE DEEL – HOE ZIJ WERD – ZESTIENDE HOOFDSTUK – TE HUIS" = "ZESTIENDE HOOFDSTUK – TE HUIS"
+"DERDE DEEL – HOE ZIJ HAD KUNNEN ZIJN – ZESENDERTIGSTE HOOFDSTUK – SPERANZA" = "ZESENDERTIGSTE HOOFDSTUK – SPERANZA"
+
+["donk-hilda-van-suylenburg"]
+# celý román (145 000 slov) je jedna kapitola: PG má 57 kapitol bez nadpisů (div1 chapter), stahovač je slil →
+# rozdělit na I.–LVII. podle začátků kapitol z PG HTML (každý úryvek je ve zdroji právě jednou, na začátku odstavce)
+smazat_vzor = ["^HILDA\\s+VAN\\s+SUYLENBURG$", "^DOOR C\\. GOEKOOP-DE JONG VAN BEEK EN DONK\\.$", "^3e DRUK\\.\\s+AMSTERDAM"]  # titulní list 3. druku 1898
+vyhodit_kapitoly = "^Uittreksels van Besprekingen\\.$|^Afkortingen$"  # reklama nakladatele s úryvky recenzí a cenou; zkratky PG
+nahradit = [["De eerste avond was goed afgeloopen. Hil", "§§HOOFDSTUK§§ De eerste avond was goed afgeloopen. Hil"], ["De eerste weken van Hilda’s zijn in den ", "§§HOOFDSTUK§§ De eerste weken van Hilda’s zijn in den "], ["„Kom meisjes,” riep mevrouw van Starren,", "§§HOOFDSTUK§§ „Kom meisjes,” riep mevrouw van Starren,"], ["Den volgenden morgen, toen Hilda ontwaak", "§§HOOFDSTUK§§ Den volgenden morgen, toen Hilda ontwaak"], ["Het rijtuig kon Hilda niet krijgen dien ", "§§HOOFDSTUK§§ Het rijtuig kon Hilda niet krijgen dien "], ["„Ziezoo, dàt is tenminste een rust, de n", "§§HOOFDSTUK§§ „Ziezoo, dàt is tenminste een rust, de n"], ["Bernard Cranz was in de opera de familie", "§§HOOFDSTUK§§ Bernard Cranz was in de opera de familie"], ["„U komt nog al veel bij Ottilie?” vroeg ", "§§HOOFDSTUK§§ „U komt nog al veel bij Ottilie?” vroeg "], ["Hilda had stil naar haar kamertje willen", "§§HOOFDSTUK§§ Hilda had stil naar haar kamertje willen"], ["Na Hilda en Gladys’ vertrek had Ottilie ", "§§HOOFDSTUK§§ Na Hilda en Gladys’ vertrek had Ottilie "], ["Op het diner bij de van Praegen had Hild", "§§HOOFDSTUK§§ Op het diner bij de van Praegen had Hild"], ["Sedert Edwards thuiskomst was er in huis", "§§HOOFDSTUK§§ Sedert Edwards thuiskomst was er in huis"], ["Dokter van Oven’s coupétje had lang staa", "§§HOOFDSTUK§§ Dokter van Oven’s coupétje had lang staa"], ["Druk was het dien morgen geweest voor Co", "§§HOOFDSTUK§§ Druk was het dien morgen geweest voor Co"], ["Corona stond voor het open venster van h", "§§HOOFDSTUK§§ Corona stond voor het open venster van h"], ["Niet minder bewogen dan Corona een half ", "§§HOOFDSTUK§§ Niet minder bewogen dan Corona een half "], ["„Het rijtuig is vóór, mevrouw.”", "§§HOOFDSTUK§§ „Het rijtuig is vóór, mevrouw.”"], ["Hilda en Marguérite waren weg gegaan, en", "§§HOOFDSTUK§§ Hilda en Marguérite waren weg gegaan, en"], ["Den volgenden morgen al vroeg stond Marg", "§§HOOFDSTUK§§ Den volgenden morgen al vroeg stond Marg"], ["Ottilie van Heemeren lag uitgestrekt op ", "§§HOOFDSTUK§§ Ottilie van Heemeren lag uitgestrekt op "], ["„Wel, waar gaat dat al zoo vroeg naar to", "§§HOOFDSTUK§§ „Wel, waar gaat dat al zoo vroeg naar to"], ["„Mevrouw is boven op de bibliotheek,” ze", "§§HOOFDSTUK§§ „Mevrouw is boven op de bibliotheek,” ze"], ["Toen Hilda de kamer was uitgeslopen, ble", "§§HOOFDSTUK§§ Toen Hilda de kamer was uitgeslopen, ble"], ["Maar de jong moedige stemming van dit ru", "§§HOOFDSTUK§§ Maar de jong moedige stemming van dit ru"], ["Met ’n bons trok Bernard Cranz de voorde", "§§HOOFDSTUK§§ Met ’n bons trok Bernard Cranz de voorde"], ["Hilda was dien dag dadelijk na het eten ", "§§HOOFDSTUK§§ Hilda was dien dag dadelijk na het eten "], ["Corona zat voor haar eenvoudigen lunch e", "§§HOOFDSTUK§§ Corona zat voor haar eenvoudigen lunch e"], ["Hilda stond lusteloos droomend voor het ", "§§HOOFDSTUK§§ Hilda stond lusteloos droomend voor het "], ["Hilda was te kort geleden haar eigen wor", "§§HOOFDSTUK§§ Hilda was te kort geleden haar eigen wor"], ["Corona stapte haastig in haar coupétje, ", "§§HOOFDSTUK§§ Corona stapte haastig in haar coupétje, "], ["„Ben je klaar om de reis te aanvaarden, ", "§§HOOFDSTUK§§ „Ben je klaar om de reis te aanvaarden, "], ["Corona had Jaapje en Liesbeth nog onderz", "§§HOOFDSTUK§§ Corona had Jaapje en Liesbeth nog onderz"], ["„Nu nog ons laatste bezoek, heb je er mo", "§§HOOFDSTUK§§ „Nu nog ons laatste bezoek, heb je er mo"], ["Worstelend om haar tranen te bedwingen w", "§§HOOFDSTUK§§ Worstelend om haar tranen te bedwingen w"], ["Zwijgend waren Hilda en Corona toen naar", "§§HOOFDSTUK§§ Zwijgend waren Hilda en Corona toen naar"], ["In de wijde stilte van den nacht stond H", "§§HOOFDSTUK§§ In de wijde stilte van den nacht stond H"], ["Isabelle Pankaert, met gloeiende wangen,", "§§HOOFDSTUK§§ Isabelle Pankaert, met gloeiende wangen,"], ["Isabelle kwam hollend de trappen van Mar", "§§HOOFDSTUK§§ Isabelle kwam hollend de trappen van Mar"], ["Charly was gekomen, vlak voor het eten e", "§§HOOFDSTUK§§ Charly was gekomen, vlak voor het eten e"], ["Gladys van Praege lichtte even den krist", "§§HOOFDSTUK§§ Gladys van Praege lichtte even den krist"], ["Gladys’ gasten waren weggegaan, de avond", "§§HOOFDSTUK§§ Gladys’ gasten waren weggegaan, de avond"], ["Hilda slenterde langzaam de trappen af, ", "§§HOOFDSTUK§§ Hilda slenterde langzaam de trappen af, "], ["Hilda had onmiddellijk na het gesprek me", "§§HOOFDSTUK§§ Hilda had onmiddellijk na het gesprek me"], ["Corry’s engagement met von Görtzen was t", "§§HOOFDSTUK§§ Corry’s engagement met von Görtzen was t"], ["Valérie Vermaezen’s bruiloftsfeesten war", "§§HOOFDSTUK§§ Valérie Vermaezen’s bruiloftsfeesten war"], ["Maarten stond beneden aan het hooge terr", "§§HOOFDSTUK§§ Maarten stond beneden aan het hooge terr"], ["Hilda was den volgenden morgen vroeg uit", "§§HOOFDSTUK§§ Hilda was den volgenden morgen vroeg uit"], ["Hilda dwaalde lusteloos door het leege h", "§§HOOFDSTUK§§ Hilda dwaalde lusteloos door het leege h"], ["Alles was nog donker en stil in huis, to", "§§HOOFDSTUK§§ Alles was nog donker en stil in huis, to"], ["Gladys lag stil achterover op haar rustb", "§§HOOFDSTUK§§ Gladys lag stil achterover op haar rustb"], ["In de Oude Molstraat, in zijn armoedige ", "§§HOOFDSTUK§§ In de Oude Molstraat, in zijn armoedige "], ["Marguérite van Arkel en kleine Rosa van ", "§§HOOFDSTUK§§ Marguérite van Arkel en kleine Rosa van "], ["Maar Corona zat stil voor haar bureau op", "§§HOOFDSTUK§§ Maar Corona zat stil voor haar bureau op"], ["In de ijvervolle eentonigheid van hard w", "§§HOOFDSTUK§§ In de ijvervolle eentonigheid van hard w"], ["Hilda keerde in de veranda terug, een kl", "§§HOOFDSTUK§§ Hilda keerde in de veranda terug, een kl"], ["Hilda stond midden in haar gezellige, me", "§§HOOFDSTUK§§ Hilda stond midden in haar gezellige, me"]]
+vlozit_nadpis = [["§§HOOFDSTUK§§ ", "II."], ["§§HOOFDSTUK§§ ", "III."], ["§§HOOFDSTUK§§ ", "IV."], ["§§HOOFDSTUK§§ ", "V."], ["§§HOOFDSTUK§§ ", "VI."], ["§§HOOFDSTUK§§ ", "VII."], ["§§HOOFDSTUK§§ ", "VIII."], ["§§HOOFDSTUK§§ ", "IX."], ["§§HOOFDSTUK§§ ", "X."], ["§§HOOFDSTUK§§ ", "XI."], ["§§HOOFDSTUK§§ ", "XII."], ["§§HOOFDSTUK§§ ", "XIII."], ["§§HOOFDSTUK§§ ", "XIV."], ["§§HOOFDSTUK§§ ", "XV."], ["§§HOOFDSTUK§§ ", "XVI."], ["§§HOOFDSTUK§§ ", "XVII."], ["§§HOOFDSTUK§§ ", "XVIII."], ["§§HOOFDSTUK§§ ", "XIX."], ["§§HOOFDSTUK§§ ", "XX."], ["§§HOOFDSTUK§§ ", "XXI."], ["§§HOOFDSTUK§§ ", "XXII."], ["§§HOOFDSTUK§§ ", "XXIII."], ["§§HOOFDSTUK§§ ", "XXIV."], ["§§HOOFDSTUK§§ ", "XXV."], ["§§HOOFDSTUK§§ ", "XXVI."], ["§§HOOFDSTUK§§ ", "XXVII."], ["§§HOOFDSTUK§§ ", "XXVIII."], ["§§HOOFDSTUK§§ ", "XXIX."], ["§§HOOFDSTUK§§ ", "XXX."], ["§§HOOFDSTUK§§ ", "XXXI."], ["§§HOOFDSTUK§§ ", "XXXII."], ["§§HOOFDSTUK§§ ", "XXXIII."], ["§§HOOFDSTUK§§ ", "XXXIV."], ["§§HOOFDSTUK§§ ", "XXXV."], ["§§HOOFDSTUK§§ ", "XXXVI."], ["§§HOOFDSTUK§§ ", "XXXVII."], ["§§HOOFDSTUK§§ ", "XXXVIII."], ["§§HOOFDSTUK§§ ", "XXXIX."], ["§§HOOFDSTUK§§ ", "XL."], ["§§HOOFDSTUK§§ ", "XLI."], ["§§HOOFDSTUK§§ ", "XLII."], ["§§HOOFDSTUK§§ ", "XLIII."], ["§§HOOFDSTUK§§ ", "XLIV."], ["§§HOOFDSTUK§§ ", "XLV."], ["§§HOOFDSTUK§§ ", "XLVI."], ["§§HOOFDSTUK§§ ", "XLVII."], ["§§HOOFDSTUK§§ ", "XLVIII."], ["§§HOOFDSTUK§§ ", "XLIX."], ["§§HOOFDSTUK§§ ", "L."], ["§§HOOFDSTUK§§ ", "LI."], ["§§HOOFDSTUK§§ ", "LII."], ["§§HOOFDSTUK§§ ", "LIII."], ["§§HOOFDSTUK§§ ", "LIV."], ["§§HOOFDSTUK§§ ", "LV."], ["§§HOOFDSTUK§§ ", "LVI."], ["§§HOOFDSTUK§§ ", "LVII."]]
+
+["donk-hilda-van-suylenburg".nazvy]
+"Hilda van Suylenburg" = "I."
+
+["perelaer-baboe-dalima"]
+vyhodit_kapitoly = "^Afkortingen$"  # seznam zkratek PG
+nahradit = [["ĳ", "ij"]]  # zpětné odkazy PG za autorovými poznámkami (296×), ligatura ĳ (3×)
+
+["perelaer-baboe-dalima".nazvy]
+"VOORWOORD – VOOR DEN DERDEN DRUK." = "VOORWOORD VOOR DEN DERDEN DRUK."  # sjednocení s předmluvami k 1. a 2. vydání
+
+["junghuhn-licht-en-schaduwbeelden-uit-de-binnenlanden-van-java"]
+# POZOR: zdroj je jen 1. díl (Nr. 1–3, Hazenberg 1854), končí „(Vervolg hierna.)“ – aparát nenapsán, viz zpráva.
+# Opravy pro případ, že se vydá jako „Eerste deel“:
+vyhodit_kapitoly = "^Zinstoorende Drukfouten"  # tabulka tiskových chyb (stránky/řádky)
+nahradit = [["ĳ", "ij"]]  # zpětné odkazy PG (55×), ligatura ĳ (310×)
+
+["junghuhn-licht-en-schaduwbeelden-uit-de-binnenlanden-van-java".nazvy]  # holá čísla 25 „hoofdstellingen“ Dagova evangelia
+"I. Het Evangelie van Nacht. – GETROKKEN UIT HET „Vraagboekje tot Onderwijzing in de Christelijke leer.”" = "I. Het Evangelie van Nacht"
+"II. Het Evangelie van Dag. – KORTE ONTWIKKELING DER NATUURLIJKE GODSDIENST EN ZEDELEER. OF GELOOFSBELIJDENIS van den Regtzinnig Geloovigen Mensch." = "II. Het Evangelie van Dag"
+"1." = "Hoofdstelling 1."
+"2." = "Hoofdstelling 2."
+"3." = "Hoofdstelling 3."
+"4." = "Hoofdstelling 4."
+"5." = "Hoofdstelling 5."
+"6." = "Hoofdstelling 6."
+"7." = "Hoofdstelling 7."
+"8." = "Hoofdstelling 8."
+"9." = "Hoofdstelling 9."
+"10." = "Hoofdstelling 10."
+"11." = "Hoofdstelling 11."
+"12." = "Hoofdstelling 12."
+"13." = "Hoofdstelling 13."
+"14." = "Hoofdstelling 14."
+"15." = "Hoofdstelling 15."
+"16." = "Hoofdstelling 16."
+"17." = "Hoofdstelling 17."
+"18." = "Hoofdstelling 18."
+"19." = "Hoofdstelling 19."
+"20." = "Hoofdstelling 20."
+"21." = "Hoofdstelling 21."
+"22." = "Hoofdstelling 22."
+"23." = "Hoofdstelling 23."
+"24." = "Hoofdstelling 24."
+"25." = "Hoofdstelling 25."
+
+# ---------- vlna 3, dávka nl-v3-4 (subagent E, 11. 12. 2026) ----------
+# Návrhy oprav zdrojů nl, dávka nl-v3-4 (redaktor, 11. 12. 2026)
+# Formát jako analyza-trhu/nl/opravy.toml (čte opravy_zdroju.py). NEZAPSÁNO do nl/opravy.toml – k převzetí agentem E.
+# Ověřeno nanečisto (cisti_knihu nad data/cache/zdroje-surove/, nic se neukládalo).
+
+["karamati-clara-van-merenstein"]
+# seznam zkratek přepisovatele PG (d.w.z., z.g.) jako poslední kapitola
+vyhodit_kapitoly = "^Afkortingen$"
+
+["groeningen-een-nest-menschen"]
+# kap. „DRUKFOUTEN.“ = errata vydání 1895; všech 11 oprav už PG zapracoval do textu (spleenziek, flarden, twintelende…) → pryč
+vyhodit_kapitoly = "^DRUKFOUTEN\\.$"
+# kap. 0: titulní list (název 2×, autor + „met voorwoord van P. Tideman“, impresum Van Looy 1895) pryč; zbytek je Tidemanův předmluva (P. Tideman † 1943, volná) → název „Voorwoord“
+smazat_vzor = ["^EEN NEST MENSCHEN\\.$", "^DOOR\\nAUG\\. P\\. VAN GROENINGEN\\.\\nMET VOORWOORD VAN\\nP\\. TIDEMAN\\.$", "^AMSTERDAM\\.—S\\. L\\. VAN LOOY\\. 1895\\.$"]
+# poznámka přepisovatele PG uvnitř odstavce (kap. KINDERVREUGD.)
+nahradit = [["opwas[typo? op was]", "op was"]]
+# „II.“ je 2× (Haagsche Leen i Eenzaam) – v obsahu nerozlišitelné; indexy po vyhození DRUKFOUTEN
+nazvy_poradi = {"2" = "HAAGSCHE LEEN. – II.", "6" = "EENZAAM. – I.", "7" = "EENZAAM. – II."}
+
+["groeningen-een-nest-menschen".nazvy]
+"Een nest menschen" = "Voorwoord"
+
+["dioscorides-anno-2070"]
+# celý text je jedna kapitola „VOORBERICHT.“: předmluva k 3. vyd. (1870) + vlastní vyprávění → oddělit; podpis „Dr. Dioscorides.“ zůstává u předmluvy
+vlozit_odstavce = [["Dr. Dioscorides.", ["⟦NADPIS⟧"]]]
+vlozit_nadpis = [["⟦NADPIS⟧", "Een blik in de toekomst"]]
+# autorova poznámka 1 stojí jako osiřelý odstavec na konci knihy (za „ik ontwaakte in mijn leuningstoel“) → vložit do textu za značku, na konci smazat
+nahradit = [["anderen steun.”1", "anderen steun.” [Deze uitdrukkingen worden gevonden in den beroemden brief van Baco: De mirabili potestate artis et naturae, etc., die het eerst in het boek van Claudius Celestinus, De his quae mundo mirabiliter eveniunt, Lutetiae Parisiorum 1542, gedrukt is. Dat Baco echter in zijne wijsgerige droomen zich ook wel eens verleiden liet de grens der mogelijkheid te overschrijden, blijkt uit de aldaar tevens door hem gegeven beschrijving van een vliegwerktuig.]"]]
+smazat_vzor = ["^1 Deze uitdrukkingen worden gevonden in den beroemden brief van Baco"]
+
+["dioscorides-anno-2070".nazvy]
+"VOORBERICHT." = "Voorbericht"
+
+["zola-rome-de-drie-steden"]
+vyhodit_kapitoly = "^DE MEULENHOFF-EDITIE|^Afkortingen$"  # reklama Meulenhoff, zkratky PG
+# DOPLNIT do existující sekce v nl/opravy.toml (vyhodit_kapitoly Meulenhoff + Afkortingen tam zůstává).
+# Poznámky překladatele (Roldanus † 1940, volné) jsou na konci každé kapitoly jako odstavce „1 Badhuizen der oude Romeinen. ↑“,
+# v textu značky „Thermen1“. EPUB poznámky pod čarou nepodporuje → vysvětlivku vložit v hranatých závorkách za značku (30×), odstavce poznámek smazat.
+smazat_vzor = ["^\\d{1,2} .*↑$"]
+nahradit = [
+  ["der Thermen1 gekomen", "der Thermen [badhuizen der oude Romeinen] gekomen"],
+  ["den campanile2 zag", "den campanile [klokketorentje] zag"],
+  ["simarra1 met", "simarra [een lang kleed] met"],
+  ["repondant1,", "repondant [iemand, die zich borg stelt voor een leerling, een boek enz.],"],
+  ["“Dio e popolo”1 aan", "“Dio e popolo” [God en volk] aan"],
+  ["de rostra1 ernaast", "de rostra [het beroemde spreekgestoelte] ernaast"],
+  ["cippen,2 op", "cippen [halve, afgeknotte zuilen als symbool van den dood], op"],
+  ["Grieksche woord3 uit", "Grieksche woord [ichthus, waarvan de vijf letters (ch en th zijn beide één letter) de initialen zijn van Ièsous, Christos, Theou, Uios, Soter] uit"],
+  ["cipoline4 en", "cipoline [grijsachtig, geaderd marmer] en"],
+  ["“Eccolo, eccolo!”1 Nu", "“Eccolo, eccolo!” [Daar is hij, daar is hij!] Nu"],
+  ["cimarra2,", "cimarra [lang kleed],"],
+  ["amictus3,", "amictus [een soort schouderbedekking],"],
+  ["Lavabo4 sprenkelden", "Lavabo [gedeelte van de mis, waarin de priester zijn handen wascht en een psalm, aanvangende met dat woord, aanheft] sprenkelden"],
+  ["elevatie5 alle", "elevatie [de opheffing der hostie] alle"],
+  ["papa re!”6 Dan", "papa re!” [Leve de paus-koning!] Dan"],
+  ["petram …”7", "petram …” [“Gij zijt Petrus (de steen) en op dezen steen zal ik mijn kerk bouwen.”]"],
+  ["“O che bellezza!”1", "“O che bellezza!” [Hoe mooi!]"],
+  ["Daterie2,", "Daterie [pauselijke kanselarij],"],
+  ["tartanes1,", "tartanes [overdekt bootje der Middellandsche Zee met een driehoekig zeil],"],
+  ["“Grazie, grazie!”2 toe", "“Grazie, grazie!” [Dank, dank] toe"],
+  ["Poussin’s3 gezien", "Poussin’s [Poussin, een bekend Fransch schilder] gezien"],
+  ["terno1 in", "terno [groep van drie nummers, die alle drie bij één loting moeten uitkomen, om te winnen] in"],
+  ["Eclogae2 zou", "Eclogae [een der werken van Virgilius] zou"],
+  ["Locusta3 was", "Locusta [een van de meest bekende giftmengsters te Rome] was"],
+  ["in ea.”1", "in ea.” [“Vrede zij dit huis.” “En allen, die daarin wonen.”]"],
+  ["dealbabor.”2", "dealbabor.” [“Gij besprenkelt mij met hysop, Heer, en ik zal gereinigd worden; Gij wascht mij, en ik zal witter worden dan sneeuw.”]"],
+  ["Deum …”3", "Deum …” [Ik geloof in den eenigen God]"],
+  ["deliquisti.”4", "deliquisti.” [Moge God door deze heilige zalving en zijn Goddelijke barmhartigheid u al wat gij door uw gezicht, uw gehoor, uw reuk, uw smaak en uw gevoel gezondigd hebt, vergeven!]"],
+  ["embolie5.", "embolie [verstopping van een bloedvat door geronnen bloed]."],
+  ["S. P. Q. R.1 van", "S. P. Q. R. [S(enatus) P(opulus) Q(ue) R(omanus). Senaat en volk van Rome] van"],
+  # OCR: „1“ místo „l“ v n.l. (namelijk), „0“ místo „O“
+  ["n.1. zich", "n.l. zich"],
+  ["“0, het is", "“O, het is"],
+]
+
+["zola-parijs-de-drie-steden"]
+vyhodit_kapitoly = "^De drie steden: Parijs$|^DE MEULENHOFF-EDITIE|^Afkortingen$"  # titulní list + reklama, Meulenhoff, zkratky PG
+# DOPLNIT do existující sekce v nl/opravy.toml (vyhodit_kapitoly titulní list + Meulenhoff + Afkortingen tam zůstává).
+# Poznámky překladatele jsou na konci každé KNIHY (ne kapitoly): 11 odstavců „1 Hospitaal te Parijs… ↑“ → vložit za značku, odstavce smazat.
+smazat_vzor = ["^\\d{1,2} .*↑$"]
+nahradit = [
+  ["Salpêtrière1 nemen", "Salpêtrière [hospitaal te Parijs voor oude, zieke en gebrekkige vrouwen] nemen"],
+  ["Pas perdus2 met", "Pas perdus [de wandelgang der Kamer] met"],
+  ["Mazas3 slapen", "Mazas [gevangenis voor gedetineerden bij Parijs] slapen"],
+  ["Folies-Bergère4 lieten", "Folies-Bergère [bekende mondaine schouwburg te Parijs] lieten"],
+  ["Homais1 is", "Homais [het type van den halven geleerde, die sterk tegen den godsdienst gekant is] is"],
+  ["phalanstère2 vormde", "phalanstère [zoo wordt in Fourier’s stelsel de kazernewoning voor een “phalanx”, een ongeveer zestienhonderd à tweeduizend zielen omvattende associatie genoemd] vormde"],
+  ["Icaria3 nog", "Icaria [Cabet’s communistische kolonie in Nauvoo (Illinois)] nog"],
+  ["coulissier4,", "coulissier [een niet-officieele makelaar in effecten],"],
+  ["illuminaat5 der", "illuminaat [secte van zieners en dwepers] der"],
+  ["Horreurs1 in", "Horreurs [wat wij gruwelkamer zouden kunnen noemen] in"],
+  ["Macoque1,", "Macoque [een non (1647–1690), die door haar visioenen aanleiding gaf tot de invoering van de vereering van het Heilige Hart van Jezus, en in 1864 door Pius IX heilig verklaard werd],"],
+]
+# členění: 5 knih × 5 kapitol je úplné a ve správném pořadí; jen v obsahu je 20× holé „II.“–„V.“ bez knihy a „VIERDE BOEK.“ má tečku navíc
+# → každé kapitole název s knihou (indexy po vyhození titulního listu)
+nazvy_poradi = {"0" = "EERSTE BOEK – I.", "1" = "EERSTE BOEK – II.", "2" = "EERSTE BOEK – III.", "3" = "EERSTE BOEK – IV.", "4" = "EERSTE BOEK – V.", "5" = "TWEEDE BOEK – I.", "6" = "TWEEDE BOEK – II.", "7" = "TWEEDE BOEK – III.", "8" = "TWEEDE BOEK – IV.", "9" = "TWEEDE BOEK – V.", "10" = "DERDE BOEK – I.", "11" = "DERDE BOEK – II.", "12" = "DERDE BOEK – III.", "13" = "DERDE BOEK – IV.", "14" = "DERDE BOEK – V.", "15" = "VIERDE BOEK – I.", "16" = "VIERDE BOEK – II.", "17" = "VIERDE BOEK – III.", "18" = "VIERDE BOEK – IV.", "19" = "VIERDE BOEK – V.", "20" = "VIJFDE BOEK – I.", "21" = "VIJFDE BOEK – II.", "22" = "VIJFDE BOEK – III.", "23" = "VIJFDE BOEK – IV.", "24" = "VIJFDE BOEK – V."}
+
+# ---------- vlna 3, dávka nl-v3-2 (subagent E, 11. 12. 2026) ----------
+# Návrhy ručních oprav zdrojů nl, dávka nl-v3-2 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/nl/opravy.toml.
+# Ověřeno simulací opravy_zdroju.cisti_knihu nad data/cache/zdroje-surove/ (nic neuloženo).
+
+["maeterlinck-het-leven-der-bijen"]  # překlad G. M. van der Wissel-Herderschee († 1929); členění = originál (7 knih: 8+31+24+18+12+3+19 = 115 oddílů), slučovat ne
+# konec kap. VII/XIX: „Inhoud“ + obsah (jeden odstavec se seznamem čísel oddílů) z PG
+smazat_vzor = [
+  "^Inhoud$",
+  "^EERSTE BOEK\\.—OP DEN DREMPEL VAN DEN BIJENKORF\\.\\s",
+  # VII/III, poznámka [1]: rozsypaná tabulka klasifikace (10 odstavců po jedné buňce) → sloučena do věty poznámky níže
+  "^(Klasse|Insecten|Orde|Vliesvleugelige \\(Hymenoptera\\)|Familie|Apiden|Geslacht|Apis|Soort|Honingbij \\(Mellifica\\)\\.)$",
+]
+nahradit = [["de wetenschappelijke classificatie:", "de wetenschappelijke classificatie: Klasse: Insecten; Orde: Vliesvleugelige (Hymenoptera); Familie: Apiden; Geslacht: Apis; Soort: Honingbij (Mellifica)."]]
+
+["maeterlinck-het-leven-der-bijen".nazvy]  # sjednocení čísel oddílů (chybějící tečka, překlep „IVf.“ v VII. knize)
+"VIII" = "VIII."
+"X" = "X."
+"XI" = "XI."
+"IVf." = "IV."
+
+["dekker-het-boek-van-siman-den-javaan"]  # vlastní dílo (autor † 1950); PG 45017: tabulky a výpočet rozsypané po buňkách, popisky tabulek jako kapitoly
+# reklama nakladatele Wink (Lemche, Offers der zonde) na konci
+vyhodit_kapitoly = "^Uitgave van P\\. M\\. WINK"
+# značky poznámek přilepené ke slovům („desa2“, „Loh!126“) → „[2]“; seznam poznámek „1 kaoengstrootje…“ → „[1] kaoengstrootje…“; překlep „O,54“
+nahradit_vzor = [["(?<=[A-Za-zÀ-ÿ”!?.,;:)…])(?<!\\d[.,])(?<!O,)(\\d{1,3})(?!\\d)", "[\\1]"], ["^(\\d{1,3}) (?=\\S)", "[\\1] "], ["\\bop O,54\\b", "op 0,54"]]
+# titulní list; rozsypané buňky tří tabulek (AANSLAG, 2× STAMPPROEF) a výpočtu „Billijke Grondslag“ (1 buňka = 1 odstavec)
+smazat_vzor = [
+  "^HET BOEK VAN SIMAN DEN JAVAAN\\.?$", "^GEDRUKT BIJ GEBR\\. MOOIJ TE ERMELO\\.$", "^EEN ROMAN VAN RIJST, DIVIDEND EN MENSCHELIJKHEID$",
+  "^DOOR E\\. F\\. E\\. DOUWES DEKKER Redacteur aan het Bataviaansch Nieuwsblad\\.$", "^AMERSFOORT—P\\. M\\. WINK—1908\\.$",
+  "^(?=.*\\d)[\\d¼½¾⅓,.–/ ]+$",
+  "^(DISTRICTEN|TOTAAL|Totaal|Mislukte sawa’s|Totaal bewerkte sawa’s|Aantal|Tjoeké aanslag|bouws|roeden|Sikarang|Herea|Alas Bamboe|Goenoeng Lawang|Hoeveelheid padi|SOORT|Verkregen rijst|Dedek \\(zemelen\\)|Merang \\(stroo\\)|grof|fijn|totaal|picol\\.?|kattie|p\\.|k\\.|Ossok|Idjoean|Glewang|(Glewang|Idjoean) \\(mindere kwaliteit\\)|Gemiddeld|,,|rijst\\.|Rest|te zamen)$",
+  "^(Goedgeslaagde|Minder goed geslaagde|Slecht geslaagde) sawa’s (boven|van) .{0,30} per roede$",
+]
+# výpočet „Billijke Grondslag“: čísla z rozsypaných buněk zpět do vět
+nahradit = [
+  ["verstamping tegen 54 %", "verstamping tegen 54 %: 0.43 picol rijst."],
+  ["Hiervan af stamploon à ⅙", "Hiervan af stamploon à ⅙: 0.07 picol rijst. Rest: 0.36 picol rijst."],
+  ["vertegenwoordigt derhalve de waarde van", "vertegenwoordigt derhalve de waarde van 0.03 picol rijst. Rest: 0.33 picol rijst."],
+  ["als van 17 tot ± 4,", "als van 17 tot ± 4, te zamen 0.21 picol."],
+  ["te krijgen is ongeveer", "te krijgen is ongeveer 0.07 picol. Totaal: 0.28 picol."],
+]
+# tabulky jako čitelný text na původním místě (hodnoty z PG HTML, sloupce podle hlavičky); značka pro kapitolu poznámek
+vlozit_odstavce = [
+  ["„Hoe weet je dat, Mas?” viel Siman hem in de rede.", [
+    "AANSLAG der Tjoeké-heffing op het Particuliere Land Alas Bamboe in 19..",
+    "(Per district: aantal sawa’s in bouws en roeden en de tjoeké-aanslag in picols en katties, voor goedgeslaagde sawa’s (boven 6¼ kattie per roede), minder goed geslaagde (van 6¼—4½ k. per roede) en slecht geslaagde (minder dan 4½ k. per roede); daarna het totaal, de mislukte sawa’s en het totaal bewerkte sawa’s.)",
+    "Sikarang: goedgeslaagd 1607 bouws 211 roeden, aanslag 4018 picols 55 katties; minder goed 1484 b. 414 r., aanslag 2191 p. 10 k.; slecht 3954 b. 331 r., aanslag 4443 p. 13 k.; totaal 7046 b. 456 r., aanslag 10652 p. 78 k.; mislukt 1153 b. 228 r.; totaal bewerkt 8200 b. 178 r.",
+    "Herea: goedgeslaagd 1162 b. 64 r., aanslag 2905 p. 32 k.; minder goed 980 b. 148 r., aanslag 1479 p. 90 k.; slecht 1679 b. 75 r., aanslag 1927 p. 32 k.; totaal 3821 b. 287 r., aanslag 6312 p. 54 k.; mislukt 703 b. 71 r.; totaal bewerkt 4524 b. 358 r.",
+    "Alas Bamboe: goedgeslaagd 893 b. 62 r., aanslag 2232 p. 80 k.; minder goed 785 b. 76 r., aanslag 1744 p. 99 k.; slecht 4522 b. 362 r., aanslag 4376 p. 75 k.; totaal 6201 b., aanslag 8354 p. 54 k.; mislukt 1000 b. 491 r.; totaal bewerkt 7201 b. 491 r.",
+    "Goenoeng Lawang: goedgeslaagd 1038 b. 248 r., aanslag 2596 p. 24 k.; minder goed 239 b. 325 r., aanslag 524 p. 17 k.; slecht 1511 b. 440 r., aanslag 1445 p. 06 k.; totaal 2790 b. 13 r., aanslag 4565 p. 47 k.; mislukt 235 b. 416 r.; totaal bewerkt 3025 b. 459 r.",
+    "Te zamen: goedgeslaagd 4701 b. 85 r., aanslag 11752 p. 91 k.; minder goed 3489 b. 463 r., aanslag 5940 p. 16 k.; slecht 11668 b. 208 r., aanslag 12192 p. 26 k.; totaal 19859 b. 256 r., aanslag 29885 p. 33 k.; mislukt 3093 b. 206 r.; totaal bewerkt 22952 b. 456 r.",
+  ]],
+  ["Het bevatte het hier naast afgedrukte staatje.", [
+    "STAMPPROEF van padi van Alas Bamboe.",
+    "(Per picol padi, in katties: verkregen rijst grof, fijn en totaal; dedek (zemelen); merang (stroo); totaal.)",
+    "1 picol Glewang (mindere kwaliteit): rijst grof 30, fijn 26, totaal 56; dedek 29½; merang 12; totaal 97½.",
+    "1 picol Idjoean (mindere kwaliteit): rijst grof 28, fijn 31½, totaal 59½; dedek 29; merang 09½; totaal 98.",
+    "Gemiddeld: rijst grof 29, fijn 28¾, totaal 57¾; dedek 29¼; merang 10¾; totaal 97¾.",
+    "STAMPPROEF van padi van Sikarang.",
+    "1 picol Ossok: rijst grof 36, fijn 26½, totaal 62½; dedek 28; merang 07½; totaal 98.",
+    "1 picol Ossok (idem): rijst grof 35½, fijn 27, totaal 62½; dedek 27; merang 08; totaal 97½.",
+    "1 picol Idjoean: rijst grof 42½, fijn 18, totaal 60½; dedek 28½; merang 09; totaal 98.",
+    "1 picol Idjoean (idem): rijst grof 34, fijn 27, totaal 61; dedek 29; merang 08; totaal 98.",
+    "1 picol Glewang: rijst grof 41, fijn 19, totaal 60; dedek 28½; merang 09; totaal 97½.",
+    "1 picol Glewang (idem): rijst grof 42, fijn 17, totaal 59; dedek 29; merang 09½; totaal 97½.",
+    "Gemiddeld: rijst grof 38½, fijn 22 5/12, totaal 60 11/12; dedek 28⅓; merang 08½; totaal 97¾.",
+  ]],
+  ["EINDE.", ["§§NOTEN§§"]],
+]
+# kapitoly „AANSLAG…“ a 2× „STAMPPROEF…“ jsou jen popisky tabulek → zpět do souvislého textu románu (originál nemá kapitoly, jen „* * *“)
+sloucit = [2, 3, 4]
+vlozit_nadpis = [["§§NOTEN§§", "Woordverklaringen"]]
+
+["dekker-het-boek-van-siman-den-javaan".nazvy]
+"Het boek van Siman den Javaan" = "Vooraf"  # po smazání titulního listu zbývá autorova poznámka
+"HET BOEK VAN SIMAN DEN JAVAAN." = "Het boek van Siman den Javaan"
+# Pozn.: „Woordverklaringen“ = vysvětlivky vydání 1908, podle autorovy poznámky nepsal autor (anonymní, vyšlo 1908 → volné 70 let
+# od vydání). Pokud se má pravidlo „neznámá osoba → pryč“ uplatnit striktně, místo nahradit_vzor/vlozit_* výše použít:
+#   nahradit_vzor = [["(?<=[A-Za-zÀ-ÿ”!?.,;:)…])(?<!\\d[.,])(?<!O,)\\d{1,3}(?!\\d)", ""], ["\\bop O,54\\b", "op 0,54"]]
+#   konec = "EINDE."   a smazat poslední odstavec autorovy poznámky „De vertaling der Javaansch-Maleische woorden…“
+
+["java-van-slaaf-tot-vorst"]  # vlastní dílo (Melati van Java † 1927), 1887
+vyhodit_kapitoly = "^Afkortingen$"  # tabulka zkratek přepisovatele PG (DBNL-styl colofon)
+# poznámky autorky na konci kapitol: značky přilepené ke slovům („gambir1“, „Kalappa?”3“) → „[1]“; poznámky „1 Betelplant… ↑“ → „[1] Betelplant…“
+# poznámky „[1]“ řeší obecné pravidlo poznamky_pg v opravy_zdroju.py (E 11. 12.)
+smazat_vzor = ["^EINDE VAN HET EERSTE DEEL\\.$"]  # konec 1. svazku tištěného vydání (za III. gedeelte), v e-knize uprostřed textu
+
+["brouwer-akbar"]  # vlastní dílo (autor † 1873), 1872; INLEIDING je autorova („Den Haag, October 1872. v. L. B.“)
+# názvy kapitol stojí jako 1. odstavec („Een kluizenaar“) → do názvu kapitoly, odstavec pryč
+smazat_vzor = ["^(Een kluizenaar|Iravati|Agra|Akbar|Een nieuwe kennis en een oude|Selim|Stille zamenkomsten|Een verzoeker|De keizerweging|Verrassingen|Tauhid I Ilahi|Aanslagen|Afscheid|De ontdekking|Beterschap|Feizi's vloek|Bij het praalgraf)$"]
+
+["brouwer-akbar".nazvy]
+"EERSTE HOOFDSTUK." = "EERSTE HOOFDSTUK. – Een kluizenaar"
+"TWEEDE HOOFDSTUK." = "TWEEDE HOOFDSTUK. – Iravati"
+"DERDE HOOFDSTUK." = "DERDE HOOFDSTUK. – Agra"
+"VIERDE HOOFDSTUK." = "VIERDE HOOFDSTUK. – Akbar"
+"VIJFDE HOOFDSTUK." = "VIJFDE HOOFDSTUK. – Een nieuwe kennis en een oude"
+"ZESDE HOOFDSTUK." = "ZESDE HOOFDSTUK. – Selim"
+"ZEVENDE HOOFDSTUK." = "ZEVENDE HOOFDSTUK. – Stille zamenkomsten"
+"ACHTSTE HOOFDSTUK." = "ACHTSTE HOOFDSTUK. – Een verzoeker"
+"NEGENDE HOOFDSTUK." = "NEGENDE HOOFDSTUK. – De keizerweging"
+"TIENDE HOOFDSTUK." = "TIENDE HOOFDSTUK. – Verrassingen"
+"ELFDE HOOFDSTUK." = "ELFDE HOOFDSTUK. – Tauhid I Ilahi"
+"TWAALFDE HOOFDSTUK." = "TWAALFDE HOOFDSTUK. – Aanslagen"
+"DERTIENDE HOOFDSTUK." = "DERTIENDE HOOFDSTUK. – Afscheid"
+"VEERTIENDE HOOFDSTUK." = "VEERTIENDE HOOFDSTUK. – De ontdekking"
+"VIJFTIENDE HOOFDSTUK." = "VIJFTIENDE HOOFDSTUK. – Beterschap"
+"ZESTIENDE HOOFDSTUK." = "ZESTIENDE HOOFDSTUK. – Feizi's vloek"
+"ZEVENTIENDE HOOFDSTUK." = "ZEVENTIENDE HOOFDSTUK. – Bij het praalgraf"
+
+# robbers-de-roman-van-bernard-bandt: bez ručních oprav. Automatika už odstranila „Opmerkingen van de bewerker“ (PG);
+# text I–XVIII je úplný, končí „Amsterdam, 1895—’97.“ (zdroj = 5. druk 1915, chybí jen věnování „Aan mijn vriend Mr. L. J. Plemp van Duiveland.“).
+
+# ---------- vlna 3, dávka nl-v3-3 (subagent E, 11. 12. 2026) ----------
+# Návrh ručních oprav zdrojů nl, dávka nl-v3-3 (redaktor, 11. 12. 2026)
+# Formát jako analyza-trhu/nl/opravy.toml (čte opravy_zdroju.py). Ověřeno na kopii zdroje funkcí cisti_knihu.
+# Obecně (neřešeno zde, týká se mnoha nl knih z PG): poznámky pod čarou stojí na konci kapitol jako „1 Opzichter. ↑“
+# a v textu zůstávají přilepená čísla odkazů („baren1“) – Hermelijn 109×, Piong Pan Ho 9×, Bogoriana 3×, Vergif 14×, Fortuna 1×.
+
+# foore-bogoriana: bez sekce (prázdná sekce by spustila obecné čištění cisti_knihu)
+# Zdroj čistý (41 kapitol I–XLI, celý text až po závěrečné telegramy). Bez oprav.
+# Katalog: pub_year 1888 → správně 1890 (1. vydání; PG text je 3. tisk, Haarlem 1908).
+
+["kielland-vergif"]  # překlad Marg. Meijboom (1856–1927), Wereld-Bibliotheek [1906/07]; „Voorwoord“ = anonymní úvod redakce WB (vedoucí L. Simons, † 1932) – volný, ponechán
+poznamky_bez_sipky = true  # E 11. 12.: poznámky WB „1 Text.“ na konci kapitol bez ↑
+# poslední kapitola = reklamní seznam „Wereld-Bibliotheek. Eerste jaargang …“
+vyhodit_kapitoly = "^Wereld-Bibliotheek$"
+# rozvrh hodin ve 3. kapitole: tabulka se rozpadla na 30 jednoslovných odstavců („van“, „8“, „tot“, „9“, „Grieksch.“ …);
+# vzor najde přesně těchto 30 odstavců (kap. 3, odst. 19–48) a nic jiného v knize
+smazat_vzor = ["^(van|tot|[1-9]|1[0-2]|Grieksch\\.|Geschiedenis\\.|Noorsch opstel\\.|rekenen\\.|Latijn\\.)$"]
+# … a vrací se jako 6 řádků rozvrhu za větu „’t Rooster voor Zaterdag was:“
+vlozit_odstavce = [["’t Rooster voor Zaterdag was:", ["van 8 tot 9 Grieksch.", "van 9 tot 10 Geschiedenis.", "van 10 tot 11 Noorsch opstel.", "van 11 tot 12 rekenen.", "van 12 tot 1 Latijn.", "van 1 tot 2 Latijn."]]]
+
+["kielland-fortuna"]  # překlad Marg. Meijboom (1856–1927), Wereld-Bibliotheek 1907/08
+poznamky_bez_sipky = true  # E 11. 12.: poznámky WB „1 Text.“ na konci kapitol bez ↑
+# poslední tři kapitoly = reklama nakladatele (seznamy WB 3. ročníku a Nederlandsche Bibliotheek s cenami); text končí „… en de kerk uit.“
+vyhodit_kapitoly = "^WB ONDER LEIDING VAN L\\. SIMONS NB$|^WERELD-BIBLIOTHEEK\\.$|^NEDERLANDSCHE BIBLIOTHEEK\\.$"
+
+# java-hermelijn: bez sekce (prázdná sekce by spustila obecné čištění cisti_knihu)
+# Zdroj čistý (60 kapitol I–LX, začátek „De stoomboot »Menado”“, konec „… moedig gingen zij op …“). Bez oprav.
+# Frontispis s popiskem (blz. 3) a titulní list ve zdroji nejsou. Rok 1885 (katalog) správně; PG text je 2. druk (Roelants, [1894]).
+
+["plato-platoons-phaidoon"]  # překlad P. C. Boutens (1870–1943), WB 1919; „AANTEEKENINGEN“ = poznámky vydání 1919 (Boutens/redakce WB, oba † před 1955) – ponechat
+# Stephanovo stránkování vlepené do textu: čísla stran 57–118 (62×) a písmena oddílů B–E (240×) uprostřed vět
+# („… en ook is langen-tijd-aan-éen geen B gastvriend …“). Vzor zasahuje jen samostatná písmena B–E a čísla 57–119
+# oddělená mezerami; v poznámkách nic nebere („Herodotos I 82.“ má tečku, „Ap. 20B“ je slepené). Ověřeno: hlavní text 302 zásahů, poznámky 0.
+nahradit_vzor = [["(?<!\\S)(?:[B-E]|5[7-9]|[6-9]\\d|1[01]\\d)(?!\\S)", ""]]
+# odkazy na Stephanovy strany jako nadpisy poznámek („60D.“, „89C.“ …, 7×) – po odstranění značek z textu nemají kam ukazovat;
+# poznámky začínají heslem („Euenos.“, „Argeiers.“), takže zůstanou srozumitelné
+smazat_vzor = ["^\\d{2,3}[A-E]\\.$"]
+# za poslední poznámkou „Colofon“ přepisovatele PG s tabulkou oprav (Pagina / Origineel / Aangepast, 62 odst.) → uříznout
+konec = "wanneer men van een ziekte is hersteld."
+
+["plato-platoons-phaidoon".nazvy]
+# název kapitoly obsahuje „PLATO…“ → obecné pravidlo pro titulní nadpis (cisti_knihu) by ho přejmenovalo na „I“; nazvy běží dřív
+"PLATOONS PHAIDOON" = "Phaidoon"
+
+["dermout-piong-pan-ho"]
+# zbloudilá čísla kapitol jako samostatné odstavce na konci kapitol („V.“, „X.“, „I.“, „V.“, „X.“ – kap. 3, 8, 11, 15, 20); vzor najde právě těchto 5
+smazat_vzor = ["^[IVX]+\\.$"]
+# kniha má dva díly, číslování kapitol začíná ve 2. dílu znovu od I. → v obsahu zdvojená čísla I–XI; doplnit díl do názvu 1. kapitoly každého dílu
+# Katalog: pub_year 1906 → správně 1894 (Amersfoort, G. J. Slothouwer; recenze v Elsevier's Geïllustreerd Maandschrift 1895)
+
+["dermout-piong-pan-ho".nazvy]
+"I. – TWEEËRLEI LUIDRUCHTIGE AANKOMST." = "Eerste deel – I. – TWEEËRLEI LUIDRUCHTIGE AANKOMST."
+"I. – UN HOMME AVERTI … VAUT DEUX CHINOIS." = "Tweede deel – I. – UN HOMME AVERTI … VAUT DEUX CHINOIS."

@@ -1,0 +1,326 @@
+# Ruční úpravy textu na obálce (obalky_lp). Sekce [slug], klíče: nazev, podnazev, autor, podtitul, paleta.
+# podnazev = "" vypne automatické dělení názvu. Pevná mezera (U+00A0) drží slova na jednom řádku.
+# Metadata knihy v obchodě se tím nemění. Zdroj: ruční úpravy E a obalky-podklady/kontrola-sazby.md (11. 12. 2026).
+
+["aeschylus-prometheus-geboeid"]
+nazev = "Prometheus geboeid"
+
+["affonso-celso-de-assis-figueiredo-lupe"]
+autor = "Affonso Celso"
+
+["alonso-el-gibaro"]
+nazev = "El Gíbaro"
+podnazev = "Cuadro de costumbres de la isla de Puerto-Rico"
+
+["bergsoe-flyvefisken-prometheus"]
+nazev = "Flyvefisken »Prometheus«"
+podnazev = "En Fremtidsfantasi"
+
+["beusekom-piepkuikentje"]
+autor = "Anna Hubert van Beusekom"
+
+["blicher-brudstykker-af-en-landsbydegns-dagbog"]
+nazev = "Brudstykker af en Landsbydegns Dagbog"
+
+["botelho-amor-crioulo-vida-argentina"]
+nazev = "Amor crioulo"
+podnazev = "Vida argentina"
+
+["branco-noites-de-insomnia-offerecidas-a-quem-nao-pode-dormir-no-01"]
+nazev = "Noites de insomnia"
+podnazev = "Offerecidas a quem não póde dormir · N.º 1"
+
+["branco-noites-de-insomnia-offerecidas-a-quem-nao-pode-dormir-no-02"]
+nazev = "Noites de insomnia"
+podnazev = "Offerecidas a quem não póde dormir · N.º 2"
+
+["branco-noites-de-insomnia-offerecidas-a-quem-nao-pode-dormir-no-03"]
+nazev = "Noites de insomnia"
+podnazev = "Offerecidas a quem não póde dormir · N.º 3"
+
+["branco-noites-de-insomnia-offerecidas-a-quem-nao-pode-dormir-no-04"]
+nazev = "Noites de insomnia"
+podnazev = "Offerecidas a quem não póde dormir · N.º 4"
+
+["branco-noites-de-insomnia-offerecidas-a-quem-nao-pode-dormir-no-05"]
+nazev = "Noites de insomnia"
+podnazev = "Offerecidas a quem não póde dormir · N.º 5"
+
+["branco-noites-de-insomnia-offerecidas-a-quem-nao-pode-dormir-no-06"]
+nazev = "Noites de insomnia"
+podnazev = "Offerecidas a quem não póde dormir · N.º 6"
+
+["branco-noites-de-insomnia-offerecidas-a-quem-nao-pode-dormir-no-07"]
+nazev = "Noites de insomnia"
+podnazev = "Offerecidas a quem não póde dormir · N.º 7"
+
+["branco-noites-de-insomnia-offerecidas-a-quem-nao-pode-dormir-no-08"]
+nazev = "Noites de insomnia"
+podnazev = "Offerecidas a quem não póde dormir · N.º 8"
+
+["branco-noites-de-insomnia-offerecidas-a-quem-nao-pode-dormir-no-09"]
+nazev = "Noites de insomnia"
+podnazev = "Offerecidas a quem não póde dormir · N.º 9"
+
+["branco-o-general-carlos-ribeiro-recordacoes-da-mocidade"]
+nazev = "O General Carlos Ribeiro"
+podnazev = "Recordações da mocidade"
+
+["brandes-levned"]
+nazev = "Levned"
+podnazev = "Et Tiaar"
+
+["cajal-reglas-y-consejos-sobre-investigacion-cientifica"]
+nazev = "Reglas y consejos sobre investigación científica"
+podnazev = "Los tónicos de la voluntad"
+
+["chownitz-colestine-oder-der-eheliche-verdacht"]
+nazev = "Cölestine"
+podnazev = "oder Der eheliche Verdacht"
+
+["cunha-contrastes-e-confrontos"]
+nazev = "Contrastes e Confrontos"
+
+["daum-de-hogerveldt-s"]
+nazev = "De Hogerveldt’s"
+autor = "Paul Adriaan Daum en J. J. Estor"
+
+["daum-l-van-velton-van-der-linden"]
+nazev = "L. van Velton-Van der Linden"
+
+["daum-ups-en-downs-in-het-indische-leven"]
+nazev = "‘Ups’ en ‘downs’ in het Indische leven"
+
+["deyssel-multatuli"]
+nazev = "Multatuli"
+podnazev = "Multatuli en Mr. J. van Lennep · Multatuli en de Vrouwen"
+
+["diaz-caneja-escuela-de-humorismo"]
+nazev = "Escuela de humorismo"
+podnazev = "Novelas, cuentos"
+
+["eeden-dante-en-beatrice-en-andere-verzen"]
+nazev = "Dante en Beatrice"
+podnazev = "en andere verzen"
+
+["espanca-livro-de-soror-saudade"]
+nazev = "Livro de «Soror Saudade»"
+
+["flier-toen-de-duisternis-dreigde"]
+autor = "Alida van der Flier"
+
+["fokker-heilige-banden"]
+nazev = "Heilige Banden"
+podnazev = "Roman"
+
+["fonseca-os-bravos-do-mindello-romance-historico"]
+nazev = "Os Bravos do Mindello"
+podnazev = "Romance historico"
+
+["fontane-wanderungen-durch-die-mark-brandenburg-dritter-teil-havelland"]
+nazev = "Wanderungen durch die Mark Brandenburg"
+podnazev = "Dritter Teil: Havelland"
+
+["frias-la-gente-cursi"]
+nazev = "La gente cursi"
+podnazev = "Novela de costumbres ridículas"
+
+["galdos-electra-pt"]
+nazev = "Electra"
+podnazev = "Drama em cinco actos"
+
+["galiano-recuerdos-de-un-anciano"]
+nazev = "Recuerdos de un anciano"
+
+["ganivet-la-conquista-del-reino-de-maya-por-el-ultimo-conquistador-espano"]
+nazev = "La conquista del reino de Maya"
+podnazev = "por el último conquistador español Pío Cid"
+
+["goethe-briefe-von-goethe-an-lavater-aus-den-jahren-1774-bis-1783"]
+nazev = "Briefe von Goethe an Lavater"
+podnazev = "Aus den Jahren 1774 bis 1783"
+
+["goethe-die-laune-des-verliebten-ein-schaferspiel-in-versen-und-einem-akt"]
+nazev = "Die Laune des Verliebten"
+podnazev = "Ein Schäferspiel in Versen und einem Akt"
+
+["gonzalez-la-alhambra"]
+nazev = "La Alhambra"
+podnazev = "Leyendas árabes"
+
+["hauff-der-mann-im-mond-oder-der-zug-des-herzens-ist-des-schicksals-stimm"]
+nazev = "Der Mann im Mond"
+podnazev = "oder Der Zug des Herzens ist des Schicksals Stimme"
+
+["jacobs-herinneringen-van-dr-aletta-h-jacobs"]
+nazev = "Herinneringen"
+podnazev = ""
+
+["jacobs-reisbrieven-uit-afrika-en-azie-benevens-eenige-brieven-uit-zweden"]
+nazev = "Reisbrieven uit Afrika en Azië"
+podnazev = "benevens eenige brieven uit Zweden en Noorwegen"
+
+["jacobs-vrouwenbelangen-drie-vraagstukken-van-actueelen-aard"]
+nazev = "Vrouwenbelangen"
+podnazev = "Drie vraagstukken van actueelen aard"
+
+["junior-nova-castro"]
+nazev = "Nova Castro"
+podnazev = "Tragedia"
+
+["kierkegaard-indovelse-i-christendom"]
+nazev = "Indøvelse i Christendom"
+
+["kieviet-de-twee-broeders"]
+autor = "W. J. Hofdijk en C. Joh. Kieviet"
+
+["kisch-der-fall-des-generalstabschefs-redl"]
+nazev = "Der Fall des Generalstabschefs Redl"
+
+["lastarria-antano-i-ogano"]
+nazev = "Antaño i ogaño"
+podnazev = "Novelas i cuentos de la vida hispano-americana"
+
+["leal-os-primeiros-amores-de-bocage-comedia-em-cinco-actos"]
+nazev = "Os Primeiros Amores de Bocage"
+podnazev = "Comedia em cinco actos"
+
+["lennep-vermakelijke-anekdoten-en-historische-herinneringen"]
+nazev = "Vermakelijke anekdoten"
+podnazev = "en historische herinneringen"
+
+["lopez-la-novia-del-hereje-o-la-inquisicion-de-lima"]
+nazev = "La novia del hereje"
+podnazev = "o la Inquisición de Lima"
+
+["louwerse-janmaat-in-de-oost"]
+podnazev = "of Vestiging van het Nederlandsch gezag op Celebes"
+
+["louwerse-vlissinger-michiel-of-neerlands-glorie-ter-zee"]
+nazev = "Vlissinger Michiel, of Neerlands glorie ter zee"
+podnazev = ""
+
+["louzada-os-tripeiros-romance-chronica-do-seculo-xiv"]
+nazev = "Os tripeiros"
+podnazev = "Romance-chronica do seculo XIV"
+
+["lugones-el-angel-de-la-sombra"]
+nazev = "El ángel de la sombra"
+
+["mann-der-zauberberg-erster-band"]
+nazev = "Der Zauberberg"
+podnazev = "Erster Band"
+
+["mann-der-zauberberg-zweiter-band"]
+nazev = "Der Zauberberg"
+podnazev = "Zweiter Band"
+
+["mann-gladius-dei"]
+nazev = "Gladius Dei"
+podnazev = "Schwere Stunde"
+
+["maurik-joris-komijn-op-de-tentoonstelling-humoristische-schets-van-justu"]
+nazev = "Joris Komijn op de Tentoonstelling"
+podnazev = "Humoristische schets"
+
+["mollhausen-das-haus-in-der-schlucht"]
+nazev = "Das Haus in der Schlucht"
+
+["moreno-novos-contos-4o-volume-da-comedia-do-campo"]
+nazev = "Novos contos"
+podnazev = "Comedia do Campo, 4.º volume"
+
+["morike-aus-der-jugendzeit"]
+podnazev = "und Historie von der schönen Lau"
+
+["multatuli-minnebrieven"]
+podnazev = "Over vrijen arbeid in Nederlandsch Indië · Indrukken van den dag"
+
+["nansen-maria"]
+nazev = "Maria"
+podnazev = "En Bog om Kærlighed"
+
+["netto-a-capital-federal"]
+autor = "Coelho Neto"
+nazev = "A capital federal"
+podnazev = "Impressões de um sertanejo"
+
+["nogales-narraciones-maravillosas-y-biografias-ejemplares-de-algunos-gran"]
+nazev = "Narraciones maravillosas y biografías ejemplares"
+podnazev = "de algunos grandes hombres humildes y desconocidos"
+
+["patricio-serao-inquieto"]
+nazev = "Serão inquieto"
+podnazev = "Contos"
+
+["potgieter-jan-jannetje-en-hun-jongste-kind"]
+nazev = "Jan, Jannetje en hun jongste kind"
+podnazev = "en Het Rijksmuseum"
+
+["raabe-der-junker-von-denow"]
+podnazev = "Ein Geheimnis · Ein Besuch · Auf dem Altenteil"
+
+["raabe-hoxter-und-corvey"]
+nazev = "Höxter und Corvey"
+podnazev = "Eine Erzählung"
+
+["raabe-keltische-knochen-gedelocke"]
+nazev = "Keltische Knochen · Gedelöcke"
+podnazev = "Erzählungen"
+
+["rilke-auguste-rodin-mit-96-vollbildern"]
+nazev = "Auguste Rodin"
+podnazev = ""
+
+["rizal-noli-me-tangere-novela-tagala-edicion-completa-con-notas-de-r-semp"]
+nazev = "Noli me tángere"
+podnazev = "Novela tagala"
+
+["roda-schwabylon-oder-der-sturmfreie-junggeselle"]
+nazev = "Schwabylon"
+podnazev = "oder Der sturmfreie Junggeselle"
+
+["schendel-een-zwerver-verliefd"]
+nazev = "Een zwerver verliefd"
+
+["schiller-briefe-schillers-und-goethes-an-a-w-schlegel-aus-den-jahren-179"]
+nazev = "Briefe Schillers und Goethes an A. W. Schlegel"
+podnazev = "Aus den Jahren 1795 bis 1801, und 1797 bis 1824"
+
+["sirven-o-romance-d-uma-cantora"]
+nazev = "O Romance d’uma cantora"
+
+["sophocles-koning-oedipus-van-sophocles"]
+nazev = "Koning Oedipus"
+podnazev = "Tragedie"
+
+["uhland-walther-von-der-vogelweide"]
+nazev = "Walther von der Vogelweide"
+
+["unamuno-andanzas-y-visiones-espanolas"]
+nazev = "Andanzas y visiones españolas"
+
+["valdes-la-aldea-perdida-novela-poema-de-costumbres-campesinas"]
+nazev = "La aldea perdida"
+podnazev = "Novela-poema de costumbres campesinas"
+
+["verne-da-terra-a-lua-viagem-directa-em-97-horas-e-20-minutos"]
+nazev = "Da terra à lua"
+podnazev = "Viagem directa em 97 horas e 20 minutos"
+
+["verne-robur-o-conquistador"]
+nazev = "Robur, o Conquistador"
+
+["viana-ranchos"]
+nazev = "Ranchos"
+podnazev = "Costumbres del campo"
+
+["zola-de-drie-steden"]
+nazev = "Lourdes"
+podnazev = "De drie steden"
+
+["zorrilla-recuerdos-del-tiempo-viejo"]
+nazev = "Recuerdos del tiempo viejo"
+
+["zschokke-abaellino-der-grosse-bandit"]
+nazev = "Abällino, der große Bandit"

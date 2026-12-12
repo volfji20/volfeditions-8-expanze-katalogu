@@ -1,0 +1,50 @@
+# Návrh ručních oprav zdrojů nl, dávka nl-v3-3 (redaktor, 11. 12. 2026)
+# Formát jako analyza-trhu/nl/opravy.toml (čte opravy_zdroju.py). Ověřeno na kopii zdroje funkcí cisti_knihu.
+# Obecně (neřešeno zde, týká se mnoha nl knih z PG): poznámky pod čarou stojí na konci kapitol jako „1 Opzichter. ↑“
+# a v textu zůstávají přilepená čísla odkazů („baren1“) – Hermelijn 109×, Piong Pan Ho 9×, Bogoriana 3×, Vergif 14×, Fortuna 1×.
+
+# foore-bogoriana: bez sekce (prázdná sekce by spustila obecné čištění cisti_knihu)
+# Zdroj čistý (41 kapitol I–XLI, celý text až po závěrečné telegramy). Bez oprav.
+# Katalog: pub_year 1888 → správně 1890 (1. vydání; PG text je 3. tisk, Haarlem 1908).
+
+["kielland-vergif"]  # překlad Marg. Meijboom (1856–1927), Wereld-Bibliotheek [1906/07]; „Voorwoord“ = anonymní úvod redakce WB (vedoucí L. Simons, † 1932) – volný, ponechán
+# poslední kapitola = reklamní seznam „Wereld-Bibliotheek. Eerste jaargang …“
+vyhodit_kapitoly = "^Wereld-Bibliotheek$"
+# rozvrh hodin ve 3. kapitole: tabulka se rozpadla na 30 jednoslovných odstavců („van“, „8“, „tot“, „9“, „Grieksch.“ …);
+# vzor najde přesně těchto 30 odstavců (kap. 3, odst. 19–48) a nic jiného v knize
+smazat_vzor = ["^(van|tot|[1-9]|1[0-2]|Grieksch\\.|Geschiedenis\\.|Noorsch opstel\\.|rekenen\\.|Latijn\\.)$"]
+# … a vrací se jako 6 řádků rozvrhu za větu „’t Rooster voor Zaterdag was:“
+vlozit_odstavce = [["’t Rooster voor Zaterdag was:", ["van 8 tot 9 Grieksch.", "van 9 tot 10 Geschiedenis.", "van 10 tot 11 Noorsch opstel.", "van 11 tot 12 rekenen.", "van 12 tot 1 Latijn.", "van 1 tot 2 Latijn."]]]
+
+["kielland-fortuna"]  # překlad Marg. Meijboom (1856–1927), Wereld-Bibliotheek 1907/08
+# poslední tři kapitoly = reklama nakladatele (seznamy WB 3. ročníku a Nederlandsche Bibliotheek s cenami); text končí „… en de kerk uit.“
+vyhodit_kapitoly = "^WB ONDER LEIDING VAN L\\. SIMONS NB$|^WERELD-BIBLIOTHEEK\\.$|^NEDERLANDSCHE BIBLIOTHEEK\\.$"
+
+# java-hermelijn: bez sekce (prázdná sekce by spustila obecné čištění cisti_knihu)
+# Zdroj čistý (60 kapitol I–LX, začátek „De stoomboot »Menado”“, konec „… moedig gingen zij op …“). Bez oprav.
+# Frontispis s popiskem (blz. 3) a titulní list ve zdroji nejsou. Rok 1885 (katalog) správně; PG text je 2. druk (Roelants, [1894]).
+
+["plato-platoons-phaidoon"]  # překlad P. C. Boutens (1870–1943), WB 1919; „AANTEEKENINGEN“ = poznámky vydání 1919 (Boutens/redakce WB, oba † před 1955) – ponechat
+# Stephanovo stránkování vlepené do textu: čísla stran 57–118 (62×) a písmena oddílů B–E (240×) uprostřed vět
+# („… en ook is langen-tijd-aan-éen geen B gastvriend …“). Vzor zasahuje jen samostatná písmena B–E a čísla 57–119
+# oddělená mezerami; v poznámkách nic nebere („Herodotos I 82.“ má tečku, „Ap. 20B“ je slepené). Ověřeno: hlavní text 302 zásahů, poznámky 0.
+nahradit_vzor = [["(?<!\\S)(?:[B-E]|5[7-9]|[6-9]\\d|1[01]\\d)(?!\\S)", ""]]
+# odkazy na Stephanovy strany jako nadpisy poznámek („60D.“, „89C.“ …, 7×) – po odstranění značek z textu nemají kam ukazovat;
+# poznámky začínají heslem („Euenos.“, „Argeiers.“), takže zůstanou srozumitelné
+smazat_vzor = ["^\\d{2,3}[A-E]\\.$"]
+# za poslední poznámkou „Colofon“ přepisovatele PG s tabulkou oprav (Pagina / Origineel / Aangepast, 62 odst.) → uříznout
+konec = "wanneer men van een ziekte is hersteld."
+
+["plato-platoons-phaidoon".nazvy]
+# název kapitoly obsahuje „PLATO…“ → obecné pravidlo pro titulní nadpis (cisti_knihu) by ho přejmenovalo na „I“; nazvy běží dřív
+"PLATOONS PHAIDOON" = "Phaidoon"
+
+["dermout-piong-pan-ho"]
+# zbloudilá čísla kapitol jako samostatné odstavce na konci kapitol („V.“, „X.“, „I.“, „V.“, „X.“ – kap. 3, 8, 11, 15, 20); vzor najde právě těchto 5
+smazat_vzor = ["^[IVX]+\\.$"]
+# kniha má dva díly, číslování kapitol začíná ve 2. dílu znovu od I. → v obsahu zdvojená čísla I–XI; doplnit díl do názvu 1. kapitoly každého dílu
+# Katalog: pub_year 1906 → správně 1894 (Amersfoort, G. J. Slothouwer; recenze v Elsevier's Geïllustreerd Maandschrift 1895)
+
+["dermout-piong-pan-ho".nazvy]
+"I. – TWEEËRLEI LUIDRUCHTIGE AANKOMST." = "Eerste deel – I. – TWEEËRLEI LUIDRUCHTIGE AANKOMST."
+"I. – UN HOMME AVERTI … VAUT DEUX CHINOIS." = "Tweede deel – I. – UN HOMME AVERTI … VAUT DEUX CHINOIS."

@@ -45,3 +45,7 @@ vyhodit_kapitoly = '(?i)^(zăbăvile mele|note)'
 [garleanu-din-lumea-celor-care-nu-cuvanta]
 # Furnica = novela o lidech z jiného svazku
 vyhodit_kapitoly = '(?i)^(furnica|note)\b'
+
+["ghica-scrisori-catre-vasile-alecsandri"]
+# E 11. 12. (otázka 31, „opravit a nahrát“): v programu Bălcescu chyběly body 5 a 6 (nové stažení z ro.wikisource je má)
+vlozit_odstavce = [["conform vechilor tractate ale domnilor noștri cu Poarta.", ["5. Desființarea Regulamentului.", "6. Încetarea protectoratului Rusiei."]]]

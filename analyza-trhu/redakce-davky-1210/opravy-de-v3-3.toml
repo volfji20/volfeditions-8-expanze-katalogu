@@ -1,0 +1,124 @@
+# Návrhy oprav zdrojů de, dávka de-v3-3 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/de/opravy.toml (čte opravy_zdroju.py).
+# Ověřeno simulací main() nad kopií data/cache/zdroje-surove/<slug>.json (nic neuloženo do zdroje/).
+# Pozn.: OBSAH_RE v opravy_zdroju.py nechytá „Inhaltsverzeichnis“ (vzor chce „inhaltsverzeichni(ß|ss)“) → u Wolzogena
+# a Wengeroff ruční vyhodit_kapitoly. Opravit by šlo i obecně: „inhaltsverzeichni(s|ß|ss)“.
+
+["wolzogen-der-dichter-in-dollarica"]
+# PG 40391 (Fontane, 2. Aufl. 1912). Titulní list s reklamou nakladatele („Es erschien von Ernst von Wolzogen…“), tiráží
+# a tiskárnou pryč; ponechat jen autorovo věnování Germanistic Society (jinak by kapitola s názvem knihy zmizela celá).
+zacatek = "The Germanistic Society of America"
+# „Inhaltsverzeichnis.“ (OBSAH_RE ho nechytí: chce „-verzeichniss“), „Namen- und Sachregister.“ (rejstřík s čísly stran
+# + 3 strany reklam Fontane s recenzemi) a „Bemerkungen zur Textgestalt“ (poznámka přepisovatele PG) pryč.
+# Kapitolu „Anmerkungen“ ruší vložení poznámek ke kapitolám níže.
+vyhodit_kapitoly = "^(Inhaltsverzeichnis\\.|Namen- und Sachregister\\.|Bemerkungen zur Textgestalt|Anmerkungen)$"
+# 288 čísel stran PG „[pg 12]“ v textu (i uprostřed slov „Barm[pg 10]herzigkeit“) a 33 odstavců jen s nimi.
+# (Bez veršů; jediné víceřádkové odstavce jsou 2 bloky marginálií v kap. 8 a 12, sloučení mezerou nevadí.)
+nahradit_vzor = [["\\[pg [0-9IVXLC]+\\]", ""]]
+smazat_vzor = ["^\\s*$"]
+nahradit = [
+  # 5 autorových poznámek: značky „Yankees1“ → „Yankees[1]“, text z kapitoly „Anmerkungen“ na konec příslušné kapitoly
+  ["Yankees1 und", "Yankees[1] und"], ["Colleges2.", "Colleges[2]."], ["erschleichen3,", "erschleichen[3],"],
+  ["Drew4.", "Drew[4]."], ["Jack London5:", "Jack London[5]:"],
+]
+vlozit_odstavce = [
+  ["wie man seine Rasse rein erhält!", ["[1] Das Wort Yankee kommt von einer mißhörten indianischen Aussprache des Wortes „english“ her und wurde in den Befreiungskriegen den Amerikanern von den Engländern als Spottname angehängt."]],
+  ["denselben Höchstzielen wahrer Kultur nach.", ["[2] Der Unterschied zwischen diesen beiden Gattungen ist schwer zu umgrenzen. Professor Münsterberg von Havard definiert ihn dahin, daß sich das College mit der Ansammlung von Wissen, die Universität dagegen mit dessen kritischer Würdigung und mit exakter Forschung beschäftigen soll, doch fließen die Grenzen schon deshalb oft ineinander, weil eben an den meisten Universitäten auch noch nicht viel von selbständiger Forschung und wissenschaftlicher Systematik zu finden ist."]],
+  ["einen mehrjährigen Kursus zwecks Charakterverbesserung durchzumachen?", ["[3] „A drink with a wink“ heißt das. In den Staaten, wo die Prohibition streng durchgeführt ist, fordert man unter möglichst unmerklichem Augenzwinkern ein Glas Milch und bekommt alsdann in einem undurchsichtigen Gefäß sein Bier, wobei die weiße Schaumhaube die Milch vortäuschen muß.", "[4] „The Book of Daniel Drew“ by Bouck White."]],
+  ["aber das Hirn wird sich sehen lassen dürfen!", ["[5] Aus dem Roman „Burning Daylight“, S. 159 ff."]],
+]
+nazvy = {"Der Dichter in Dollarica" = "Widmung", "Einige für dies Werk benutzte und empfehlenswerte Bücher:" = "Einige für dies Werk benutzte und empfehlenswerte Bücher"}
+
+["wengeroff-memoiren-einer-grossmutter"]
+# pgmulti 45488 + 46307: pořadí svazků správné (Bd. 1: Geleitwort … Die Veränderung der Tracht; Bd. 2: Vorwort … Der Tod
+# meines Mannes). Úvodní/koncové texty PG (hlavičky, licence) stahovač už odstranil; zbývá: 2× „Inhaltsverzeichnis.“
+# (OBSAH_RE ho nechytí: chce „-verzeichniss“) → pryč.
+vyhodit_kapitoly = "^Inhaltsverzeichnis\\.$"
+# Konec Bd. 2: za posledním odstavcem („…daß er sein Volk Israel liebte.‹«“) reklama „Im gleichen Verlag erschien:“
+# s ukázkami recenzí Bd. 1 (78 odstavců; mj. Th. Zlocisti, † 1943 – ani autorsky volné) a tiráž tiskárny → pryč.
+# Nejde přes „konec“: ten by uřízl i následující kapitolu „Fußnoten:“ s poznámkami Bd. 2. Vzory jsou začátky
+# odstavců (krátké celé, ukotvené $); ověřeno: zasáhnou přesně těch 78 odstavců a nic jiného.
+# Konec Bd. 1: tiráž tiskárny a poznámka přepisovatele PG („Notizen des Bearbeiters“ + 2 odstavce) pryč.
+smazat_vzor = [
+  "^Druck: Beyer & Boehme, Berlin",
+  "^Notizen des Bearbeiters:$",
+  "^Die hebräischen Schriftzeichen auf S\\.22 und S\\.23 wurden",
+  "^Nicht konsistente Schreibweisen wurden so belassen",
+  "^(?:Im gleichen Verlag erschien:$|Memoiren einer Großmutter\\.$|Bilder aus der Kulturgeschichte der Jude|Von$|Pauline Wengeroff\\.$|Mit einem Geleitwort von Dr\\. Gustav Karpeles\\.$|Band 1\\.$)",
+  "^(?:Preis broschiert M\\. 3\\.—\\. Leinwandband M\\. 4\\.—$|Urteile der Presse:$|Berliner Tageblatt\\.$|Wenn man das Memoirenwerk eines russisch|Vossische Zeitung, Berlin\\.$|Ein merkwürdiges und, was noch mehr bede|Frankfurter Zeitung\\.$)",
+  "^(?:Die Verfasserin, deren Jugend in die dre|Die Zeit\\. Wien\\.$|»La Russie se recueille«, »Rußland samme|Wien\\.$|Oberrabbiner Dr\\. M\\. Güdemann\\.$|Pester Lloyd\\.$|»Ich bitte die Leser um Nachsicht\\. Ich b)",
+  "^(?:Tägliches Unterhaltungsblatt der Posener Neuesten Nachrichten\\.$|Den bisher ganz vereinzelten Memoirenwer|Unterhaltungsblatt des Fränkischen Kurier\\.$|Die jüdische Literatur besitzt nur sehr |Essener Volkszeitung\\.$|Es ist ein Buch, das uns in breiter, beh|Breslauer Zeitung\\.$)",
+  "^(?:Selten haben in kurzer Zeit so mächtige |Ost und West, Berlin\\.$|Ein Buch der Erinnerungen\\. Wir haben die|Nicht als Erlebnis: — als Traumgebilde v|Eine Großmutter erzählt von altem Leben |Ein sabbatlicher Spätnachmittag\\.\\.\\. Heiml|In einem Winkel sitzt Großmutter in ihre)",
+  "^(?:Großmutter erzählt von fernen Tagen; von|Großmutter erzählt: Ein süßes Behagen lä|Großmutter erzählt: Und Seufzer schleich|Es fehlt den Juden nicht der Sinn für ei|Das Wort war behende\\. Doch die Hand war |Das neuere jüdische Schrifttum ist arm a|»Großmutter erzählt\\.« Von ihrer Welt! Wi)",
+  "^(?:Man lebt da!\\.\\.\\.$|»Ein Jahr im Elternhause\\.« Wir wandern v|Was ist eigentlich das Ziel unseres Lebens\\? Der Festtag\\.$|Unser ganzes Leben ist nur ein Warten auf den kommenden Tag der Feier\\.$|Aber unser Warten ist voll Pein und Unge|Großmutter lächelt: Ihr Armen\\. Zunächst |Es singt in allen Festen die gleiche Mel)",
+  "^(?:Großmutter Wengeroff hat in ihren Memoir|In dieser in Gott und Judentum zentriert|Eine idyllische Ruhe und der Frieden ein|Das Leben ist so kurz — und des Betens u|»Gur nischt«, gab er lakonisch zur Antwort\\.$|»Wos is do im Kästchen auf der Erd'\\?« fragte die Mutter weiter\\.$|»Gur nischt«, meinte der erregte Naturforscher\\.$)",
+  "^(?:»Warum biste so früh do\\?«, forschte die Mutter\\.$|»Früh! S'es gur nischt früh!« antwortete der junge Mann,|Zu dem »Gewürm«, das den inneren Mensche|»Schwarze Röcke, seidne Strümpfe,\nWeiße,|Es sind nur die ersten Anfänge jener neu|Hütte und Herrensitz unterscheiden sich |Im Hause des Reichen zerbröckelte nicht )",
+  "^(?:Großmutter erzählt\\.\\.\\. Und eine Welt der |Nach all den Enttäuschungen, die die Ziv|Es war eine enge Welt\\. Aber sie war hoch|Die Menschen waren klein\\. Aber ihre Seel|Dr\\. Th\\. Zlocisti\\.$|Allgemeine Ztg\\. d\\. Judentums\\. Berlin\\.$|Ein versonnenes »Es war einmal« klingt m)",
+  "^(?:E\\. L\\.$|Jüdische Zeitung\\. Wien\\.$|Wenn man das Buch aufschlägt, so findet |Israelitische Monatsschrift, Breslau\\.$|Die Memoirenliteratur ist während der le|Israelitisches Familienblatt, Hamburg\\.$|Diese Memoiren gehören zu den liebenswür)",
+  "^(?:Druck von C\\. Schulze & Co\\., G\\. m\\. b\\. H\\., Gräfenhainichen\\.$)",
+]
+# Autorovy poznámky Bd. 1 [A]–[T] (písmena, zůstávají) stojí bez nadpisu na konci kapitoly „Die Veränderung der Tracht“
+# → vlastní kapitola. Značka [R] je v názvu kapitoly → přesunout do 1. věty kapitoly.
+vlozit_nadpis = [["Fußnoten:", "Anmerkungen zum ersten Band"]]
+nahradit = [["Die Jeschiwa-Bochurim bildeten gegen Ende", "Die Jeschiwa-Bochurim[R] bildeten gegen Ende"]]
+# Poznámky Bd. 2 [1]–[39] (kapitola „Fußnoten:“) přesune obecné pravidlo presun_poznamky ke kapitolám (ověřeno: 39×).
+
+["wengeroff-memoiren-einer-grossmutter".nazvy]
+# podkapitoly bez názvu hlavní kapitoly (podle Inhaltsverzeichnis Bd. 1), [R] z názvu pryč, „...“ pryč
+"II. Teil." = "Ein Jahr im Elternhause. – II. Teil."
+"II. Jeschiwa Bochurim.[R]" = "Der Beginn der Aufklärungsperiode. – II. Jeschiwa Bochurim."
+"In der Neustadt. – I. Es war ein schönes Bild ..." = "In der Neustadt. – I. Es war ein schönes Bild"
+"II. Ein Sabbath." = "In der Neustadt. – II. Ein Sabbath."
+"III. Evas Hochzeit." = "In der Neustadt. – III. Evas Hochzeit."
+# začátek druhého svazku
+"Vorwort." = "Vorwort zum zweiten Band."
+
+["boy-ed-die-lampe-der-psyche"]
+# de.wikisource (Die Gartenlaube 1895, Heft 40–52; 12 kapitol – úplné). Titulní kapitola „Die Lampe der Psyche.“
+# s jediným odstavcem „Roman von Ida Boy-Ed.“ pryč.
+vyhodit_kapitoly = "^Die Lampe der Psyche\\.$"
+nahradit = [
+  ["Jn der Verandaecke", "In der Verandaecke"],  # frakturní „Jn“ v 1. slově knihy (jinde v textu všude „In“)
+  ["Heinnreise", "Heimreise"],  # tisková/přepisová chyba (kap. 2)
+]
+
+["bernhard-die-perle"]
+# de.wikisource (Die Gartenlaube 1894, Heft 1–20; 20 kapitol – úplné). Titulní kapitola „Die Perle“
+# („Die Perle.“ / „Roman von Marie Bernhard.“) pryč.
+vyhodit_kapitoly = "^Die Perle$"
+
+["spyri-am-silser-und-am-gardasee"]
+# de.wikisource (Heimatlos, 17. Aufl. Gotha 1920; Erstdruck 1878): kniha má 21 kapitol, stahovač ale sloučil kap. 13–21
+# do „Zwölftes Kapitel.“ (342 odst.; nadpisy „Dreizehntes Kapitel.“ … stojí v textu jako odstavce) → rozdělit.
+# Titulní kapitola („Am Silser- und am Gardasee.“) pryč.
+vyhodit_kapitoly = "^Am Silser- und am Gardasee$"
+# Podtitul kapitoly je 1. odstavec („Im stillen Hause.“) → do názvu kapitoly („Erstes Kapitel. Im stillen Hause.“),
+# odstavec pryč (všech 21 podtitulů je v knize jako celý odstavec jen jednou).
+smazat_odstavce = ["Im stillen Hause.", "In der Schule.", "Des alten Schullehrers Geige.", "Der ferne, schöne See ohne Namen.", "Ein trauriges Haus, aber der See hat einen Namen.", "Ricos Mutter.", "Ein kostbares Vermächtnis und ein kostbares Vaterunser.", "Am Silser See.", "Ein rätselhaftes Ereignis.", "Ein wenig Licht.", "Eine lange Reise.", "Es geht noch weiter.", "Am fernen, schönen See.", "Neue Freundschaft und die alte nicht vergessen.", "Silvio wünscht mit Nachdruck.", "Ein Rat zur Freude für viele.", "Über die Berge zurück.", "Zwei frohe Reisende.", "Wolken am schönen Gardasee.", "In der Heimat.", "Sonnenschein am Gardasee."]
+# kurzíva Wikisource „_Encrico,_“ (2 podtržítka) → bez podtržítek
+nahradit = [["_Encrico,_", "Encrico,"]]
+vlozit_nadpis = [["Dreizehntes Kapitel.", "Dreizehntes Kapitel. Am fernen, schönen See."], ["Vierzehntes Kapitel.", "Vierzehntes Kapitel. Neue Freundschaft und die alte nicht vergessen."], ["Fünfzehntes Kapitel.", "Fünfzehntes Kapitel. Silvio wünscht mit Nachdruck."], ["Sechzehntes Kapitel.", "Sechzehntes Kapitel. Ein Rat zur Freude für viele."], ["Siebzehntes Kapitel.", "Siebzehntes Kapitel. Über die Berge zurück."], ["Achtzehntes Kapitel.", "Achtzehntes Kapitel. Zwei frohe Reisende."], ["Neunzehntes Kapitel.", "Neunzehntes Kapitel. Wolken am schönen Gardasee."], ["Zwanzigstes Kapitel.", "Zwanzigstes Kapitel. In der Heimat."], ["Einundzwanzigstes Kapitel.", "Einundzwanzigstes Kapitel. Sonnenschein am Gardasee."]]
+
+["spyri-am-silser-und-am-gardasee".nazvy]
+"Erstes Kapitel." = "Erstes Kapitel. Im stillen Hause."
+"Zweites Kapitel." = "Zweites Kapitel. In der Schule."
+"Drittes Kapitel." = "Drittes Kapitel. Des alten Schullehrers Geige."
+"Viertes Kapitel." = "Viertes Kapitel. Der ferne, schöne See ohne Namen."
+"Fünftes Kapitel." = "Fünftes Kapitel. Ein trauriges Haus, aber der See hat einen Namen."
+"Sechstes Kapitel." = "Sechstes Kapitel. Ricos Mutter."
+"Siebentes Kapitel." = "Siebentes Kapitel. Ein kostbares Vermächtnis und ein kostbares Vaterunser."
+"Achtes Kapitel." = "Achtes Kapitel. Am Silser See."
+"Neuntes Kapitel." = "Neuntes Kapitel. Ein rätselhaftes Ereignis."
+"Zehntes Kapitel." = "Zehntes Kapitel. Ein wenig Licht."
+"Elftes Kapitel." = "Elftes Kapitel. Eine lange Reise."
+"Zwölftes Kapitel." = "Zwölftes Kapitel. Es geht noch weiter."
+
+["adler-elohim"]
+# de.wikisource (Hellerauer Verlag 1914, 4 prózy podle INHALT: Elohim, Der Berg des U-Tao-Tse, Das unechte Buch der
+# Johanniden, Der Tor Platon). Zdroj je 1 kapitola (+ „Anmerkungen (Wikisource)“, kterou už odstranily patičky):
+# na začátku obsah, ruční poznámka Wikisource „(Anm. WS Handschriftlich): Erstausgabe…“ a titulní list
+# (náklad 800 výtisků, Alle Rechte…, HELLERAUER VERLAG) → pryč; text začíná 1. odstavcem prózy Elohim
+# (kapitola si ponechá název „Elohim“).
+zacatek = "Wo die Ölbäume in der Sonne stehn, saß Einer im Mantel"
+# Nadpisy dalších tří próz stojí ve verzálkách přes 2 odstavce („DER BERG DES“ + „U-TAO-TSE“) → vlastní kapitoly.
+smazat_odstavce = ["U-TAO-TSE", "DER JOHANNIDEN", "PLATON"]
+vlozit_nadpis = [["DER BERG DES", "Der Berg des U-Tao-Tse"], ["DAS UNECHTE BUCH", "Das unechte Buch der Johanniden"], ["DER TOR", "Der Tor Platon"]]

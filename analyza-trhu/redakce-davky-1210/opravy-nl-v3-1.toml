@@ -1,0 +1,90 @@
+# Návrhy oprav zdrojů nl, dávka nl-v3-1 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/nl/opravy.toml (čte opravy_zdroju.py).
+# Pozor: nahradit_vzor slučuje bílé znaky ve všech odstavcích (rozbil by verše), proto se zde používá jen přesné „nahradit“.
+
+["kartini-door-duisternis-tot-licht"]
+# kap. 0: tiráž tiskárny (1912) a obsah 3. druku (odkazuje na Register a Lijst van brieven, které v e-knize nebudou);
+# 10 popisků fotografií uprostřed dopisů; na konci REGISTER se stránkami (A. J. H. Engelenberg) a „Brievenindex“ přidaný PG
+smazat_vzor = ["^1912 N\\.V\\. ELECTRISCHE DRUKKERIJ", "^INHOUD\\.$", "^Inleiding\\nVoorwoord bij den tweeden druk",
+  "^Bamboebosch met karbouwen kraal bij Depok \\(Batavia\\)\\.$", "^Strand te Japara \"Klein-Scheveningen\"\\.$",
+  "^Riviergezicht \\(Tjiliwong\\) Depok\\.$", "^Kanarie-laan te Japara\\.$", "^Desa Tjipoetri bij Patjet\\. \\(Preanger-Regentschappen\\)\\.$",
+  "^Regentswoning te Rembang\\.$", "^Haven en visschersdorp te Japara\\.$", "^Regentswoning te Japara met een der paseban's\\.$",
+  "^Op den grooten weg tusschen Depok en Buitenzorg\\.$", "^Tjikeumeuh bij den Cultuurtuin \\(Buitenzorg\\)\\.$",
+  "^REGISTER$", "^\\(ALPHABETISCH INGERICHT\\)\\.", "^Brievenindex$", "^INLEIDING\\.\\nVOORWOORD BIJ DEN TWEEDEN DRUK\\."]
+# kap. „VOORWOORD BIJ DEN DERDEN DRUK.“ (124 000 slov) obsahuje všechny dopisy → rozdělit podle roků jako v obsahu originálu
+# („Brieven van 1899“ … „Brieven van 1904“); značka §§BRIEVEN§§ se vloží před první dopis roku a vlozit_nadpis ji odstraní.
+# Zbytky PG značek zarovnání „/$“ a „$/“ v podpisu předposledního dopisu pryč.
+nahradit = [["JAPARA, 25 Mei 1899. (I.)", "§§BRIEVEN§§ JAPARA, 25 Mei 1899. (I.)"], ["12 Januari 1900. (I.)", "§§BRIEVEN§§ 12 Januari 1900. (I.)"],
+  ["9 Januari 1901. (I.)", "§§BRIEVEN§§ 9 Januari 1901. (I.)"], ["3 Januari 1902. (VIII.)", "§§BRIEVEN§§ 3 Januari 1902. (VIII.)"],
+  ["3 Januari 1903. (VII.)", "§§BRIEVEN§§ 3 Januari 1903. (VII.)"], ["Rembang, 6 Maart 1904. (VIII.)", "§§BRIEVEN§§ Rembang, 6 Maart 1904. (VIII.)"],
+  [" /$ ", " "], ["KARTINI. $/", "KARTINI."]]
+vlozit_nadpis = [["§§BRIEVEN§§ ", "BRIEVEN VAN 1899."], ["§§BRIEVEN§§ ", "BRIEVEN VAN 1900."], ["§§BRIEVEN§§ ", "BRIEVEN VAN 1901."],
+  ["§§BRIEVEN§§ ", "BRIEVEN VAN 1902."], ["§§BRIEVEN§§ ", "BRIEVEN VAN 1903."], ["§§BRIEVEN§§ ", "BRIEVEN VAN 1904."]]
+
+["kartini-door-duisternis-tot-licht".nazvy]
+"RADEN ADJENG KARTINI." = "MOTTO EN GEADRESSEERDEN"  # kap. 0 = motto „Door nacht tot licht“ + klíč římských čísel adresátů
+
+["kruseman-een-huwelijk-in-indie"]
+# kap. 0: titulní list (název 2×, „DOOR MINA KRUSEMAN“, nakladatel 1873, tiskař); motto a předmluva „New-York 1871–1872“ zůstávají
+smazat_vzor = ["^EEN HUWELIJK IN INDIË$", "^DOOR\\s+MINA KRUSEMAN", "^’S GRAVENHAGE\\s+MARTINUS NIJHOFF", "^Gedrukt bij C\\. A\\. VAN REYN"]
+vyhodit_kapitoly = "^Afkortingen$"  # seznam zkratek PG
+nahradit = [[" ↑", ""], ["ĳ", "ij"]]  # zpětné odkazy PG za poznámkami (43×); ligatura ĳ (55×) → ij jako ve zbytku textu
+
+["kruseman-een-huwelijk-in-indie".nazvy]  # zdvojené názvy „DEEL – hoofdstuk“ a název motta místo názvu dílu
+"Een huwelijk in Indië" = "VOORWOORD"
+"EERSTE DEEL – HOE ZIJ WAS – La femme au XIXe siècle." = "EERSTE DEEL – HOE ZIJ WAS"
+"EERSTE DEEL – HOE ZIJ WAS – EERSTE HOOFDSTUK – HOE LINA OPGEVOED WERD" = "EERSTE HOOFDSTUK – HOE LINA OPGEVOED WERD"
+"TWEEDE DEEL – HOE ZIJ WERD – ZESTIENDE HOOFDSTUK – TE HUIS" = "ZESTIENDE HOOFDSTUK – TE HUIS"
+"DERDE DEEL – HOE ZIJ HAD KUNNEN ZIJN – ZESENDERTIGSTE HOOFDSTUK – SPERANZA" = "ZESENDERTIGSTE HOOFDSTUK – SPERANZA"
+
+["donk-hilda-van-suylenburg"]
+# celý román (145 000 slov) je jedna kapitola: PG má 57 kapitol bez nadpisů (div1 chapter), stahovač je slil →
+# rozdělit na I.–LVII. podle začátků kapitol z PG HTML (každý úryvek je ve zdroji právě jednou, na začátku odstavce)
+smazat_vzor = ["^HILDA\\s+VAN\\s+SUYLENBURG$", "^DOOR C\\. GOEKOOP-DE JONG VAN BEEK EN DONK\\.$", "^3e DRUK\\.\\s+AMSTERDAM"]  # titulní list 3. druku 1898
+vyhodit_kapitoly = "^Uittreksels van Besprekingen\\.$|^Afkortingen$"  # reklama nakladatele s úryvky recenzí a cenou; zkratky PG
+nahradit = [[" ↑", ""], ["De eerste avond was goed afgeloopen. Hil", "§§HOOFDSTUK§§ De eerste avond was goed afgeloopen. Hil"], ["De eerste weken van Hilda’s zijn in den ", "§§HOOFDSTUK§§ De eerste weken van Hilda’s zijn in den "], ["„Kom meisjes,” riep mevrouw van Starren,", "§§HOOFDSTUK§§ „Kom meisjes,” riep mevrouw van Starren,"], ["Den volgenden morgen, toen Hilda ontwaak", "§§HOOFDSTUK§§ Den volgenden morgen, toen Hilda ontwaak"], ["Het rijtuig kon Hilda niet krijgen dien ", "§§HOOFDSTUK§§ Het rijtuig kon Hilda niet krijgen dien "], ["„Ziezoo, dàt is tenminste een rust, de n", "§§HOOFDSTUK§§ „Ziezoo, dàt is tenminste een rust, de n"], ["Bernard Cranz was in de opera de familie", "§§HOOFDSTUK§§ Bernard Cranz was in de opera de familie"], ["„U komt nog al veel bij Ottilie?” vroeg ", "§§HOOFDSTUK§§ „U komt nog al veel bij Ottilie?” vroeg "], ["Hilda had stil naar haar kamertje willen", "§§HOOFDSTUK§§ Hilda had stil naar haar kamertje willen"], ["Na Hilda en Gladys’ vertrek had Ottilie ", "§§HOOFDSTUK§§ Na Hilda en Gladys’ vertrek had Ottilie "], ["Op het diner bij de van Praegen had Hild", "§§HOOFDSTUK§§ Op het diner bij de van Praegen had Hild"], ["Sedert Edwards thuiskomst was er in huis", "§§HOOFDSTUK§§ Sedert Edwards thuiskomst was er in huis"], ["Dokter van Oven’s coupétje had lang staa", "§§HOOFDSTUK§§ Dokter van Oven’s coupétje had lang staa"], ["Druk was het dien morgen geweest voor Co", "§§HOOFDSTUK§§ Druk was het dien morgen geweest voor Co"], ["Corona stond voor het open venster van h", "§§HOOFDSTUK§§ Corona stond voor het open venster van h"], ["Niet minder bewogen dan Corona een half ", "§§HOOFDSTUK§§ Niet minder bewogen dan Corona een half "], ["„Het rijtuig is vóór, mevrouw.”", "§§HOOFDSTUK§§ „Het rijtuig is vóór, mevrouw.”"], ["Hilda en Marguérite waren weg gegaan, en", "§§HOOFDSTUK§§ Hilda en Marguérite waren weg gegaan, en"], ["Den volgenden morgen al vroeg stond Marg", "§§HOOFDSTUK§§ Den volgenden morgen al vroeg stond Marg"], ["Ottilie van Heemeren lag uitgestrekt op ", "§§HOOFDSTUK§§ Ottilie van Heemeren lag uitgestrekt op "], ["„Wel, waar gaat dat al zoo vroeg naar to", "§§HOOFDSTUK§§ „Wel, waar gaat dat al zoo vroeg naar to"], ["„Mevrouw is boven op de bibliotheek,” ze", "§§HOOFDSTUK§§ „Mevrouw is boven op de bibliotheek,” ze"], ["Toen Hilda de kamer was uitgeslopen, ble", "§§HOOFDSTUK§§ Toen Hilda de kamer was uitgeslopen, ble"], ["Maar de jong moedige stemming van dit ru", "§§HOOFDSTUK§§ Maar de jong moedige stemming van dit ru"], ["Met ’n bons trok Bernard Cranz de voorde", "§§HOOFDSTUK§§ Met ’n bons trok Bernard Cranz de voorde"], ["Hilda was dien dag dadelijk na het eten ", "§§HOOFDSTUK§§ Hilda was dien dag dadelijk na het eten "], ["Corona zat voor haar eenvoudigen lunch e", "§§HOOFDSTUK§§ Corona zat voor haar eenvoudigen lunch e"], ["Hilda stond lusteloos droomend voor het ", "§§HOOFDSTUK§§ Hilda stond lusteloos droomend voor het "], ["Hilda was te kort geleden haar eigen wor", "§§HOOFDSTUK§§ Hilda was te kort geleden haar eigen wor"], ["Corona stapte haastig in haar coupétje, ", "§§HOOFDSTUK§§ Corona stapte haastig in haar coupétje, "], ["„Ben je klaar om de reis te aanvaarden, ", "§§HOOFDSTUK§§ „Ben je klaar om de reis te aanvaarden, "], ["Corona had Jaapje en Liesbeth nog onderz", "§§HOOFDSTUK§§ Corona had Jaapje en Liesbeth nog onderz"], ["„Nu nog ons laatste bezoek, heb je er mo", "§§HOOFDSTUK§§ „Nu nog ons laatste bezoek, heb je er mo"], ["Worstelend om haar tranen te bedwingen w", "§§HOOFDSTUK§§ Worstelend om haar tranen te bedwingen w"], ["Zwijgend waren Hilda en Corona toen naar", "§§HOOFDSTUK§§ Zwijgend waren Hilda en Corona toen naar"], ["In de wijde stilte van den nacht stond H", "§§HOOFDSTUK§§ In de wijde stilte van den nacht stond H"], ["Isabelle Pankaert, met gloeiende wangen,", "§§HOOFDSTUK§§ Isabelle Pankaert, met gloeiende wangen,"], ["Isabelle kwam hollend de trappen van Mar", "§§HOOFDSTUK§§ Isabelle kwam hollend de trappen van Mar"], ["Charly was gekomen, vlak voor het eten e", "§§HOOFDSTUK§§ Charly was gekomen, vlak voor het eten e"], ["Gladys van Praege lichtte even den krist", "§§HOOFDSTUK§§ Gladys van Praege lichtte even den krist"], ["Gladys’ gasten waren weggegaan, de avond", "§§HOOFDSTUK§§ Gladys’ gasten waren weggegaan, de avond"], ["Hilda slenterde langzaam de trappen af, ", "§§HOOFDSTUK§§ Hilda slenterde langzaam de trappen af, "], ["Hilda had onmiddellijk na het gesprek me", "§§HOOFDSTUK§§ Hilda had onmiddellijk na het gesprek me"], ["Corry’s engagement met von Görtzen was t", "§§HOOFDSTUK§§ Corry’s engagement met von Görtzen was t"], ["Valérie Vermaezen’s bruiloftsfeesten war", "§§HOOFDSTUK§§ Valérie Vermaezen’s bruiloftsfeesten war"], ["Maarten stond beneden aan het hooge terr", "§§HOOFDSTUK§§ Maarten stond beneden aan het hooge terr"], ["Hilda was den volgenden morgen vroeg uit", "§§HOOFDSTUK§§ Hilda was den volgenden morgen vroeg uit"], ["Hilda dwaalde lusteloos door het leege h", "§§HOOFDSTUK§§ Hilda dwaalde lusteloos door het leege h"], ["Alles was nog donker en stil in huis, to", "§§HOOFDSTUK§§ Alles was nog donker en stil in huis, to"], ["Gladys lag stil achterover op haar rustb", "§§HOOFDSTUK§§ Gladys lag stil achterover op haar rustb"], ["In de Oude Molstraat, in zijn armoedige ", "§§HOOFDSTUK§§ In de Oude Molstraat, in zijn armoedige "], ["Marguérite van Arkel en kleine Rosa van ", "§§HOOFDSTUK§§ Marguérite van Arkel en kleine Rosa van "], ["Maar Corona zat stil voor haar bureau op", "§§HOOFDSTUK§§ Maar Corona zat stil voor haar bureau op"], ["In de ijvervolle eentonigheid van hard w", "§§HOOFDSTUK§§ In de ijvervolle eentonigheid van hard w"], ["Hilda keerde in de veranda terug, een kl", "§§HOOFDSTUK§§ Hilda keerde in de veranda terug, een kl"], ["Hilda stond midden in haar gezellige, me", "§§HOOFDSTUK§§ Hilda stond midden in haar gezellige, me"]]
+vlozit_nadpis = [["§§HOOFDSTUK§§ ", "II."], ["§§HOOFDSTUK§§ ", "III."], ["§§HOOFDSTUK§§ ", "IV."], ["§§HOOFDSTUK§§ ", "V."], ["§§HOOFDSTUK§§ ", "VI."], ["§§HOOFDSTUK§§ ", "VII."], ["§§HOOFDSTUK§§ ", "VIII."], ["§§HOOFDSTUK§§ ", "IX."], ["§§HOOFDSTUK§§ ", "X."], ["§§HOOFDSTUK§§ ", "XI."], ["§§HOOFDSTUK§§ ", "XII."], ["§§HOOFDSTUK§§ ", "XIII."], ["§§HOOFDSTUK§§ ", "XIV."], ["§§HOOFDSTUK§§ ", "XV."], ["§§HOOFDSTUK§§ ", "XVI."], ["§§HOOFDSTUK§§ ", "XVII."], ["§§HOOFDSTUK§§ ", "XVIII."], ["§§HOOFDSTUK§§ ", "XIX."], ["§§HOOFDSTUK§§ ", "XX."], ["§§HOOFDSTUK§§ ", "XXI."], ["§§HOOFDSTUK§§ ", "XXII."], ["§§HOOFDSTUK§§ ", "XXIII."], ["§§HOOFDSTUK§§ ", "XXIV."], ["§§HOOFDSTUK§§ ", "XXV."], ["§§HOOFDSTUK§§ ", "XXVI."], ["§§HOOFDSTUK§§ ", "XXVII."], ["§§HOOFDSTUK§§ ", "XXVIII."], ["§§HOOFDSTUK§§ ", "XXIX."], ["§§HOOFDSTUK§§ ", "XXX."], ["§§HOOFDSTUK§§ ", "XXXI."], ["§§HOOFDSTUK§§ ", "XXXII."], ["§§HOOFDSTUK§§ ", "XXXIII."], ["§§HOOFDSTUK§§ ", "XXXIV."], ["§§HOOFDSTUK§§ ", "XXXV."], ["§§HOOFDSTUK§§ ", "XXXVI."], ["§§HOOFDSTUK§§ ", "XXXVII."], ["§§HOOFDSTUK§§ ", "XXXVIII."], ["§§HOOFDSTUK§§ ", "XXXIX."], ["§§HOOFDSTUK§§ ", "XL."], ["§§HOOFDSTUK§§ ", "XLI."], ["§§HOOFDSTUK§§ ", "XLII."], ["§§HOOFDSTUK§§ ", "XLIII."], ["§§HOOFDSTUK§§ ", "XLIV."], ["§§HOOFDSTUK§§ ", "XLV."], ["§§HOOFDSTUK§§ ", "XLVI."], ["§§HOOFDSTUK§§ ", "XLVII."], ["§§HOOFDSTUK§§ ", "XLVIII."], ["§§HOOFDSTUK§§ ", "XLIX."], ["§§HOOFDSTUK§§ ", "L."], ["§§HOOFDSTUK§§ ", "LI."], ["§§HOOFDSTUK§§ ", "LII."], ["§§HOOFDSTUK§§ ", "LIII."], ["§§HOOFDSTUK§§ ", "LIV."], ["§§HOOFDSTUK§§ ", "LV."], ["§§HOOFDSTUK§§ ", "LVI."], ["§§HOOFDSTUK§§ ", "LVII."]]
+
+["donk-hilda-van-suylenburg".nazvy]
+"Hilda van Suylenburg" = "I."
+
+["perelaer-baboe-dalima"]
+vyhodit_kapitoly = "^Afkortingen$"  # seznam zkratek PG
+nahradit = [[" ↑", ""], ["ĳ", "ij"]]  # zpětné odkazy PG za autorovými poznámkami (296×), ligatura ĳ (3×)
+
+["perelaer-baboe-dalima".nazvy]
+"VOORWOORD – VOOR DEN DERDEN DRUK." = "VOORWOORD VOOR DEN DERDEN DRUK."  # sjednocení s předmluvami k 1. a 2. vydání
+
+["junghuhn-licht-en-schaduwbeelden-uit-de-binnenlanden-van-java"]
+# POZOR: zdroj je jen 1. díl (Nr. 1–3, Hazenberg 1854), končí „(Vervolg hierna.)“ – aparát nenapsán, viz zpráva.
+# Opravy pro případ, že se vydá jako „Eerste deel“:
+vyhodit_kapitoly = "^Zinstoorende Drukfouten"  # tabulka tiskových chyb (stránky/řádky)
+nahradit = [[" ↑", ""], ["ĳ", "ij"]]  # zpětné odkazy PG (55×), ligatura ĳ (310×)
+
+["junghuhn-licht-en-schaduwbeelden-uit-de-binnenlanden-van-java".nazvy]  # holá čísla 25 „hoofdstellingen“ Dagova evangelia
+"I. Het Evangelie van Nacht. – GETROKKEN UIT HET „Vraagboekje tot Onderwijzing in de Christelijke leer.”" = "I. Het Evangelie van Nacht"
+"II. Het Evangelie van Dag. – KORTE ONTWIKKELING DER NATUURLIJKE GODSDIENST EN ZEDELEER. OF GELOOFSBELIJDENIS van den Regtzinnig Geloovigen Mensch." = "II. Het Evangelie van Dag"
+"1." = "Hoofdstelling 1."
+"2." = "Hoofdstelling 2."
+"3." = "Hoofdstelling 3."
+"4." = "Hoofdstelling 4."
+"5." = "Hoofdstelling 5."
+"6." = "Hoofdstelling 6."
+"7." = "Hoofdstelling 7."
+"8." = "Hoofdstelling 8."
+"9." = "Hoofdstelling 9."
+"10." = "Hoofdstelling 10."
+"11." = "Hoofdstelling 11."
+"12." = "Hoofdstelling 12."
+"13." = "Hoofdstelling 13."
+"14." = "Hoofdstelling 14."
+"15." = "Hoofdstelling 15."
+"16." = "Hoofdstelling 16."
+"17." = "Hoofdstelling 17."
+"18." = "Hoofdstelling 18."
+"19." = "Hoofdstelling 19."
+"20." = "Hoofdstelling 20."
+"21." = "Hoofdstelling 21."
+"22." = "Hoofdstelling 22."
+"23." = "Hoofdstelling 23."
+"24." = "Hoofdstelling 24."
+"25." = "Hoofdstelling 25."

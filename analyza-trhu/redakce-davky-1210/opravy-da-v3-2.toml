@@ -1,0 +1,146 @@
+# Návrhy oprav zdrojů da, dávka da-v3-2 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/da/opravy.toml (čte opravy_zdroju.py).
+# Všechny vzory ověřeny simulací main() z opravy_zdroju.py nad data/cache/zdroje-surove/<slug>.json (každý najde přesně, co má).
+# Pozn.: nahradit_vzor se zde nepoužívá (slučuje bílé znaky ve všech odstavcích a rozbil by verše), jen přesné „nahradit“.
+# „nazvy“ je v opravy_zdroju.py slovník (opr["nazvy"].items()), proto podtabulka [".nazvy"] jako u nl.
+
+["schandorph-det-gamle-apothek"]
+# Zdroj úplný (33 kapitol podle obsahu 1. vyd., Reitzel 1885, konec „Hun skal ville!“), bez reklam a poznámek Wikisource.
+# 1) Názvy kapitol jsou podstránky Wikisource („Det gamle Apothek/1“) → římská čísla jako v originále (I–XXXIII).
+# 2) Tři autorovy poznámky pod čarou ztratily na da.wikisource značku v textu a stojí jako odstavec „↑ …“ na konci kap.
+#    XXII (překlad Swinburnova verše z „Songs before Sunrise“), XXIII (překlad Désaugiersova verše) a XXIV (glosa
+#    nářečního „oleant“ v replice Kristena Povlsena). Šipka pryč, poznámka dostane návěští, k čemu patří.
+nahradit = [
+  ["↑ Fordi Du er grum, og Menneskene ere barmhjertige, fordi vore Hænder slide, og din Haand splitter, se, derfor vil vi med brudte Hjerter og skjælvende Knæ, med døgnblomstrende Læber og op- og nedgaaende Aandedræt, ja derfor ville vi dog i hvert Fald vidne om Dig, for vi dø, at disse Ting ikke ere anderledes, men saaledes, at hvert Menneske sukker i sit Hjerte og siger, at alle Mennesker som jeg, alle er vi imod Dig. Du højeste Gud!", "Anm. til Swinburnes vers: Fordi Du er grum, og Menneskene ere barmhjertige, fordi vore Hænder slide, og din Haand splitter, se, derfor vil vi med brudte Hjerter og skjælvende Knæ, med døgnblomstrende Læber og op- og nedgaaende Aandedræt, ja derfor ville vi dog i hvert Fald vidne om Dig, for vi dø, at disse Ting ikke ere anderledes, men saaledes, at hvert Menneske sukker i sit Hjerte og siger, at alle Mennesker som jeg, alle er vi imod Dig. Du højeste Gud!"],
+  ["↑ Hans, Vandbærer i Courtille, druknede sig en Aften af Sorg; en anden Hans, en ung rask Fyr, faldt om døddrukken en Morgen, og paa deres sidste Hvilested siger man, blev udhuggen følgende Indskrift: Himlen skabte Vandet for Hans, som græder, og Vinen for Hans, som lér (Dèsaugiers).", "Anm. til Désaugiers' vers: Hans, Vandbærer i Courtille, druknede sig en Aften af Sorg; en anden Hans, en ung rask Fyr, faldt om døddrukken en Morgen, og paa deres sidste Hvilested siger man, blev udhuggen følgende Indskrift: Himlen skabte Vandet for Hans, som græder, og Vinen for Hans, som lér (Dèsaugiers)."],
+  ["↑ Sjællandsk: fortrolig.", "Anm.: oleant, sjællandsk: fortrolig."],
+]
+
+["schandorph-det-gamle-apothek".nazvy]
+"Det gamle Apothek/1" = "I"
+"Det gamle Apothek/2" = "II"
+"Det gamle Apothek/3" = "III"
+"Det gamle Apothek/4" = "IV"
+"Det gamle Apothek/5" = "V"
+"Det gamle Apothek/6" = "VI"
+"Det gamle Apothek/7" = "VII"
+"Det gamle Apothek/8" = "VIII"
+"Det gamle Apothek/9" = "IX"
+"Det gamle Apothek/10" = "X"
+"Det gamle Apothek/11" = "XI"
+"Det gamle Apothek/12" = "XII"
+"Det gamle Apothek/13" = "XIII"
+"Det gamle Apothek/14" = "XIV"
+"Det gamle Apothek/15" = "XV"
+"Det gamle Apothek/16" = "XVI"
+"Det gamle Apothek/17" = "XVII"
+"Det gamle Apothek/18" = "XVIII"
+"Det gamle Apothek/19" = "XIX"
+"Det gamle Apothek/20" = "XX"
+"Det gamle Apothek/21" = "XXI"
+"Det gamle Apothek/22" = "XXII"
+"Det gamle Apothek/23" = "XXIII"
+"Det gamle Apothek/24" = "XXIV"
+"Det gamle Apothek/25" = "XXV"
+"Det gamle Apothek/26" = "XXVI"
+"Det gamle Apothek/27" = "XXVII"
+"Det gamle Apothek/28" = "XXVIII"
+"Det gamle Apothek/29" = "XXIX"
+"Det gamle Apothek/30" = "XXX"
+"Det gamle Apothek/31" = "XXXI"
+"Det gamle Apothek/32" = "XXXII"
+"Det gamle Apothek/33" = "XXXIII"
+
+["kidde-den-anden"]
+# Zdroj úplný (4 díly I–IV jako v 1. vyd., Gyldendal 1909; konec „… din Anden!“). V 1. vyd. je před textem věnování
+# „Til Mindet om Viggo Stuckenberg“ s veršovaným věnováním a motto „Sorg är synd“ (E. G. Geijer) – stažení je nemá;
+# opravy_zdroju.py nemá klíč pro vložení odstavce na začátek knihy, proto jen upozornění (motto zmiňuje úvod aparátu).
+# 1) Názvy dílů jsou podstránky Wikisource („Den Anden/1“) → I–IV.
+# 2) Chyby OCR (j → i, J → j/]) ve zdroji, který jinak píše „Øjne“, „jo“, „Vej“, „rejse“ a velká písmena u substantiv:
+#    „io“ 2×, „jylland“, „Øine/Øinene“ 7×, „feit“, „Veiassistenten“, „reise“, „tyvende Ar“, „jorden/jordens“ 10×, „jord“,
+#    „]ord“, „jagt“.
+nahradit = [
+  [" io boet", " jo boet"],
+  [" io aldrig", " jo aldrig"],
+  ["her i jylland", "her i Jylland"],
+  ["Øine", "Øjne"],
+  ["det var feit?", "det var fejt?"],
+  ["Veiassistenten", "Vejassistenten"],
+  ["uhindret reise bort", "uhindret rejse bort"],
+  ["på tyvende Ar søgte", "på tyvende År søgte"],
+  [" jorden", " Jorden"],
+  ["den løvfyldte jord og", "den løvfyldte Jord og"],
+  ["den løvfyldte ]ord,", "den løvfyldte Jord,"],
+  ["i vild jagt på", "i vild Jagt på"],
+]
+
+["kidde-den-anden".nazvy]
+"Den Anden/1" = "I"
+"Den Anden/2" = "II"
+"Den Anden/3" = "III"
+"Den Anden/4" = "IV"
+
+["nansen-unge-mennesker"]
+# Zdroj úplný (8 povídek podle obsahu 2. otisku 1883, Riemenschneider), bez cizích textů.
+# Jen názvy: předpona podstránky „Unge Mennesker/“ pryč; „En famille“ v uvozovkách jako v obsahu originálu.
+["nansen-unge-mennesker".nazvy]
+"Unge Mennesker/Ansigt til Ansigt" = "Ansigt til Ansigt"
+"Unge Mennesker/Fra et Dødsleje" = "Fra et Dødsleje"
+"Unge Mennesker/Kærlighed" = "Kærlighed"
+"Unge Mennesker/Ægypteres Gæstebud" = "Ægypteres Gæstebud"
+"Unge Mennesker/En famille" = "»En famille«"
+"Unge Mennesker/Kornmod" = "Kornmod"
+"Unge Mennesker/Aftenvisiter" = "Aftenvisiter"
+"Unge Mennesker/Den sidste" = "Den sidste"
+
+["winther-fire-noveller"]
+# Zdroj úplný: 4 novely v pořadí obsahu 1. vyd. (Reitzel 1843): Skriftestolen (s. 1), En Hevn (s. 13), Et Hjertes Gaade
+# (s. 33), En Aftenscene (s. 85); názvy správně, každá má úplný začátek i konec (rozsah odpovídá stranám).
+# Jen ojedinělé chyby OCR: „fagde“, „ForstMesteren“, „anelsesfUlde“, „faa brat“ (= saa), „en, Mand“, „forkasiet“,
+# „Grønsværem“, „Meget rankt“.
+nahradit = [
+  ["fagde Han med en lidenskabelig", "sagde Han med en lidenskabelig"],
+  ["ForstMesteren", "Forstmesteren"],
+  ["anelsesfUlde", "anelsesfulde"],
+  ["Natten falder faa brat paa", "Natten falder saa brat paa"],
+  ["sad en, Mand ved sit Skriverbord", "sad en Mand ved sit Skriverbord"],
+  ["stedse forkasiet dette Middel", "stedse forkastet dette Middel"],
+  ["stikke dem i Grønsværem Ligets", "stikke dem i Grønsværet Ligets"],
+  ["op i et Meget rankt", "op i et meget rankt"],
+]
+
+["machiavelli-fyrsten"]
+# NEPOUŽITELNÉ, opravou nelze napravit (proto žádné klíče): da.wikisource má z vydání Fyrsten (1876, přel. J. C. Barth,
+# Høst & Søn) nepřepsáno 47 stran skenu (djvu/71, 95, 97–98, 115, 117, 136, 138–161 bez 141/156, 163–166, 168, 170–171,
+# 173–174, 176–179, 181–185; odkazy „Side:Fyrsten (1876).djvu/NNN“ zůstaly v textu, stránky na Wikisource neexistují).
+# Mezery jsou už od 3. kapitoly, od konce 15. kapitoly souvislé (kap. 21–26 jen útržky po 200–400 slovech); stahovač navíc zdvojil kapitoly 1–20
+# (útržky „Andet Kapitel.“, „Ottende Kapitel.“ … vedle celých kapitol) a zachoval poznámky přepisovatele
+# („↑ ord??“, „↑ er det ein .? eller trykkfeil“). Chybí i Barthova předmluva, Macaulayho úvod a „Bilag“.
+# Řešení: jiný zdroj (sken djvu z Commons + OCR a korektura), nebo dílo vyřadit. Překlad sám je volný (vyšel 1876).
+
+["geijerstam-fattigfolk"]
+# Zdroj úplný (4 povídky podle obsahu dán. vyd. 1884, Andr. Schou; „Alene i den store By“ I–VI). Překladatel Peter
+# Nansen (1861–1918) – titulní list „Autoriseret Oversættelse ved Peter Nansen“; poznámky „O. A.“ jsou jeho (volné).
+# Ve stažení chybí motto z titulní strany: »Den, som er mæt, forstaar ikke den, som hungrer.« Russisk Ordsprog.
+# (klíč pro vložení na začátek není; motto cituje aparát).
+# 1) Názvy: předpona podstránky „Fattigfolk/“ pryč; zdvojený název 4. povídky.
+# 2) Šest překladatelových poznámek pod čarou ztratilo značku: stojí na konci „Karin“ a VI. jako „↑ …“ + samostatný
+#    odstavec „O. A.“ (3 poznámky ve VI. patří k místům v II. a III.). Šipka pryč, návěští, k čemu poznámka patří,
+#    podpis „O. A.“ (samostatné odstavce) pryč – návěští „Oversætterens Anm.“ ho nahrazuje.
+# 3) Překlepy přepisu: „ocb“ (švédská píseň), „ska]“.
+nahradit = [
+  ["↑ Efter Samraad med Forfatteren hidsættes de karakteristiske Folkeviser uoversatte.", "Oversætterens Anm. til Folkeviserne: Efter Samraad med Forfatteren hidsættes de karakteristiske Folkeviser uoversatte."],
+  ["↑ Denne hidtil utrykte Vise er af Forfatteren gengivet, som han har fundet den i Folkemunde. Melodien dertil er højst simpel, tung og melankolsk.", "Oversætterens Anm. til Visen om Rosendal: Denne hidtil utrykte Vise er af Forfatteren gengivet, som han har fundet den i Folkemunde. Melodien dertil er højst simpel, tung og melankolsk."],
+  ["↑ „Brittsommar“ eller „Brittmesso-sommar“ kaldes i en Del af Sverig de fire Dage, som falder nærmest om den 7de Oktober, hvilken Dag er Sankta Brigittas (ɔ: Brittas) Dag. De plejer at udmærke sig ved sommerligt Vejr, ifølge Folketroen paa Grund af Helgenens Forbønner. Sammenlign det franske été de Saint Martin.", "Oversætterens Anm. til »Brittsommer«: „Brittsommar“ eller „Brittmesso-sommar“ kaldes i en Del af Sverig de fire Dage, som falder nærmest om den 7de Oktober, hvilken Dag er Sankta Brigittas (ɔ: Brittas) Dag. De plejer at udmærke sig ved sommerligt Vejr, ifølge Folketroen paa Grund af Helgenens Forbønner. Sammenlign det franske été de Saint Martin."],
+  ["↑ Bekendt Kafé og Koncertlokale i Stockholm.", "Oversætterens Anm. til »Blanch«: Bekendt Kafé og Koncertlokale i Stockholm."],
+  ["↑ Den medicinske Skole i Stockholm.", "Oversætterens Anm. til »karolinska institutet«: Den medicinske Skole i Stockholm."],
+  ["↑ Koncertlokale i Stockholm.", "Oversætterens Anm. til »Berns Salon«: Koncertlokale i Stockholm."],
+  ["ocb jungfrur", "och jungfrur"],
+  ["„Og nu ska] jeg", "„Og nu skal jeg"],
+]
+smazat_odstavce = ["O. A."]
+
+["geijerstam-fattigfolk".nazvy]
+"Fattigfolk/Mellem Øerne" = "Mellem Øerne"
+"Fattigfolk/Forbrydere" = "Forbrydere"
+"Fattigfolk/Karin" = "Karin"
+"Fattigfolk/Alene i den store By – Alene i den store By. – I." = "Alene i den store By – I."

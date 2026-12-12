@@ -1,0 +1,325 @@
+# Ruční opravy stažených zdrojů DA (opravy_zdroju.py; agent E, 10. 12. 2026). Bez záznamu se u DA odstraňují jen patičky.
+
+[brandes-levned]
+zacatek = "Mit andet længere Ophold i Udlandet havde varet et Aar."
+konec = "alene. -"
+nazvy = {"3. Et Tiaar" = "Italien"}
+vlozit_nadpis = [["HJEMME OG UDE", "Hjemme og ude"], ["HJEMME", "Hjemme"], ["UDE", "Ude"], ["ET ARBEJDSAAR", "Et Arbejdsaar"], ["OMFLAKKENDE LIV", "Omflakkende Liv"], ["INDLEVELSE I BERLIN", "Indlevelse i Berlin"], ["ARBEJDE OG ANERKENDELSE", "Arbejde og Anerkendelse"]]
+
+[bergsoe-flyvefisken-prometheus]
+zacatek = "Skrevet 1869."
+konec = "Din W. S."
+
+[rode-en-mand-gik-ned-fra-jerusalem]
+konec = "Finis."
+
+[wied-centrum]
+nahradit = [["Tatiput", "Tutiput"], ["Sevenbusen", "Sevenhusen"], ["Iøber", "løber"], ["overkonune", "overkomme"], ["Heidernann", "Heidemann"], ["Maskitimester", "Maskinmester"], ["Er de\u009c kommet", "Er der kommet"]]  # \x9c: E 10. 12.
+
+["gyllembourg-en-hverdagshistorie"]
+# titulní list (Miniatur-Biblioteket 1917) a popisky ilustrací vložené do textu pryč
+smazat_odstavce = ["MINIATUR-BIBLIOTEKET", "ENHVERDAGS-HISTORIE", "HAGE & CLAUSENS FORLAG KØBENHAVN", "THOMASINE CHRISTINE\nGYLLEMBOURG-EHRENSVÄRD\nEN HVERDAGSHISTORIE", "KØBENHAVN\nHAGE & CLAUSENS FORLAG\n1917", "Det blev min forønskede Lod at følge Jette", "Jette satte sig til Pianofortet og spillede et Uhyreaf en Sonate", "Han nærmede sig sin Kone", "Hver Dag saa jeg Fruentimmerne arbeide paa detforhadte Udstyr", "Min Troskab mod Jette lignede jeg engang veddenne Hund", "Vore Sjæle og Læber sammensmeltede i et eneste,saligt Kys", "„Gjerne, min Herre!“ svarede jeg hastigt, ventendemig en Udfordring"]
+
+["bang-sommerglaeder"]
+# odstavce rozdělené uprostřed věty (konec bez interpunkce, pokračování malým písmenem / „- “ vsuvkou): druhá část
+# se připojí za první (nahradit) a jako samostatný odstavec smaže (smazat_odstavce); repliky a „- - -“ zůstávají
+nahradit = [
+  ["n en ordentlig Mand, saa blev han der jo ikke", "n en ordentlig Mand, saa blev han der jo ikke - saa det osse kund' vær'."],
+  [" med Benene slængte over hinanden. Fru Brasen", " med Benene slængte over hinanden. Fru Brasen - hun havde engang været stadselig at se, med en Krop, som den skal være og af dem, Mænd hænger deres Øjne ved - nikkede Godmorgen til hver, mens hun gik. Kommis'erne rørte sig ikke. Fru Brasen følte det, som deres Øjne, der fulgte hende, stak i hendes Ryg:"],
+  ["nben, der nogen Tid havde baaret et Sengested", "nben, der nogen Tid havde baaret et Sengested - og hun talte Haandklæderne, der hang paa Søm, to og to langs Væggene, og lignede Viskestykker."],
+  ["isekammeret og vente hver Nat, til de lukkede", "isekammeret og vente hver Nat, til de lukkede - saá ud over al Ting: nu var Papiret gledet ud under det Bordben igen. Hun fik det paa Plads, før hun satte sig et Øjeblik i Sofaen, der var skiddenblaa og skreg mod Tapeterne. Hun var saa træt, og saa fik hun det altid over Lænderne, siden hun havde faaet Aage:"],
+  ["Og Gud véd - hun tænkte pludselig paa Børnene", "Og Gud véd - hun tænkte pludselig paa Børnene - hvordan det gik med Læsningen nu, hun aldrig var over dem. Med Signe gik det jo nok, men Martin, han var jo mer efter Brasen, og han havde 'et ikke til Læsning."],
+  ["Og han ragede - for hundrede Gange - Numret", "Og han ragede - for hundrede Gange - Numret af \"Illustreret Tidende\" frem, hvor en Maler paa Feriebesøg havde tegnet nogle Billeder fra Byen og dens Skov. Brasen sad og saá paa Billederne:"],
+  ["ker, men medens hun dog fæstede sine Øjne paa", "ker, men medens hun dog fæstede sine Øjne paa Hr. Andersen, sagde hun, der altid saá ret ind i dens Ansigt, med hvem hun talte, og ellers ikke skænkede Verden noget af sit Blik:"],
+  ["i i deres hvide Tøj. Ogsaa Doktoren hang ovre", "i i deres hvide Tøj. Ogsaa Doktoren hang ovre sit Vindu."],
+  [".Jens var paa Vejen til Feldhusen. Gartneren,", ".Jens var paa Vejen til Feldhusen. Gartneren, der var søvnig og treven, sagde, hvem der vel skar Roser ved Nattens Tider. Han var ikke vant ved det."],
+  ["so'e>", "so'e"],
+  ["Kassen,,", "Kassen,"],
+  ["Datteren :", "Datteren:"],
+  ["Ord. .", "Ord."],
+]
+smazat_odstavce = ["- saa det osse kund' vær'.", "- hun havde engang været stadselig at se, med en Krop, som den skal være og af dem, Mænd hænger deres Øjne ved - nikkede Godmorgen til hver, mens hun gik. Kommis'erne rørte sig ikke. Fru Brasen følte det, som deres Øjne, der fulgte hende, stak i hendes Ryg:", "- og hun talte Haandklæderne, der hang paa Søm, to og to langs Væggene, og lignede Viskestykker.", "- saá ud over al Ting: nu var Papiret gledet ud under det Bordben igen. Hun fik det paa Plads, før hun satte sig et Øjeblik i Sofaen, der var skiddenblaa og skreg mod Tapeterne. Hun var saa træt, og saa fik hun det altid over Lænderne, siden hun havde faaet Aage:", "- hvordan det gik med Læsningen nu, hun aldrig var over dem. Med Signe gik det jo nok, men Martin, han var jo mer efter Brasen, og han havde 'et ikke til Læsning.", "af \"Illustreret Tidende\" frem, hvor en Maler paa Feriebesøg havde tegnet nogle Billeder fra Byen og dens Skov. Brasen sad og saá paa Billederne:", "Hr. Andersen, sagde hun, der altid saá ret ind i dens Ansigt, med hvem hun talte, og ellers ikke skænkede Verden noget af sit Blik:", "sit Vindu.", "der var søvnig og treven, sagde, hvem der vel skar Roser ved Nattens Tider. Han var ikke vant ved det."]
+
+["kierkegaard-frygt-og-baeven"]
+# titulní list pryč (motto Hamann zůstává v 1. kapitole); Forord, Stemning, Lovtale, části Problemata a Epilog jako kapitoly
+smazat_odstavce = ["Frygt og Bæven", "Dialektisk Lyrik", "af", "JOHANNES DE SILENTIO", "Kjøbenhavn", "Faaes hos C.A. Reitzel", "Trykt i Bianco Lunos Bogtrykkeri", "1843", "Foreløbig Expectoration"]
+nazvy = {"Frygt og Bæven" = "Frygt og Bæven. Dialektisk Lyrik", "Problemata" = "Problemata – Foreløbig Expectoration"}
+nadpis_odstavce = ["Forord", "Stemning", "Lovtale over Abraham", "Problema I Gives der en teleologisk Suspension af det Ethiske?", "Problema II Gives der en absolut Pligt mod Gud?", "Problema III Var det ethisk forsvarligt af Abraham, at han fortiede sit Forehavende for Sara, for Elieser, for Isaak?", "Epilog"]
+
+["kierkegaard-sygdommen-til-doden"]
+# titulní list a obsah pryč (motto zůstává v 1. kapitole); Forord a Indgang jako kapitoly; „A Fortvivlelse er Synden“ do názvu Andet Afsnit
+smazat_odstavce = ["Sygdommen til Døden", "En christelig psychologisk Udvikling", "til Opbyggelse og Opvækkelse", "Af", "ANTI-CLIMACUS", "Udgivet af", "S. Kierkegaard", "Kjøbenhavn 1849", "Paa Universitetsboghandler C. A. Reitzels Forlag", "Trykt hos Kgl. Hofbogtrykker Bianco Luno", "Indhold", "A Fortvivlelse er Synden"]
+nazvy = {"Sygdommen til Døden" = "Sygdommen til Døden. En christelig psychologisk Udvikling til Opbyggelse og Opvækkelse", "Andet Afsnit Fortvivlelse er Synden" = "Andet Afsnit Fortvivlelse er Synden – A Fortvivlelse er Synden"}
+nadpis_odstavce = ["Forord", "Indgang"]
+
+["kierkegaard-begrebet-angest"]
+# titulní list a obsah pryč (motto a věnování P. M. Møllerovi zůstávají v 1. kapitole); Forord, Indledning a Caput I–V jako nadpisy
+# (prázdný Caput se připojí před § 1: „Caput I … – § 1 …“; „Indledning“ z obsahu vytvoří prázdnou kapitolu, která splyne s pravou)
+smazat_odstavce = ["Begrebet Angest", "En simpel psychologisk-paapegende Overveielse", "i Retning af det dogmatiske Problem", "om Arvesynden", "af", "VIGILIUS HAUFNIENSIS", "Kjøbenhavn", "Faaes hos Universitetsboghandler C.A.Reitzel", "Trykt i Bianco Lunos Bogtrykkeri", "1844", "Indhold", "Caput I. Angest som Arvesyndens Forudsætning og som forklarende Arvesynden retrogradt i Retning af dens Oprindelse.", "§ 1. Historiske Antydninger med Hensyn til Begrebet Arvesynd.", "§ 2. Begrebet den første Synd.", "§ 3. Begrebet Uskyldighed.", "§ 4. Begrebet Syndefald.", "§ 5. Begrebet Angest.", "§ 6. Angest som Arvesyndens Forudsætning og som forklarende Arvesynden retrogradt i Retning af dens Oprindelse.", "Caput II. Angest som Arvesynden progressivt.", "§ 1. Objektiv Angest.", "§ 2. Subjektiv Angest.", "Caput III. Angest som den Synds Følge, hvilken er Syndens (Syndsbevidsthedens) Udeblivelse.", "§ 1. Aandløshedens Angest.", "§ 2. Angest dialektisk bestemmet i Retning af Skjebne.", "§ 3. Angest dialektisk i Retning af Skyld.", "Caput IV. Syndens Angest eller Angest som Syndens Følge i den Enkelte.", "§ 1. Angest for det Onde.", "§ 2. Angest for det Gode (det Dæmoniske).", "Caput V. Angest som frelsende ved Troen."]
+nazvy = {"Begrebet Angest" = "Begrebet Angest. En simpel psychologisk-paapegende Overveielse i Retning af det dogmatiske Problem om Arvesynden"}
+nadpis_odstavce = ["Forord", "Indledning", "Caput I Angest, som Arvesyndens Forudsætning og som forklarende Arvesynden retrogradt i Retning af dens Oprindelse", "Caput II Angest som Arvesynden progressivt", "Caput III Angest som den Synds Følge, hvilken er Syndsbevidsthedens Udeblivelse", "Caput IV Syndens Angest eller Angest som Syndens Følge i den Enkelte", "Caput V Angest som frelsende ved Troen"]
+
+["kierkegaard-gjentagelsen"]
+# titulní list pryč; nadpis 2. dílu „Gjentagelsen“ jako kapitola, 1. díl pod podtitulem z titulního listu
+# (oslovení „Til Velbyrdige Hr. N. N. denne Bogs virkelige Læser“ na konci kap. „d. 31. Mai.“ patří k závěrečnému dopisu, pořadí odpovídá)
+zacatek = "Paa vilde Træer ere Blomsterne vellugtende"
+nazvy = {"Gjentagelsen" = "Gjentagelsen. Et Forsøg i den experimenterende Psychologi"}
+nadpis_odstavce = ["Gjentagelsen"]
+
+["kierkegaard-forforerens-dagbog"]
+# zopakovaný název díla jako první odstavec (originál kapitoly nemá)
+smazat_odstavce = ["Forførerens Dagbog"]
+
+# agent E, 10. 12. pozdě večer (redakce da-af)
+["blicher-brudstykker-af-en-landsbydegns-dagbog"]
+konec = "(Fundet, gjennemseet og udgivet af S. S. Blicher.)"
+smazat_vzor = ["^Udgivet af Forening for Boghaandværk Kjøbenhavn MDCCCCV\\.$"]
+
+["blicher-brudstykker-af-en-landsbydegns-dagbog".nazvy]
+"Brudstykker af en Landsbydegns Dagbog Af St. St. Blicher" = "Brudstykker af en Landsbydegns Dagbog"
+
+["kidde-helten"]
+nahradit = [["Sctrwarzflugel", "Schwarzflügel"], ["Scfrwarzflugel", "Schwarzflügel"], ["Scfrwarzwald", "Schwarzwald"], ["Scbrwarzflügel", "Schwarzflügel"], ["Honofius'", "Honorius'"], ["b ægge", "bægge"], ["f jærne", "fjærne"], ["Colbj ørnsen", "Colbjørnsen"], ["tyivlløse", "tvivlløse"], ["Åarhundreder", "Aarhundreder"]]
+
+["schandorph-uden-midtpunkt"]
+# nahradit hend es/ha vde/F ølelse: po novém stažení (10. 12.) už v textu nejsou
+
+# ---------- vlna 3, dávka da-v3-2 (subagent E, 11. 12. 2026) ----------
+# Návrhy oprav zdrojů da, dávka da-v3-2 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/da/opravy.toml (čte opravy_zdroju.py).
+# Všechny vzory ověřeny simulací main() z opravy_zdroju.py nad data/cache/zdroje-surove/<slug>.json (každý najde přesně, co má).
+# Pozn.: nahradit_vzor se zde nepoužívá (slučuje bílé znaky ve všech odstavcích a rozbil by verše), jen přesné „nahradit“.
+# „nazvy“ je v opravy_zdroju.py slovník (opr["nazvy"].items()), proto podtabulka [".nazvy"] jako u nl.
+
+["schandorph-det-gamle-apothek"]
+# Zdroj úplný (33 kapitol podle obsahu 1. vyd., Reitzel 1885, konec „Hun skal ville!“), bez reklam a poznámek Wikisource.
+# 1) Názvy kapitol jsou podstránky Wikisource („Det gamle Apothek/1“) → římská čísla jako v originále (I–XXXIII).
+# 2) Tři autorovy poznámky pod čarou ztratily na da.wikisource značku v textu a stojí jako odstavec „↑ …“ na konci kap.
+#    XXII (překlad Swinburnova verše z „Songs before Sunrise“), XXIII (překlad Désaugiersova verše) a XXIV (glosa
+#    nářečního „oleant“ v replice Kristena Povlsena). Šipka pryč, poznámka dostane návěští, k čemu patří.
+nahradit = [
+  ["↑ Fordi Du er grum, og Menneskene ere barmhjertige, fordi vore Hænder slide, og din Haand splitter, se, derfor vil vi med brudte Hjerter og skjælvende Knæ, med døgnblomstrende Læber og op- og nedgaaende Aandedræt, ja derfor ville vi dog i hvert Fald vidne om Dig, for vi dø, at disse Ting ikke ere anderledes, men saaledes, at hvert Menneske sukker i sit Hjerte og siger, at alle Mennesker som jeg, alle er vi imod Dig. Du højeste Gud!", "Anm. til Swinburnes vers: Fordi Du er grum, og Menneskene ere barmhjertige, fordi vore Hænder slide, og din Haand splitter, se, derfor vil vi med brudte Hjerter og skjælvende Knæ, med døgnblomstrende Læber og op- og nedgaaende Aandedræt, ja derfor ville vi dog i hvert Fald vidne om Dig, for vi dø, at disse Ting ikke ere anderledes, men saaledes, at hvert Menneske sukker i sit Hjerte og siger, at alle Mennesker som jeg, alle er vi imod Dig. Du højeste Gud!"],
+  ["↑ Hans, Vandbærer i Courtille, druknede sig en Aften af Sorg; en anden Hans, en ung rask Fyr, faldt om døddrukken en Morgen, og paa deres sidste Hvilested siger man, blev udhuggen følgende Indskrift: Himlen skabte Vandet for Hans, som græder, og Vinen for Hans, som lér (Dèsaugiers).", "Anm. til Désaugiers' vers: Hans, Vandbærer i Courtille, druknede sig en Aften af Sorg; en anden Hans, en ung rask Fyr, faldt om døddrukken en Morgen, og paa deres sidste Hvilested siger man, blev udhuggen følgende Indskrift: Himlen skabte Vandet for Hans, som græder, og Vinen for Hans, som lér (Dèsaugiers)."],
+  ["↑ Sjællandsk: fortrolig.", "Anm.: oleant, sjællandsk: fortrolig."],
+]
+
+["schandorph-det-gamle-apothek".nazvy]
+"Det gamle Apothek/1" = "I"
+"Det gamle Apothek/2" = "II"
+"Det gamle Apothek/3" = "III"
+"Det gamle Apothek/4" = "IV"
+"Det gamle Apothek/5" = "V"
+"Det gamle Apothek/6" = "VI"
+"Det gamle Apothek/7" = "VII"
+"Det gamle Apothek/8" = "VIII"
+"Det gamle Apothek/9" = "IX"
+"Det gamle Apothek/10" = "X"
+"Det gamle Apothek/11" = "XI"
+"Det gamle Apothek/12" = "XII"
+"Det gamle Apothek/13" = "XIII"
+"Det gamle Apothek/14" = "XIV"
+"Det gamle Apothek/15" = "XV"
+"Det gamle Apothek/16" = "XVI"
+"Det gamle Apothek/17" = "XVII"
+"Det gamle Apothek/18" = "XVIII"
+"Det gamle Apothek/19" = "XIX"
+"Det gamle Apothek/20" = "XX"
+"Det gamle Apothek/21" = "XXI"
+"Det gamle Apothek/22" = "XXII"
+"Det gamle Apothek/23" = "XXIII"
+"Det gamle Apothek/24" = "XXIV"
+"Det gamle Apothek/25" = "XXV"
+"Det gamle Apothek/26" = "XXVI"
+"Det gamle Apothek/27" = "XXVII"
+"Det gamle Apothek/28" = "XXVIII"
+"Det gamle Apothek/29" = "XXIX"
+"Det gamle Apothek/30" = "XXX"
+"Det gamle Apothek/31" = "XXXI"
+"Det gamle Apothek/32" = "XXXII"
+"Det gamle Apothek/33" = "XXXIII"
+
+["kidde-den-anden"]
+# Zdroj úplný (4 díly I–IV jako v 1. vyd., Gyldendal 1909; konec „… din Anden!“). V 1. vyd. je před textem věnování
+# „Til Mindet om Viggo Stuckenberg“ s veršovaným věnováním a motto „Sorg är synd“ (E. G. Geijer) – stažení je nemá;
+# opravy_zdroju.py nemá klíč pro vložení odstavce na začátek knihy, proto jen upozornění (motto zmiňuje úvod aparátu).
+# 1) Názvy dílů jsou podstránky Wikisource („Den Anden/1“) → I–IV.
+# 2) Chyby OCR (j → i, J → j/]) ve zdroji, který jinak píše „Øjne“, „jo“, „Vej“, „rejse“ a velká písmena u substantiv:
+#    „io“ 2×, „jylland“, „Øine/Øinene“ 7×, „feit“, „Veiassistenten“, „reise“, „tyvende Ar“, „jorden/jordens“ 10×, „jord“,
+#    „]ord“, „jagt“.
+nahradit = [
+  [" io boet", " jo boet"],
+  [" io aldrig", " jo aldrig"],
+  ["her i jylland", "her i Jylland"],
+  ["Øine", "Øjne"],
+  ["det var feit?", "det var fejt?"],
+  ["Veiassistenten", "Vejassistenten"],
+  ["uhindret reise bort", "uhindret rejse bort"],
+  ["på tyvende Ar søgte", "på tyvende År søgte"],
+  [" jorden", " Jorden"],
+  ["den løvfyldte jord og", "den løvfyldte Jord og"],
+  ["den løvfyldte ]ord,", "den løvfyldte Jord,"],
+  ["i vild jagt på", "i vild Jagt på"],
+]
+
+["kidde-den-anden".nazvy]
+"Den Anden/1" = "I"
+"Den Anden/2" = "II"
+"Den Anden/3" = "III"
+"Den Anden/4" = "IV"
+
+["nansen-unge-mennesker"]
+# Zdroj úplný (8 povídek podle obsahu 2. otisku 1883, Riemenschneider), bez cizích textů.
+# Jen názvy: předpona podstránky „Unge Mennesker/“ pryč; „En famille“ v uvozovkách jako v obsahu originálu.
+["nansen-unge-mennesker".nazvy]
+"Unge Mennesker/Ansigt til Ansigt" = "Ansigt til Ansigt"
+"Unge Mennesker/Fra et Dødsleje" = "Fra et Dødsleje"
+"Unge Mennesker/Kærlighed" = "Kærlighed"
+"Unge Mennesker/Ægypteres Gæstebud" = "Ægypteres Gæstebud"
+"Unge Mennesker/En famille" = "»En famille«"
+"Unge Mennesker/Kornmod" = "Kornmod"
+"Unge Mennesker/Aftenvisiter" = "Aftenvisiter"
+"Unge Mennesker/Den sidste" = "Den sidste"
+
+["winther-fire-noveller"]
+# Zdroj úplný: 4 novely v pořadí obsahu 1. vyd. (Reitzel 1843): Skriftestolen (s. 1), En Hevn (s. 13), Et Hjertes Gaade
+# (s. 33), En Aftenscene (s. 85); názvy správně, každá má úplný začátek i konec (rozsah odpovídá stranám).
+# Jen ojedinělé chyby OCR: „fagde“, „ForstMesteren“, „anelsesfUlde“, „faa brat“ (= saa), „en, Mand“, „forkasiet“,
+# „Grønsværem“, „Meget rankt“.
+nahradit = [
+  ["fagde Han med en lidenskabelig", "sagde Han med en lidenskabelig"],
+  ["ForstMesteren", "Forstmesteren"],
+  ["anelsesfUlde", "anelsesfulde"],
+  ["Natten falder faa brat paa", "Natten falder saa brat paa"],
+  ["sad en, Mand ved sit Skriverbord", "sad en Mand ved sit Skriverbord"],
+  ["stedse forkasiet dette Middel", "stedse forkastet dette Middel"],
+  ["stikke dem i Grønsværem Ligets", "stikke dem i Grønsværet Ligets"],
+  ["op i et Meget rankt", "op i et meget rankt"],
+]
+
+["machiavelli-fyrsten"]
+# NEPOUŽITELNÉ, opravou nelze napravit (proto žádné klíče): da.wikisource má z vydání Fyrsten (1876, přel. J. C. Barth,
+# Høst & Søn) nepřepsáno 47 stran skenu (djvu/71, 95, 97–98, 115, 117, 136, 138–161 bez 141/156, 163–166, 168, 170–171,
+# 173–174, 176–179, 181–185; odkazy „Side:Fyrsten (1876).djvu/NNN“ zůstaly v textu, stránky na Wikisource neexistují).
+# Mezery jsou už od 3. kapitoly, od konce 15. kapitoly souvislé (kap. 21–26 jen útržky po 200–400 slovech); stahovač navíc zdvojil kapitoly 1–20
+# (útržky „Andet Kapitel.“, „Ottende Kapitel.“ … vedle celých kapitol) a zachoval poznámky přepisovatele
+# („↑ ord??“, „↑ er det ein .? eller trykkfeil“). Chybí i Barthova předmluva, Macaulayho úvod a „Bilag“.
+# Řešení: jiný zdroj (sken djvu z Commons + OCR a korektura), nebo dílo vyřadit. Překlad sám je volný (vyšel 1876).
+
+["geijerstam-fattigfolk"]
+# Zdroj úplný (4 povídky podle obsahu dán. vyd. 1884, Andr. Schou; „Alene i den store By“ I–VI). Překladatel Peter
+# Nansen (1861–1918) – titulní list „Autoriseret Oversættelse ved Peter Nansen“; poznámky „O. A.“ jsou jeho (volné).
+# Ve stažení chybí motto z titulní strany: »Den, som er mæt, forstaar ikke den, som hungrer.« Russisk Ordsprog.
+# (klíč pro vložení na začátek není; motto cituje aparát).
+# 1) Názvy: předpona podstránky „Fattigfolk/“ pryč; zdvojený název 4. povídky.
+# 2) Šest překladatelových poznámek pod čarou ztratilo značku: stojí na konci „Karin“ a VI. jako „↑ …“ + samostatný
+#    odstavec „O. A.“ (3 poznámky ve VI. patří k místům v II. a III.). Šipka pryč, návěští, k čemu poznámka patří,
+#    podpis „O. A.“ (samostatné odstavce) pryč – návěští „Oversætterens Anm.“ ho nahrazuje.
+# 3) Překlepy přepisu: „ocb“ (švédská píseň), „ska]“.
+nahradit = [
+  ["↑ Efter Samraad med Forfatteren hidsættes de karakteristiske Folkeviser uoversatte.", "Oversætterens Anm. til Folkeviserne: Efter Samraad med Forfatteren hidsættes de karakteristiske Folkeviser uoversatte."],
+  ["↑ Denne hidtil utrykte Vise er af Forfatteren gengivet, som han har fundet den i Folkemunde. Melodien dertil er højst simpel, tung og melankolsk.", "Oversætterens Anm. til Visen om Rosendal: Denne hidtil utrykte Vise er af Forfatteren gengivet, som han har fundet den i Folkemunde. Melodien dertil er højst simpel, tung og melankolsk."],
+  ["↑ „Brittsommar“ eller „Brittmesso-sommar“ kaldes i en Del af Sverig de fire Dage, som falder nærmest om den 7de Oktober, hvilken Dag er Sankta Brigittas (ɔ: Brittas) Dag. De plejer at udmærke sig ved sommerligt Vejr, ifølge Folketroen paa Grund af Helgenens Forbønner. Sammenlign det franske été de Saint Martin.", "Oversætterens Anm. til »Brittsommer«: „Brittsommar“ eller „Brittmesso-sommar“ kaldes i en Del af Sverig de fire Dage, som falder nærmest om den 7de Oktober, hvilken Dag er Sankta Brigittas (ɔ: Brittas) Dag. De plejer at udmærke sig ved sommerligt Vejr, ifølge Folketroen paa Grund af Helgenens Forbønner. Sammenlign det franske été de Saint Martin."],
+  ["↑ Bekendt Kafé og Koncertlokale i Stockholm.", "Oversætterens Anm. til »Blanch«: Bekendt Kafé og Koncertlokale i Stockholm."],
+  ["↑ Den medicinske Skole i Stockholm.", "Oversætterens Anm. til »karolinska institutet«: Den medicinske Skole i Stockholm."],
+  ["↑ Koncertlokale i Stockholm.", "Oversætterens Anm. til »Berns Salon«: Koncertlokale i Stockholm."],
+  ["ocb jungfrur", "och jungfrur"],
+  ["„Og nu ska] jeg", "„Og nu skal jeg"],
+]
+smazat_odstavce = ["O. A."]
+
+["geijerstam-fattigfolk".nazvy]
+"Fattigfolk/Mellem Øerne" = "Mellem Øerne"
+"Fattigfolk/Forbrydere" = "Forbrydere"
+"Fattigfolk/Karin" = "Karin"
+"Fattigfolk/Alene i den store By – Alene i den store By. – I." = "Alene i den store By – I."
+
+# ---------- vlna 3, dávka da-v3-1 (subagent E, 11. 12. 2026) ----------
+# Návrhy oprav zdrojů da, dávka da-v3-1 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/da/opravy.toml (čte opravy_zdroju.py).
+# Ověřeno simulací: surový zdroj z data/cache/zdroje-surove/ → pryc_cisla_stran + pryc_paticky + cisti_knihu (bez_smeti) → nic navíc.
+# Pozor: nahradit_vzor slučuje bílé znaky ve všech odstavcích (rozbil by verše v Jammers-Minde a u Scharlinga), proto jen přesné „nahradit“.
+# bang-liv-og-dod: bez oprav (3 povídky jako na Wikisource, věnování autora na začátku každé, konec úplný).
+
+["kierkegaard-philosophiske-smuler"]
+# titulní list pryč (otázka z titulního listu a motto „Bedre godt hængt end slet gift. / Shakspeare“ zůstávají v 1. kapitole);
+# Forord, Capitel I–V, Tillæg a Mellemspil jsou ve zdroji jen odstavce uvnitř „Propositio“ a „c) Discipelen“ (17 000 slov:
+# kap. I c) + II + III + Tillæg + IV + začátek Mellemspil) → nadpisy kapitol jako v originále; „Capitel I“ se připojí před „A“
+smazat_odstavce = ["Philosophiske Smuler", "eller", "En Smule Philosophi", "Af", "JOHANNES CLIMACUS", "Udgivet", "af", "S. Kierkegaard", "Kjøbenhavn", "Faaes hos Universitetsboghandler C.A. Reitzel", "Trykt i Bianco Lunos Bogtrykkeri", "1844"]
+nazvy = {"Philosophiske Smuler" = "Philosophiske Smuler eller En Smule Philosophi"}  # jinak by kapitolu s mottem smazalo pravidlo „titulní kapitola (název knihy)“
+nahradit = [["den Senere?a) Han", "den Senere? a) Han"]]  # slepený výčet a) b)
+nadpis_odstavce = ["Forord", "Capitel I Tanke-Projekt", "Capitel II Guden som Lærer og Frelser (Et digterisk Forsøg)", "Capitel III Det absolute Paradox (En metaphysisk Grille)", "Tillæg Forargelsen paa Paradoxet (Et akustisk Bedrag)", "Capitel IV Den samtidige Discipels Forhold", "Mellemspil Er det Forbigangne mere nødvendigt end det Tilkommende? eller: Er det Mulige ved at være blevet virkeligt derved blevet mere nødvendigt end det var?", "Capitel V Discipelen paa anden Haand"]
+
+["kierkegaard-kjerlighedens-gjerninger"]
+# celé dílo ve 2 kapitolách: titulní listy obou Følge + prázdné „Indhold“ pryč; Første Følge (Forord, Bøn, I–V) a Anden Følge
+# (Forord, I–X, Slutning) jako kapitoly. 2. kapitola zdroje „er Kjerlighed Samvittighedens Sag.“ je pokračování věty z III. B
+# („… at, christelig forstaaet, / er Kjerlighed Samvittighedens Sag.“, v SKS centrovaný řádek) → vrátit jako odstavec a sloučit.
+# Nadpis III. A má ve zdroji slepený biblický verš (v originále 2. řádek nadpisu) → verš jako 1. odstavec jako u ostatních úvah.
+smazat_odstavce = ["Kjerlighedens Gjerninger", "Nogle christelige Overveielser", "i Talers Form", "af", "S. KIERKEGAARD", "Kjøbenhavn", "Paa Universitetsboghandler C. A. Reitzels Forlag", "Trykt i Bianco Lunos Bogtrykkeri", "1847", "Indhold"]
+nahradit = [["III. A Rom. XIII, 10. Kjerlighed er Lovens Fylde", "III. A Kjerlighed er Lovens Fylde"]]
+vlozit_odstavce = [["III. A Kjerlighed er Lovens Fylde", ["Rom. XIII, 10. Kjerlighed er Lovens Fylde."]], ["Det er dette vi nu ville betragte, at, christelig forstaaet,", ["er Kjerlighed Samvittighedens Sag."]]]
+sloucit = [1]
+nadpis_odstavce = ["Første Følge", "Forord", "Bøn", "I Kjerlighedens skjulte Liv og dets Kjendelighed paa Frugterne", "II. A Du skal elske", "II. B Du skal elske Næsten", "II. C »Du« skal elske Næsten", "III. A Kjerlighed er Lovens Fylde", "III. B Kjerlighed er Samvittighedens Sag", "IV Vor Pligt at elske de Mennesker, vi see", "V Vor Pligt at blive i Kjerlighedens Gjeld til hverandre", "Anden Følge", "I Kjerlighed opbygger", "II Kjerlighed troer Alt – og bliver dog aldrig bedragen", "III Kjerlighed haaber Alt – og bliver dog aldrig til Skamme", "IV Kjerlighed søger ikke sit Eget", "V Kjerlighed skjuler Syndernes Mangfoldighed", "VI Kjerlighed bliver", "VII Barmhjertighed, en Kjerlighedens Gjerning, selv om den Intet kan give og Intet formaaer at gjøre", "VIII Forsonlighedens Seier i Kjerlighed, som vinder den Overvundne", "IX Den Kjerlighedens Gjerning at erindre en Afdød", "X Den Kjerlighedens Gjerning at anprise Kjerlighed", "Slutning"]
+
+["kierkegaard-indovelse-i-christendom"]
+# souhrnný titulní list a titulní listy Nr. I–III (uprostřed kapitol „Moralen“ a „§ 7“) pryč; z nich názvy oddílů Nr. I–III.
+# Motto „procul o procul / este profani.“ zůstává v kapitole Nr. I.
+smazat_odstavce = ["Indøvelse i Christendom", "Af", "af", "ANTI-CLIMACUS", "Nr. I. II. III.", "Udgivet", "S. Kierkegaard", "Kjøbenhavn", "Forlagt af Universitetsboghandler C. A. Reitzel", "Trykt hos Kgl. Hofbogtrykker Bianco Luno", "1850", "Indhold", "Nr. I", "Nr. II", "Nr. III", "»Kommer hid alle I som arbeide og ere", "besværede, jeg vil give Eder Hvile.«", "Til Opvækkelse og Inderliggjørelse", "»Salig Den, som ikke forarges paa mig.«", "Fra Høiheden vil han drage Alle til sig"]
+nazvy = {"Indøvelse i Christendom" = "Nr. I. »Kommer hid alle I som arbeide og ere besværede, jeg vil give Eder Hvile.« Til Opvækkelse og Inderliggjørelse"}
+# „(efter NT-1819)“ = poznámka editorů SKS (witDetail k emendaci), ne Kierkegaardův text → pryč; mezera před tečkou za veršem 7×
+nahradit = [["naar jeg (efter NT-1819)bliver", "naar jeg bliver"], ["drage Alle til mig .", "drage Alle til mig."]]
+# Nr. III (7 „christelige Udviklinger“, 39 000 slov) je celé v kapitole „Udgiverens Forord“ → kapitoly I–VII
+nadpis_odstavce = ["I [1]", "II", "III", "IV", "V", "VI", "VII"]  # E 11. 12.: „I [1]“ = nadpis s Kierkegaardovou poznámkou (SKS)
+# název oddílu na místě titulního listu; prázdná kapitola se připojí před „Udgiverens Forord“
+vlozit_nadpis = [["En bibelsk Fremstilling og christelig Begrebs-Bestemmelse", "Nr. II. »Salig Den, som ikke forarges paa mig.« En bibelsk Fremstilling og christelig Begrebs-Bestemmelse"], ["Christelige Udviklinger", "Nr. III. Fra Høiheden vil han drage Alle til sig. Christelige Udviklinger"]]
+
+["ulfeldt-jammers-minde"]
+# kap. 0: titulní list vydání 1869, popisek portrétu a německá předmluva hraběte J. Waldsteina (o původu rukopisu, ne součást díla);
+# seznam písařských chyb rukopisu a errata vydání (odkazy na strany) pryč. Úvod S. Birket Smitha († 1919) a jeho poznámky zůstávají.
+vyhodit_kapitoly = "^Indholdsfortegnelse – JAMMERS-MINDE$|^Fortegnelse over Skrivfejl|^Rettelser til nærværende Udgave"
+# popisek ilustrace na konci úvodu; prázdné odstavce U+2063 mezi číslem sloky a slokou (24×)
+smazat_odstavce = ["Det gamle Kjøbenhavns Slot med Blaataarn, set fra Bagsiden.", "⁣"]
+nazvy = {"Indledning." = "Indledning ved Sophus Birket Smith (1869)", "FODNOTER" = "Noter"}
+# marginální letopočty (sidenotes PG) slepené se slovem („Aar1664..“) → v hranatých závorkách
+nahradit = [
+  ["glædeligt Aar1664..", "glædeligt Aar [1664]."], ["Marti Maanet1664. kom", "Marti Maanet [1664] kom"], ["Ded Aar1665. Pintz", "Ded Aar [1665] Pintz"],
+  ["En Dag1666. war", "En Dag [1666] war"], ["berette1666 den 12. April. effter", "berette [1666 den 12. April] effter"],
+  ["att ded1666 den 26. Iuni. war", "att ded [1666 den 26. Iuni] war"], ["Langfredag Middag1667. war", "Langfredag Middag [1667] war"],
+  ["Samme Aar1670. sidst", "Samme Aar [1670] sidst"], ["hand engang1673. min", "hand engang [1673] min"], ["Dette Aar1674. den", "Dette Aar [1674] den"],
+  ["Samme Aar1675. den", "Samme Aar [1675] den"], ["Samme Aar1678., den", "Samme Aar [1678], den"], ["Den 7. April1679. undkom", "Den 7. April [1679] undkom"],
+  ["sidste Dag1681.. Da", "sidste Dag [1681]. Da"], ["den 15. Martii1681. om", "den 15. Martii [1681] om"], ["paa nye1683. en", "paa nye [1683] en"],
+  ["dette Aar1684. war", "dette Aar [1684] war"], ["dette Aar1684. fuldente", "dette Aar [1684] fuldente"], ["men der1685. hun", "men der [1685] hun"],
+  ["den 2. Iuni1685., huorhelst", "den 2. Iuni [1685], huorhelst"], ["Haffde1682. een", "Haffde [1682] een"],
+]
+
+["scharling-ved-nytaarstid-i-noddebo-praestegaard"]
+# zbytky značení oprav přepisovatele PG „{původní}opravené{-}“ (8×) → jen opravený text
+nahradit = [
+  ["det{.}?{-}“", "det?“"], ["Moder{?“}“?{-}“", "Moder“?“"], ["Peter{?“}“?{-}“", "Peter“?“"], ["fortsætter?{„}“{-}", "fortsætter?“"],
+  ["Daler.{„}“{-}", "Daler.“"], ["{tre fire}tre-fire{-}", "tre-fire"], ["Ære{,}.{-}", "Ære."], ["Juris{,}.{-}", "Juris."],
+  # román (80 000 slov) je jedna kapitola; originál je členěn jen hvězdičkami do 17 oddílů → kapitoly I–XVII (značka §§AFSNIT§§)
+  ["Det var dog et ganske mageløst Veir! Himlen", "§§AFSNIT§§ Det var dog et ganske mageløst Veir! Himlen"],
+  ["Jeg gik da over til de andre Dagdrivere, det", "§§AFSNIT§§ Jeg gik da over til de andre Dagdrivere, det"],
+  ["Dæmringstimen var kommen, den stille,", "§§AFSNIT§§ Dæmringstimen var kommen, den stille,"],
+  ["Ved Aftensbordet indtoge vi de samme Pladser", "§§AFSNIT§§ Ved Aftensbordet indtoge vi de samme Pladser"],
+  ["„Befaler Deres Durchlauchtighed et Regnbad", "§§AFSNIT§§ „Befaler Deres Durchlauchtighed et Regnbad"],
+  ["Jeg omtalte før, at jeg ved Synet af den", "§§AFSNIT§§ Jeg omtalte før, at jeg ved Synet af den"],
+  ["Jeg havde ikke sovet ret længe, før jeg", "§§AFSNIT§§ Jeg havde ikke sovet ret længe, før jeg"],
+  ["Muligvis kunde En og Anden forarge sig over", "§§AFSNIT§§ Muligvis kunde En og Anden forarge sig over"],
+  ["Da jeg vaagnede næste Morgen, var min første", "§§AFSNIT§§ Da jeg vaagnede næste Morgen, var min første"],
+  ["Om Eftermiddagen maatte Corpus Juris da", "§§AFSNIT§§ Om Eftermiddagen maatte Corpus Juris da"],
+  ["Da vi kom tilbage og vilde gaae ind i", "§§AFSNIT§§ Da vi kom tilbage og vilde gaae ind i"],
+  ["„Ovre paa Samsø boede engang en vild", "§§AFSNIT§§ „Ovre paa Samsø boede engang en vild"],
+  ["Klokken var vistnok henved To, inden jeg", "§§AFSNIT§§ Klokken var vistnok henved To, inden jeg"],
+  ["Noget efter gik Præsten over paa sit Værelse", "§§AFSNIT§§ Noget efter gik Præsten over paa sit Værelse"],
+  ["— — O Du lede Uhyre, Du sorte Trold, som med", "§§AFSNIT§§ — — O Du lede Uhyre, Du sorte Trold, som med"],
+  ["Og saa har jeg altsaa fortalt om mit første", "§§AFSNIT§§ Og saa har jeg altsaa fortalt om mit første"],
+]
+# hvězdičky mezi oddíly pryč (smazat_vzor běží před nahradit), jen ta mezi Gamleho „ouverturou“ a 1. oddílem se vrací
+smazat_vzor = ["^\\* \\* \\*$"]
+vlozit_odstavce = [["end Ægyptens høieste Pyramide.", ["* * *"]]]
+nazvy = {"Ved Nytaarstid i Nøddebo Præstegaard." = "I", "Fodnoter" = "Noter"}  # „Noter“ = autorovy odkazy na citované básníky [1]–[6]
+vlozit_nadpis = [["§§AFSNIT§§ ", "II"], ["§§AFSNIT§§ ", "III"], ["§§AFSNIT§§ ", "IV"], ["§§AFSNIT§§ ", "V"], ["§§AFSNIT§§ ", "VI"], ["§§AFSNIT§§ ", "VII"],
+  ["§§AFSNIT§§ ", "VIII"], ["§§AFSNIT§§ ", "IX"], ["§§AFSNIT§§ ", "X"], ["§§AFSNIT§§ ", "XI"], ["§§AFSNIT§§ ", "XII"], ["§§AFSNIT§§ ", "XIII"],
+  ["§§AFSNIT§§ ", "XIV"], ["§§AFSNIT§§ ", "XV"], ["§§AFSNIT§§ ", "XVI"], ["§§AFSNIT§§ ", "XVII"]]
+
+["rasmussen-under-nordenvindens-svobe"]
+# názvy obou dílů mají přilepené „INDHOLD“ (obsah PG odstraněn, název zůstal)
+nazvy = {"VESTGRØNLÆNDERE – INDHOLD" = "VESTGRØNLÆNDERE", "ØSTGRØNLÆNDERE – INDHOLD" = "ØSTGRØNLÆNDERE"}

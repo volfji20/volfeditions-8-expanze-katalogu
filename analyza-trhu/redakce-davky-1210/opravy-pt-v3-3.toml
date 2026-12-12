@@ -1,0 +1,314 @@
+# Návrhy oprav zdrojů pt, dávka pt-v3-3 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/pt/opravy.toml (čte opravy_zdroju.py).
+# Pozor: nahradit_vzor slučuje bílé znaky ve všech odstavcích (rozbil by verše), proto se zde používá jen přesné „nahradit“.
+# Ověřeno simulací cisti_knihu + kroků main() nad data/cache/zdroje-surove/<slug>.json (nic neuloženo do zdroje/).
+
+["seabra-paulo"]
+# 1) „Dedicatória“ obsahuje věnování + dva dopisy-předmluvy (Insulano, Desterro 22. 2. 1861; „J.“, Rio 12. 2. 1861, psáno
+#    k 1. vydání 1861, tedy autoři nutně † dávno před 1955) → dopisy jako samostatná kapitola „Prólogo“ (J. sám radí dát
+#    svůj dopis „como prólogo“).
+# 2) Eugeniův vložený „Romance a lápis“ má vlastní číslování: kap. I je schovaná uvnitř XV (odstavec „I“), II–VI stojí
+#    v obsahu mezi XV a XVI jako holé „II“…„VI“ → „Romance a lápis – I“ až „– VI“.
+# 3) Epilog „UM ANO DEPOIS“ je odstavec uprostřed kap. XXII → vlastní kapitola „Um ano depois“.
+# 4) Chyby přepisu (Wikisource).
+# vlozit_nadpis hledaný text z odstavce odstraní → u dopisu a souhrnu kap. I nejdřív značka přes „nahradit“
+# (nahradit běží v cisti_knihu před vlozit_nadpis)
+vlozit_nadpis = [
+  ["§PROLOGO§", "Prólogo"],
+  ["§ROMANCE-I§", "Romance a lápis – I"],
+  ["UM ANO DEPOIS", "Um ano depois"],
+]
+smazat_odstavce = ["I"]  # osiřelé číslo kap. I vloženého románu na konci XV (jediný odstavec „I“ v knize)
+nahradit = [
+  ["Caro Bruno. - Mandas-me perguntar", "§PROLOGO§Caro Bruno. - Mandas-me perguntar"],
+  ["De como o autor e personagem deste livro chegando aos seus 20 anos", "§ROMANCE-I§De como o autor e personagem deste livro chegando aos seus 20 anos"],
+  ["tua amizade não tem poder nossas ocasiões", "tua amizade não tem poder nessas ocasiões"],
+  ["que gênio é urna criação", "que Eugênio é uma criação"],  # dopis J. mluví o postavě Eugênia
+  [" urna ", " uma "],  # OCR rn→m (2× v textu)
+  ["O comendador B... apenas em conhecido de nome", "O comendador B... apenas era conhecido de nome"],
+  ["A moléstia era grave exigiu", "A moléstia era grave e exigiu"],
+  ["O artista tinha passa uma dessas noites", "O artista tinha passado uma dessas noites"],
+  ["em caso do precisão", "em caso de precisão"],
+  ["representava ter 25 a 28 aros de idade", "representava ter 25 a 28 anos de idade"],
+  ["foste ma vez encontrar-me", "foste uma vez encontrar-me"],
+  ["grifava a mulher", "gritava a mulher"],
+  ["o desânimo de e estava possuído", "o desânimo de que estava possuído"],
+  ["fez Eugênio do o que pôde", "fez Eugênio tudo o que pôde"],
+  ["foi-se tomando mais taciturno", "foi-se tornando mais taciturno"],
+  ["Eugênio foi ver em era.", "Eugênio foi ver quem era."],
+  ["Paulo jazia na a cama", "Paulo jazia na cama"],
+  ["das núpcias de minta filha", "das núpcias de minha filha"],
+  ["- tomei lhe. -", "- tornei-lhe. -"],
+  ["como tu me esqueceste hoje.. . e", "como tu me esqueceste hoje... e"],
+  [" ?", "?"],  # mezera před otazníkem/vykřičníkem (13× a 2×)
+  [" !", "!"],
+]
+
+["seabra-paulo".nazvy_poradi]
+"16" = "Romance a lápis – II"
+"17" = "Romance a lápis – III"
+"18" = "Romance a lápis – IV"
+"19" = "Romance a lápis – V"
+"20" = "Romance a lápis – VI"
+
+["bilac-o-esqueleto"]
+# zdroj úplný (14 kapitol, konec „que boa peça vou eu pregar às gerações futuras!“); jen chyby přepisu.
+# Španělské verše d. Biase: OCR h→b („bay“, „ba“, „albaja“, „hemosura“); „Abo! abo!“ nejisté – ponecháno.
+nahradit = [
+  ["quando a gente esta em casa", "quando a gente está em casa"],
+  ["os fregueses continuaram a bebei;", "os fregueses continuaram a beber;"],
+  ["E gritou, com e feito,", "E gritou, com efeito,"],
+  ["de forro escarlate Divisava-se-lhe", "de forro escarlate. Divisava-se-lhe"],
+  ["decisão e afoiteza O espesso", "decisão e afoiteza. O espesso"],
+  ["como uma ameaça de conos de Satanás", "como uma ameaça de cornos de Satanás"],
+  ["uma série de desastres Um naufrágio", "uma série de desastres. Um naufrágio"],
+  ["Shakespeare, Moliêre e Gil Vicente", "Shakespeare, Molière e Gil Vicente"],
+  ["para Falmouth e daí~ara o Brasil", "para Falmouth e daí para o Brasil"],
+  ["haviam de lamber os beiços.. Não!", "haviam de lamber os beiços... Não!"],
+  ["Eabalou de novo, ato do galope,", "E abalou de novo, a todo o galope,"],
+  ["A frente da comitiva, o príncipe", "À frente da comitiva, o príncipe"],
+  ["o Satanás tratou de averiguar ocaso misterioso", "o Satanás tratou de averiguar o caso misterioso"],
+  ["As sete horas da noite, ninguém diria", "Às sete horas da noite, ninguém diria"],
+  ["Leve-te o diabo, traidor !", "Leve-te o diabo, traidor!"],
+  ["No bay como una libación", "No hay como una libación"],
+  ["Dos arcos para su alaja,\nY debajo ba descubierto", "Dos arcos para su alhaja,\nY debajo ha descubierto"],
+  ["Eres duena del lugar", "Eres dueña del lugar"],
+  ["Linda albaja...", "Linda alhaja..."],
+  ["Un rasgo de tu hemosura", "Un rasgo de tu hermosura"],
+  ["boquiabrindo as gerações faturas!", "boquiabrindo as gerações futuras!"],
+]
+
+["coelho-contos-populares-portugueses"]
+# 1) 11 pseudokapitol „Notas do autor“ (Wikisource: autorovy poznámky pod čarou, značky v textu ztracené) → poznámky
+#    „[n] …“ na konec předchozí kapitoly (Prefação, resp. povídky), značky „slovo[n]“ doplněny podle pozic <ref>
+#    v pt.wikisource (render stránek 11. 12. 2026). Autor † 1919 – volné.
+# 2) Zdvojené nadpisy v textu: římské číslo + název verzálkami na začátku každé povídky a „PREFAÇÃO“ → pryč;
+#    názvy kapitol sjednoceny na „I. Historia da carochinha“ (zdroj měl číslo jen u části povídek, Prefação na čísla odkazuje).
+# 3) Wiki-šablona „{{DEFAULTSORT:Menina e o figo, A“ na konci XL → pryč.
+sloucit = [1, 9, 12, 16, 20, 22, 24, 41, 51, 54, 56]
+smazat_vzor = ["^\\{\\{DEFAULTSORT"]
+smazat_odstavce = [
+  "PREFAÇÃO", "I", "HISTORIA DA CAROCHINHA", "A FORMIGA E A NEVE", "O COELHINHO BRANCO", "IV",
+  "A ROMANZEIRA DO MACACO", "V", "O GALLO E O PINTO", "A VELHA E OS LOBOS", "VII", "A RAPOSA E O LOBO",
+  "RAPOSINHA GAITEIRA", "IX", "O COMPADRE LOBO E A COMADRE RAPOSA", "O RABO DO GATO", "O PINTO BORRACHUDO", "XII",
+  "O CUCO E A POPA", "O COELHO E O GATO", "BRANCA-FLOR", "XV", "O CREADO DO ESTRUJEITANTE", "XVI",
+  "A TORRE DE BABYLONIA", "XVII", "A HERANÇA PATERNA", "OS DOIS IRMÃOS", "A AFILHADA DE SANTO ANTONIO", "MAIS VALE QUEM DEUS",
+  "AJUDA QUE QUEM MUITO MADRUGA", "JOÃO PEQUENITO", "O HOMEM DA ESPADA DE VINTE QUINTAES", "COMADRE MORTE", "XXIV", "A CACHEIRINHA",
+  "CARNEIRINHO BRANCO", "O COLHEREIRO", "O CONDE ENCANTADO", "OS MENINOS PERDIDOS", "A BELLA-MENINA", "XXX",
+  "JOÃO MANDRIÃO", "PELLE-DE-CAVALLO", "XXXII", "A SINA", "XXXIII", "HISTORIA DO GRÃO-DE-MILHO",
+  "O PRINCIPE SAPO", "OS SAPATINHOS ENCANTADOS", "A ENGEITADA", "XXXVII", "O HOMEM QUE BUSCA ESTREMECER", "AS TRES LEBRES",
+  "A PELLE DO PIOLHO", "A MENINA E O FIGO", "XLI", "A MACHADINHA", "XLII", "ESVINTOLA",
+  "O CONDE DE PARIS", "XLIV", "O PRINCIPE DAS PALMAS-VERDES", "XLV", "OS FIGOS VERDES", "O RETRATO DA PRINCEZA",
+  "XLVII", "O PREÇO DOS OVOS", "O SENHOR DAS JANELLAS-VERDES", "A BICHA DE SETE CABEÇAS", "O PRINCIPE COM ORELHAS DE BURRO", "PEDRO E PEDRITO",
+  "S. JORGE", "OS SIMPLORIOS", "O PRETO E O PADRE", "O MENINO ASSAFROADO", "O RABIL", "LVII",
+  "PATRANHA", "MARIA SILVA", "O MENINO E A LUA", "LX", "A PRINCEZA ABANDONADA", "AS FILHAS DOS DOIS VALIDOS",
+  "HISTORIA DO COMPADRE POBRE E DO COMPADRE RICO", "OS TRES ESTUDANTES E O SOLDADO", "LXV", "A VELHA FADADA", "O BURRO DO AZEITEIRO", "LXVII",
+  "SCIENCIA, SABEDORIA E CAPACIDADE", "A SENHORA DA GRAÇA", "LXIX", "OS DOIS MENTIROSOS", "LXX", "CONTO DO FUSO",
+  "A BEATA E O SENHOR DOS PASSOS", "O PRETO E A LAMPADA DE SANTO ANTONIO", "A MOURA ENCANTADA", "O OVO PARTIDO", "LXXV", "O SOLDADO QUE FOI AO CEO",]
+nahradit = [
+  # Prefação: 7 poznámek
+  ["Orient u. Occident, I, 719, ss:", "Orient u. Occident, I, 719, ss[1]:"],
+  ["as suas crenças e doutrinas.", "as suas crenças e doutrinas[2]."],
+  ["offerece um grande numero de variantes.", "offerece um grande numero de variantes[3]."],
+  ["publ. por C. Castello Branco, p. 103).", "publ. por C. Castello Branco, p. 103)[4]."],
+  ["as outras são perfeitamente populares.:", "as outras são perfeitamente populares[5]:"],
+  ["redigido em francez por Madame de Beaumont,", "redigido em francez por Madame de Beaumont[6],"],
+  ["n'uma obra pouco accessivel.", "n'uma obra pouco accessivel[7]."],
+  ["↑ Vid. Gaston, Paris Revue critique", "[1] Vid. Gaston Paris, Revue critique"],  # přehozená čárka
+  ["↑ Vid. Patin,", "[2] Vid. Patin,"],
+  ["↑ Vid. Loiseleur Deslongschamps", "[3] Vid. Loiseleur Deslongschamps"],
+  ["↑ Th. Braga citou já esta passagem", "[4] Th. Braga citou já esta passagem"],
+  ["↑ Marcamos com o asterisco", "[5] Marcamos com o asterisco"],
+  ["↑ Contes moraux pour l'instruction", "[6] Contes moraux pour l'instruction"],
+  ["↑ Vid. a nota de W. Gimm", "[7] Vid. a nota de W. Grimm"],  # překlep Gimm
+  # VII. A raposa e o lobo
+  ["emquanto eu escupo em mão.»", "emquanto eu escupo[1] em mão.»"],
+  ["caiu sobre a fraga e arrebentou.", "caiu sobre a fraga e arrebentou.[2]"],
+  ["↑ Corrupção por cuspo.", "[1] Corrupção por cuspo."],
+  ["↑ Quasi todos os episodios", "[2] Quasi todos os episodios"],
+  # IX. O compadre lobo e a comadre raposa
+  ["pernas para que te quero e os outros", "pernas para que te quero[1] e os outros"],
+  ["↑ Modo popular d’exprimir", "[1] Modo popular d’exprimir"],
+  # XII. O cuco e a popa
+  ["outras mulheres para pouparem o que tinham", "outras mulheres para pouparem[1] o que tinham"],
+  ["↑ Popa poupar jogo de palavras.", "[1] Popa, poupar: jogo de palavras."],
+  # XV. O creado do estrujeitante (značka 1 byla u nadpisu, ten je pryč → u prvního výskytu slova)
+  ["O amo d’elle era um estrujeitante;", "O amo d’elle era um estrujeitante[1];"],
+  ["fez-se n’uma maçã e caiu na aba d’uma", "fez-se n’uma maçã e caiu na aba[2] d’uma"],
+  ["↑ Estrujeitante por estrejeitante", "[1] Estrujeitante por estrejeitante"],
+  ["↑ Regaço", "[2] Regaço."],
+  # XVI. A torre de Babylonia
+  ["Quem lá vae, lá fica e lá mora.»", "Quem lá vae, lá fica e lá mora.»[1]"],
+  ["↑ Variante: Quem lá vae", "[1] Variante: Quem lá vae"],
+  # XVII. A herança paterna
+  ["partiu-se para longes terras.", "partiu-se para longes terras.[1]"],
+  ["↑ De longe faz o povo", "[1] De longe faz o povo"],
+  # XXXIII. Historia do grão-de-milho
+  ["carregados de dinheiro e disse-lhes......", "carregados de dinheiro e disse-lhes......[1]"],
+  ["↑ A pessoa a quem devo este conto", "[1] A pessoa a quem devo este conto"],
+  # XLII. Esvintola
+  ["não poude andar e caiu.", "não poude andar e caiu.[1]"],
+  ["↑ Caiu porque lhe embaraçavam", "[1] Caiu porque lhe embaraçavam"],
+  # XLIV. O principe das Palmas-verdes
+  ["eu tinha o meu trienno quasi acabado", "eu tinha o meu trienno[1] quasi acabado"],
+  ["↑ Triennio; o tempo", "[1] Triennio; o tempo"],
+  # XLV. Os figos verdes
+  ["«Levo (com licença) cornos.»", "«Levo (com licença[1]) cornos.»"],
+  ["↑ Este parenthese era dirigido", "[1] Este parenthese era dirigido"],
+]
+
+["coelho-contos-populares-portugueses".nazvy]
+"Historia da carochinha" = "I. Historia da carochinha"
+"A formiga e a neve – II" = "II. A formiga e a neve"
+"O coelhinho branco – III" = "III. O coelhinho branco"
+"A romanzeira do macaco" = "IV. A romanzeira do macaco"
+"O gallo e o pinto" = "V. O gallo e o pinto"
+"A velha e os lobos – VI" = "VI. A velha e os lobos"
+"A raposa e o lobo" = "VII. A raposa e o lobo"
+"Raposinha gaiteira – VIII" = "VIII. Raposinha gaiteira"
+"O compadre lobo e a comadre raposa" = "IX. O compadre lobo e a comadre raposa"
+"O rabo do gato – X" = "X. O rabo do gato"
+"O pinto borrachudo – XI" = "XI. O pinto borrachudo"
+"O cuco e a popa" = "XII. O cuco e a popa"
+"O coelho e o gato – XIII" = "XIII. O coelho e o gato"
+"Branca-flor – XIV" = "XIV. Branca-flor"
+"O creado do estrujeitante" = "XV. O creado do estrujeitante"
+"A torre de Babylonia" = "XVI. A torre de Babylonia"
+"A herança paterna" = "XVII. A herança paterna"
+"Os dois irmãos – XVIII" = "XVIII. Os dois irmãos"
+"A afilhada de Santo Antonio – XIX" = "XIX. A afilhada de Santo Antonio"
+"Mais vale quem Deus ajuda que quem muito madruga – XX" = "XX. Mais vale quem Deus ajuda que quem muito madruga"
+"João Pequenito – XXI" = "XXI. João Pequenito"
+"O homem da espada de vinte quintaes – XXII" = "XXII. O homem da espada de vinte quintaes"
+"Comadre morte – XXIII" = "XXIII. Comadre morte"
+"A cacheirinha" = "XXIV. A cacheirinha"
+"Carneirinho branco – XXV" = "XXV. Carneirinho branco"
+"O colhereiro – XXVI" = "XXVI. O colhereiro"
+"O conde encantado – XXVII" = "XXVII. O conde encantado"
+"Os meninos perdidos – XXVIII" = "XXVIII. Os meninos perdidos"
+"A Bella-menina – XXIX" = "XXIX. A Bella-menina"
+"João Mandrião" = "XXX. João Mandrião"
+"Pelle-de-Cavallo – XXXI" = "XXXI. Pelle-de-Cavallo"
+"A sina" = "XXXII. A sina"
+"Historia do grão-de-milho" = "XXXIII. Historia do grão-de-milho"
+"O principe sapo – XXXIV" = "XXXIV. O principe sapo"
+"Os sapatinhos encantados – XXXV" = "XXXV. Os sapatinhos encantados"
+"A engeitada – XXXVI" = "XXXVI. A engeitada"
+"O homem que busca estremecer" = "XXXVII. O homem que busca estremecer"
+"As tres lebres – XXXVIII" = "XXXVIII. As tres lebres"
+"A pelle do piolho – XXXIX" = "XXXIX. A pelle do piolho"
+"A menina e o figo – XL" = "XL. A menina e o figo"
+"A machadinha" = "XLI. A machadinha"
+"Esvintola" = "XLII. Esvintola"
+"O Conde de Paris – XLIII" = "XLIII. O Conde de Paris"
+"O principe das Palmas-verdes" = "XLIV. O principe das Palmas-verdes"
+"Os figos verdes" = "XLV. Os figos verdes"
+"O retrato da princeza – XLVI" = "XLVI. O retrato da princeza"
+"O preço dos ovos" = "XLVII. O preço dos ovos"
+"O senhor das janellas-verdes – XLVIII" = "XLVIII. O senhor das janellas-verdes"
+"A bicha de sete cabeças – XLIX" = "XLIX. A bicha de sete cabeças"
+"O principe com orelhas de burro – L" = "L. O principe com orelhas de burro"
+"Pedro e Pedrito – LI" = "LI. Pedro e Pedrito"
+"S. Jorge – LII" = "LII. S. Jorge"
+"Os simplorios – LIII" = "LIII. Os simplorios"
+"O preto e o padre – LIV" = "LIV. O preto e o padre"
+"O menino assafroado – LV" = "LV. O menino assafroado"
+"O Rabil – LVI" = "LVI. O Rabil"
+"Patranha" = "LVII. Patranha"
+"Maria Silva – LVIII" = "LVIII. Maria Silva"
+"O menino e a lua – LIX" = "LIX. O menino e a lua"
+"A princeza abandonada" = "LX. A princeza abandonada"
+"As filhas dos dois validos – LXI" = "LXI. As filhas dos dois validos"
+"Historia do compadre pobre e do compadre rico – LXII" = "LXII. Historia do compadre pobre e do compadre rico"
+"Os tres estudantes e o soldado – LXIII" = "LXIII. Os tres estudantes e o soldado"
+"Comêra um bocadinho se tivera limão" = "LXIV. Comêra um bocadinho se tivera limão"
+"A velha fadada" = "LXV. A velha fadada"
+"O burro do azeiteiro – LXVI" = "LXVI. O burro do azeiteiro"
+"Sciencia, sabedoria e capacidade" = "LXVII. Sciencia, sabedoria e capacidade"
+"A Senhora da Graça – LXVIII" = "LXVIII. A Senhora da Graça"
+"Os dois mentirosos" = "LXIX. Os dois mentirosos"
+"Conto do fuso" = "LXX. Conto do fuso"
+"A beata e o Senhor dos Passos – LXXI" = "LXXI. A beata e o Senhor dos Passos"
+"O preto e a lampada de Santo Antonio – LXXII" = "LXXII. O preto e a lampada de Santo Antonio"
+"A moura encantada – LXXIII" = "LXXIII. A moura encantada"
+"O ovo partido – LXXIV" = "LXXIV. O ovo partido"
+"O soldado que foi ao ceo" = "LXXV. O soldado que foi ao ceo"
+
+["filho-recordacoes-gauchas"]
+# zdroj úplný (11 kapitol jako pt.wikisource/paginadogaucho.com.br); chybí jen věnování z titulní strany Wikisource
+# („Dedico este livrinho aos meus patrícios campeiros. O Autor“) – nelze vložit stávajícími klíči, viz zpráva.
+# Chyby přepisu; španělské verše F. Camprodóna (kap. XI) zkomolené.
+nahradit = [
+  ["abatendo e tornandose como pontos", "abatendo e tornando-se como pontos"],
+  ["pequenas estendiamse sobre", "pequenas estendiam-se sobre"],
+  ["Niguém abuse dos outros", "Ninguém abuse dos outros"],
+  ["o mau jogo que se pudese fazer", "o mau jogo que se pudesse fazer"],
+  ["da natural cortesia dos nossos patrlcios", "da natural cortesia dos nossos patrícios"],
+  ["da barraca, apresentandose-lhe uma mulher", "da barraca, apresentando-se-lhe uma mulher"],
+  ["a nossa comitiva encontrou afolia.", "a nossa comitiva encontrou a folia."],
+  ["ele apresenta-se corh as funções", "ele apresenta-se com as funções"],
+  ["Às vezes o andante está moldo de cansaço", "Às vezes o andante está moído de cansaço"],
+  ["vassouras viradas atrás Oe portas", "vassouras viradas atrás de portas"],
+  ["entre os quais erguese um pequeno serro", "entre os quais ergue-se um pequeno serro"],
+  ["à vista o nda das cousas humanas", "à vista o nada das cousas humanas"],
+  ["Campodron, o poeta inspirado, aos descrever", "Camprodon, o poeta inspirado, ao descrever"],
+  ["esm árboles gigantes\nqueparecen arrogantes\nlos ciclos desafiar,", "esos árboles gigantes\nque parecen arrogantes\nlos cielos desafiar,"],
+  ["cuentan tantos afios\ncomo Ia tierra de edad.", "cuentan tantos años\ncomo la tierra de edad."],
+  ["uma moçada linda e -sacudida...", "uma moçada linda e sacudida..."],
+  ["_ Está pronto o churrasco", "- Está pronto o churrasco"],
+  ["colocou-se à frente dos ompanheiros", "colocou-se à frente dos companheiros"],
+  ["O compadre Giloca caiou-se,", "O compadre Giloca calou-se,"],
+  ["com os braços caldos, respondeu", "com os braços caídos, respondeu"],  # OCR í→l
+  ["trazia o laço bem caldo sobre os garrões", "trazia o laço bem caído sobre os garrões"],
+  ["que chamavam de Moringue , no tempo", "que chamavam de Moringue, no tempo"],
+]
+
+["orta-aventuras-de-diofanes"]
+# 1) Kapitola „I“ = titulní list („Esta página contém uma imagem…“, „Aventuras / de / Diófanes.“) → pryč.
+# 2) Zdroj míchá dva přepisy: Prólogo, Livro I odst. 1–10 (do půli odst. o Turniovi) a Protestação jsou diplomatický
+#    přepis vydání 1777/1790 (dlouhé ſ, „huma“, „chegárão“, Clymenea, Anchizia, Thebas), zbytek je modernizovaný
+#    (Climinéia, Anquísia, Tebas). Navrženo: ſ→s, OCR f/ſ („vifta“, „Paftor“…), dělení slov z tisku, mezery před
+#    čárkou a sjednocení jmen postav podle modernizovaného textu; archaický pravopis diplomatické části zůstává
+#    (plná modernizace ~20 tis. znaků = rozhodnutí redakce, viz zpráva).
+# 3) Wiki-šablona „{{d|Sumário … }}“ u knih II, III, V, VI; zdvojené nadpisy „Prologo“ a „PROTESTAÇÃO.“ v textu.
+vyhodit_kapitoly = "^I – I$"  # surový název titulního listu
+smazat_odstavce = ["Prologo", "PROTESTAÇÃO."]
+nahradit = [
+  ["ſ", "s"],
+  ["{{d|Sumário", "Sumário"],
+  [".}}", "."],
+  ["Summario.", "Sumário"],
+  ["EMbarcando os Reis", "Embarcando os Reis"],  # iniciála z tisku
+  ["DEclaro que nesta Obra", "Declaro que nesta Obra"],
+  ["perdêrão de vifta", "perdêrão de vista"],
+  ["e conferva na fortaleza", "e conserva na fortaleza"],
+  ["Turnio, Paftor dos rebanhos", "Turnio, Pastor dos rebanhos"],
+  ["Dizendo eftas palavras", "Dizendo estas palavras"],
+  ["de sua defgraça", "de sua desgraça"],
+  ["deixando desconfoladissimo", "deixando desconsoladissimo"],
+  ["mais peffssoas, que a vião", "mais pessoas, que a vião"],
+  ["era grande a tristeza de feus vassallos", "era grande a tristeza de seus vassallos"],
+  ["que em grande extremo mo erão amados", "que em grande extremo erão amados"],
+  ["na mesma Ilba com prevenidos", "na mesma Ilha com prevenidos"],
+  ["mas não o esssencial", "mas não o essencial"],
+  ["em desstruir as da razão", "em destruir as da razão"],
+  ["em me não embaraço", "eu me não embaraço"],
+  ["continuos so- luços", "continuos soluços"],
+  ["a huma peque- na casa", "a huma pequena casa"],
+  ["restituida aos sen- tidos", "restituida aos sentidos"],
+  ["de Hortelio, Capi- tão", "de Hortelio, Capitão"],
+  ["afflicta, è assustada", "afflicta, e assustada"],
+  ["ora a Diofanes, ora", "ora a Diófanes, ora"],
+  ["Clymenea", "Climinéia"],
+  ["levárão Climenea,", "levárão Climinéia,"],
+  ["Anchizia", "Anquísia"],
+  [" ,", ","],
+  [" ;", ";"],
+]
+
+["orta-aventuras-de-diofanes".nazvy]
+"Livro i." = "Livro I"
+"II – II" = "Livro II"  # surové názvy jsou zdvojené („II – II“)
+"III – III" = "Livro III"
+"IV – IV" = "Livro IV"
+"V – V" = "Livro V"
+"VI – VI" = "Livro VI"

@@ -1,0 +1,96 @@
+# Návrh oprav zdrojů pro dávku es-v3-6 (agent E, redakce 11. 12. 2026). Nic z toho není zapsáno do analyza-trhu/es/opravy.toml.
+# Ověřeno simulací main() z opravy_zdroju.py nad kopií data/cache/zdroje-surove/<slug>.json (nic neuloženo do zdroje/).
+
+["montalvo-capitulos-que-se-le-olvidaron-a-cervantes"]
+# es.wikisource, nově staženo 11. 12.: prolog „El buscapié“ (kap. I–XII, konec „…pues que me es tanto menester.“) + román kap. I–LX
+# (konec LX = dovětek fráterova kodicilu „Así don Quijote premia.“, na WS následuje jen obrázek fin04.jpg). Délky všech 61 stránek WS
+# odpovídají zdroji (±3 %), text úplný, bez zbytků wiki kromě rozbitého nadpisu kap. XI prologu.
+# Autorská práva: celé dílo i „Comentario“ jsou Montalvovy († 1889), žádný cizí aparát.
+# Pomlčky replik zůstávají jako spojovníky Wikisource („-dijo don Quijote-“); nahradit_vzor NEPOUŽÍVAT – slučuje \n v 8 veršovaných
+# odstavcích (romance, závěť don Quijota v kap. LX). Jen tři slepené / chybné pomlčky opraveny ručně:
+nahradit = [
+  ["cargase contigo-respondió don Quijote-", "cargase contigo -respondió don Quijote-"],  # kap. I románu, chybí mezera
+  ["huésped desconocido-quién es vuesa merced", "huésped desconocido- quién es vuesa merced"],  # kap. LV, chybí mezera za vsuvkou
+  # „Comentario“ (WS: oddíl „== Comentario ==“ pod kap. XLVI) = autorova poznámka k pasáži s oběšencem → poznámka [1] kap. XLVI
+  ["era un cuerpo humano colgado a toca no toca en un árbol y muchos cuervos", "era un cuerpo humano colgado a toca no toca en un árbol[1] y muchos cuervos"],
+  ["Don Quijote encontró ya un bandido colgado en un árbol. En las varias ocasiones", "[1] Don Quijote encontró ya un bandido colgado en un árbol. En las varias ocasiones"],
+]
+# kapitola „Comentario“ (index 57 ve stažení) připojit na konec kap. XLVI jako poznámku
+sloucit = [57]
+# WS: rozbitá šablona „{{t4|Capítulo XI == “ → kap. XI prologu splynula s kap. X; odstavec „{{t4|Capítulo XI == Entre los pecados…“
+vlozit_nadpis = [["{{t4|Capítulo XI == ", "El buscapié – XI"]]
+
+["montalvo-capitulos-que-se-le-olvidaron-a-cervantes".nazvy]
+# prolog: „El buscapié – I…XII“ (aby se v obsahu nepletl s kap. I–XII románu); román: číslo + nadpis kapitoly z rejstříku WS
+# (= nadpisy vydání 1895); opraveno „hacia“ → „hacía“ (XXVIII), „Doña“ → „doña“ (XLII, v textu vždy malé)
+"El buscapié – El buscapié – Capítulo I" = "El buscapié – I"
+"Capítulo II" = "El buscapié – II"
+"Capítulo III" = "El buscapié – III"
+"Capítulo IV" = "El buscapié – IV"
+"Capítulo V" = "El buscapié – V"
+"Capítulo VI" = "El buscapié – VI"
+"Capítulo VII" = "El buscapié – VII"
+"Capítulo VIII" = "El buscapié – VIII"
+"Capítulo IX" = "El buscapié – IX"
+"Capítulo X" = "El buscapié – X"
+"Capítulo XII" = "El buscapié – XII"
+"Capítulos que se le olvidaron a Cervantes/Capítulo I" = "Capítulo I: De la penitencia que a imitación de Beltenebros principió y no concluyó nuestro buen caballero don Quijote"
+"Capítulos que se le olvidaron a Cervantes/Capítulo II" = "Capítulo II: Del encuentro que don Quijote de la Mancha tuvo con Urganda la desconocida"
+"Capítulos que se le olvidaron a Cervantes/Capítulo III" = "Capítulo III: De la manera como don Quijote de la Mancha hizo suya una aventura de otro famoso caballero"
+"Capítulos que se le olvidaron a Cervantes/Capítulo IV" = "Capítulo IV: De la grande aventura de los tres penitentes, y otras de menos suposición"
+"Capítulos que se le olvidaron a Cervantes/Capítulo V" = "Capítulo V: Donde se ve si devotos se quedan con los agravios que reciben, y se da cuenta de cómo don Quijote embistió a una legión que él tuvo por de mala ralea"
+"Capítulos que se le olvidaron a Cervantes/Capítulo VI" = "Capítulo VI: Donde se da cuenta del ágape que honró con su presencia don Quijote de la Mancha"
+"Capítulos que se le olvidaron a Cervantes/Capítulo VII" = "Capítulo VII: Donde continúa el festín del cura, dado con la ocasión que ya sabemos"
+"Capítulos que se le olvidaron a Cervantes/Capítulo VIII" = "Capítulo VIII: Donde se descubre la ingeniosa manera de que el cura usó para dar un banquete sin que le costase un maravedí y se trata de Sancho Panza y la revuelta en que se vio metido muy a pesar suyo"
+"Capítulos que se le olvidaron a Cervantes/Capítulo IX" = "Capítulo IX: Que trata de cosas varias e interesantes por sí mismas, y todavía más por la parte que en ellas tomó don Quijote de la Mancha"
+"Capítulos que se le olvidaron a Cervantes/Capítulo X" = "Capítulo X: Del encuentro que tuvo don Quijote con un poderoso enemigo, y de los trabajos que a esta aventura sucedieron"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XI" = "Capítulo XI: De la temerosa aventura de la cautiva encadenada"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XII" = "Capítulo XII: De la grande aventura del puente de Mantible que nuestro buen caballero se propuso acometer y concluir en un verbo"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XIII" = "Capítulo XIII: Que trata de la maravillosa ascensión de don Quijote y del palacio encantado donde imaginó hallar a su señora Dulcinea"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XIV" = "Capítulo XIV: De la entrevista que el enamorado don Quijote creyó haber tenido con su dama"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XV" = "Capítulo XV: De la conversación que caballero y escudero iban sosteniendo mientras caminaban"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XVI" = "Capítulo XVI: De la casi aventura que casi tuvo don Quijote ocasionada por un viejo de los ramplones de su tiempo"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XVII" = "Capítulo XVII: Donde se ve si don Quijote era más discreto que un obispo, hasta cuando llegaba el instante de ser loco"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XVIII" = "Capítulo XVIII: De la grande aventura del globo encantado en que venía la mágica Zirfea"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XIX" = "Capítulo XIX: Donde se da cuenta de cosas que sólo para Sancho Panza concluyeron como aventura"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XX" = "Capítulo XX: Donde nuestro caballero se muestra muy juicioso, hasta cuando la aventura en que gana el cuerno encantado de Astolfo le hace mostrarse más loco que nunca"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXI" = "Capítulo XXI: Que trata de lo que no sabrá el lector antes de que hubiese leído este capítulo"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXII" = "Capítulo XXII: Que da a conocer la casa adonde fue a parar don Quijote después de la aventura en que ganó el cuerno de Astolfo"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXIII" = "Capítulo XXIII: Donde se sigue a don Quijote hasta la casa que él tuvo por castillo"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXIV" = "Capítulo XXIV: Donde se dan a conocer algunas de las personas con quienes tenía que habérselas don Quijote en casa de don Prudencio Santiváñez"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXV" = "Capítulo XXV: De cómo entró en conversación nuestro caballero con los señores del castillo"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXVI" = "Capítulo XXVI: De lo que trataron Sancho Panza y el intendente del castillo"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXVII" = "Capítulo XXVII: De lo que pasó entre Sancho Panza y la viuda que en este capítulo se presenta"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXVIII" = "Capítulo XXVIII: De los razonamientos que los dueños de casa y su huésped iban anudando, mientras Sancho Panza hacía lo que sabemos"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXIX" = "Capítulo XXIX: Del ímpetu de coraje que tuvo don Quijote al saber lo que a su vez sabrá el que leyere este capítulo"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXX" = "Capítulo XXX: De las lamentaciones que hizo nuestro buen caballero don Quijote y de las temerosas razones en que se declaró su resentimiento"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXXI" = "Capítulo XXXI: De la desventura del bueno de Sancho Panza y los reproches que hizo a su señor, con la vehemente respuesta de este fogoso caballero"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXXII" = "Capítulo XXXII: Que trata del santo hombre de ermitaño que don Quijote encontró en el cerro, con lo cual su aventura iba a ser de las más acabadas"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXXIII" = "Capítulo XXXIII: De la notable contienda del bravo don Quijote con el caballero del águila, y de otras cosas no menos interesantes que divertidas"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXXIV" = "Capítulo XXXIV: Del alborozo que nuestro enamorado caballero sintió al topar de manos a boca con su dama"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXXV" = "Capítulo XXXV: Donde se da cuenta del grave asunto que trataron algunos de los personajes de esta historia"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXXVI" = "Capítulo XXXVI: Donde se enumeran los caballeros que han de concurrir al torneo de don Alejo de Mayorga en honra de las damas"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXXVII" = "Capítulo XXXVII: De la batalla nocturna que el invencible don Quijote estuvo a punto de perder y no ganó del todo"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXXVIII" = "Capítulo XXXVIII: Del grave, raro e inesperado suceso que le fue revelado a nuestro buen caballero don Quijote de la Mancha"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XXXIX" = "Capítulo XXXIX: De cómo se armó para el torneo el famoso caballero de la Mancha"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XL" = "Capítulo XL: Donde se da cuenta del famoso torneo del castillo"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XLI" = "Capítulo XLI: De las razones y las contradicciones que amo y criado tuvieron después de la batalla"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XLII" = "Capítulo XLII: Donde se da cuenta del baile de doña Engracia de Borja, y se delinean algunas de las damas que a él concurrieron"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XLIII" = "Capítulo XLIII: Donde se prosigue la materia del capítulo anterior"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XLIV" = "Capítulo XLIV: De la despedida que de los señores del castillo hizo nuestro aventurero"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XLV" = "Capítulo XLV: De lo que les sucedió a don Quijote y Sancho Panza, mientras andaban descaminados por Sierra Morena"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XLVI – Capítulo XLVI" = "Capítulo XLVI: Qué fue lo que don Quijote y su escudero hallaron al salir de un bosque"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XLVII" = "Capítulo XLVII: Donde se ve si le faltaban aventuras al bravo don Quijote"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XLVIII" = "Capítulo XLVIII: De lo que pasó entre amo y criado, y de quiénes eran los señores que toparon con don Quijote"
+"Capítulos que se le olvidaron a Cervantes/Capítulo XLIX" = "Capítulo XLIX: De cómo rodó la conversación en el festín campestre"
+"Capítulos que se le olvidaron a Cervantes/Capítulo L" = "Capítulo L: Que muestra hasta dónde podían llegar y llegaron el atrevimiento y la locura de don Quijote"
+"Capítulos que se le olvidaron a Cervantes/Capítulo LI" = "Capítulo LI: Que trata de cosas del bachiller Sansón Carrasco"
+"Capítulos que se le olvidaron a Cervantes/Capítulo LII" = "Capítulo LII: De la llegada de don Quijote al castillo del señor de Montugtusa"
+"Capítulos que se le olvidaron a Cervantes/Capítulo LIII" = "Capítulo LIII: De cómo salió el maestro Peluca en la representación de su comedia"
+"Capítulos que se le olvidaron a Cervantes/Capítulo LIV" = "Capítulo LIV: De lo que sucedió entre las cuatro paredes del aposento de los huéspedes"
+"Capítulos que se le olvidaron a Cervantes/Capítulo LV" = "Capítulo LV: Donde se da a conocer el desconocido y cuenta su lamentable aventura"
+"Capítulos que se le olvidaron a Cervantes/Capítulo LVI" = "Capítulo LVI: De la nunca vista ni oída batalla que de poder a poder se dieron el genuino y el falso don Quijote"
+"Capítulos que se le olvidaron a Cervantes/Capítulo LVII" = "Capítulo LVII: De las razones que mediaron entre don Quijote y su criado, hasta cuando al primero se le ofreció hacer una aventura muy ridícula de dos notables sucesos antiguos"
+"Capítulos que se le olvidaron a Cervantes/Capítulo LVIII" = "Capítulo LVIII: Capítulo de los menos parecidos a los de Cide Hamete Benengeli"
+"Capítulos que se le olvidaron a Cervantes/Capítulo LIX" = "Capítulo LIX: Que trata de la última aventura que le sucedió a nuestro buen caballero don Quijote"
+"Capítulos que se le olvidaron a Cervantes/Capítulo LX" = "Capítulo LX: Donde el historiador da fin a su atrevido empeño, no de hombrearse con el inmortal Cervantes, ni de imitarle siquiera, sino de suplir, con profundo respeto, lo que a él se le fue por alto"

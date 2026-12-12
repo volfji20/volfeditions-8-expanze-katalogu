@@ -1,0 +1,480 @@
+# NL vlna 2: kurátorovaný výběr podle STRATEGIE.md (agent E, 10. 12. 2026)
+# Všichni: zdroj Project Gutenberg, vylouceni.py = PONECHAT, bez vydání zdarma, nejlevnější placené ≥ 0,99 EUR, < 5 vydání.
+# slova = počet slov PG txt (včetně hlaviček PG, tj. mírně nadsazeno).
+
+# --- A: kánon ---------------------------------------------------------------------
+[[dilo]]
+autor = "Conrad Busken Huet"
+nazev = "Lidewyde"
+rok = 1868
+zanr = "roman"
+skupina = "A"
+slova = 108000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/31753/pg31753-images.html"
+
+[[dilo]]
+autor = "Johan de Meester"
+nazev = "Geertje"
+rok = 1906
+zanr = "roman"
+skupina = "A"
+slova = 127000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/64246/pg64246-images.html"
+
+[[dilo]]
+autor = "Paul Adriaan Daum"
+nazev = "\"Ups\" en \"downs\" in het Indische leven"
+hledat = "Ups en downs"
+rok = 1890
+zanr = "roman"
+skupina = "A"
+slova = 118000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/69040/pg69040-images.html"
+
+[[dilo]]
+autor = "E. J. Potgieter"
+nazev = "Jan, Jannetje en hun jongste kind; Het Rijksmuseum"
+hledat = "Jan, Jannetje en hun jongste kind"
+rok = 1842
+zanr = "essay"
+skupina = "A"
+slova = 58000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/48384/pg48384-images.html"
+# úvod a poznámky Lion Simons (†1932)
+
+[[dilo]]
+autor = "Augusta de Wit"
+nazev = "Orpheus in de dessa"
+rok = 1902
+zanr = "noveller"
+skupina = "A"
+slova = 15000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/50638/pg50638-images.html"
+
+[[dilo]]
+autor = "Israël Querido"
+nazev = "Menschenwee"
+rok = 1903
+zanr = "roman"
+skupina = "A"
+slova = 240000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/71767/pg71767-images.html"
+
+# --- B: známá díla ----------------------------------------------------------------
+[[dilo]]
+autor = "Paul Adriaan Daum"
+nazev = "Goena-goena"
+rok = 1889
+zanr = "roman"
+skupina = "B"
+slova = 70000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/66666/pg66666-images.html"
+
+[[dilo]]
+autor = "Paul Adriaan Daum"
+nazev = "Indische menschen in Holland"
+rok = 1890
+zanr = "roman"
+skupina = "B"
+slova = 73000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/68993/pg68993-images.html"
+
+[[dilo]]
+autor = "Paul Adriaan Daum"
+nazev = "Aboe Bakar"
+rok = 1894
+zanr = "roman"
+skupina = "B"
+slova = 63000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/67307/pg67307-images.html"
+
+[[dilo]]
+autor = "Felix Timmermans"
+nazev = "Begijnhof-sproken"
+rok = 1924
+zanr = "noveller"
+skupina = "B"
+slova = 44000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/42815/pg42815-images.html"
+# spoluautor/ilustrátor A. F. Thiry †1954
+
+[[dilo]]
+autor = "Felix Timmermans"
+nazev = "Het Kindeken Jezus in Vlaanderen"
+rok = 1917
+zanr = "roman"
+skupina = "B"
+slova = 47000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/58311/pg58311-images.html"
+
+[[dilo]]
+autor = "Jac. P. Thijsse"
+nazev = "In sloot en plas"
+rok = 1895
+zanr = "essay"
+skupina = "B"
+slova = 43000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/69169/pg69169-images.html"
+# spoluautor Eli Heimans †1914
+
+[[dilo]]
+autor = "Israël Querido"
+nazev = "Napoleon"
+rok = 1913
+zanr = "essay"
+skupina = "B"
+slova = 29000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/45254/pg45254-images.html"
+
+# --- C: doplněk -------------------------------------------------------------------
+[[dilo]]
+autor = "Paul Adriaan Daum"
+nazev = "Nummer Elf"
+rok = 1893
+zanr = "roman"
+skupina = "C"
+slova = 66000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/70054/pg70054-images.html"
+
+[[dilo]]
+autor = "Paul Adriaan Daum"
+nazev = "H. van Brakel, Ing. B.O.W."
+rok = 1890
+zanr = "roman"
+skupina = "C"
+slova = 70000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/71591/pg71591-images.html"
+
+[[dilo]]
+autor = "Paul Adriaan Daum"
+nazev = "L. van Velton-Van der Linden"
+rok = 1891
+zanr = "roman"
+skupina = "C"
+slova = 59000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/73253/pg73253-images.html"
+
+[[dilo]]
+autor = "Paul Adriaan Daum"
+nazev = "De Hogerveldt's"
+rok = 1893
+zanr = "drama"
+skupina = "C"
+slova = 19000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/65300/pg65300-images.html"
+# spoluautor J. J. Estor †1903
+
+[[dilo]]
+autor = "Jacob van Lennep"
+nazev = "Vermakelijke anekdoten en historische herinneringen"
+hledat = "Vermakelijke anekdoten"
+rok = 1870
+zanr = "essay"
+skupina = "C"
+slova = 33000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/37402/pg37402-images.html"
+
+[[dilo]]
+autor = "Pieter Jacob Andriessen"
+nazev = "De Prins en Johan de Witt"
+rok = 1867
+zanr = "roman"
+skupina = "C"
+slova = 62000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/20391/pg20391-images.html"
+
+[[dilo]]
+autor = "Pieter Jacob Andriessen"
+nazev = "Uit ons dorp"
+rok = 1877
+zanr = "noveller"
+skupina = "C"
+slova = 36000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/41675/pg41675-images.html"
+
+[[dilo]]
+autor = "Pieter Jacob Andriessen"
+nazev = "De erfenis eener moeder"
+rok = 1877
+zanr = "roman"
+skupina = "C"
+slova = 66000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/76879/pg76879-images.html"
+# ilustrace E. S. Witkamp †1897
+
+[[dilo]]
+autor = "Cornelis Johannes Kieviet"
+nazev = "De twee broeders"
+rok = 1910
+zanr = "roman"
+skupina = "C"
+slova = 28000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/58515/pg58515-images.html"
+# ilustrace A. Rünckel †1956: volné až od 1. 1. 2027, do té doby sázet bez ilustrací
+
+# ---------- Vlna 3 (agent E, 11. 12. 2026) ----------
+# Zdroj PG; konkurence ověřena hledáním podle názvu v iTunes Search API (country=nl, media=ebook), počítána jen
+# nizozemská vydání téhož díla; všichni vylouceni.py = PONECHAT (nebo RUCNE jen kvůli jiným dílům téhož autora).
+# slova = počet slov PG txt (včetně hlaviček PG). Podrobně STRATEGIE.md, oddíl „Vlna 3“.
+
+[[dilo]]
+autor = "Raden Adjeng Kartini"
+nazev = "Door duisternis tot licht"
+rok = 1911
+narozen = 1879
+zemrel = 1904
+zanr = "memoir"
+skupina = "A"
+slova = 140000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/35220/pg35220-images.html"
+# dopisy 1899–1904; 3. vydání 1912, úvod a předmluvy J. H. Abendanon (†1925); NL: 3 vydání (1,49 / 1,99 / 5,49)
+
+[[dilo]]
+autor = "Mina Krüseman"
+nazev = "Een huwelijk in Indië"
+rok = 1873
+narozen = 1839
+zemrel = 1922
+zanr = "roman"
+skupina = "A"
+slova = 86000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/66778/pg66778-images.html"
+# feministický román; NL: 2 vydání (5,49 / 6,49)
+
+[[dilo]]
+autor = "Cecile Goekoop-de Jong van Beek en Donk"
+nazev = "Hilda van Suylenburg"
+rok = 1897
+narozen = 1866
+zemrel = 1944
+zanr = "roman"
+skupina = "A"
+slova = 148000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/65536/pg65536-images.html"
+# autorka †1944; feministický klíčový román; NL: 2 vydání (1,99 / 5,49)
+
+[[dilo]]
+autor = "M. T. H. Perelaer"
+nazev = "Baboe Dalima"
+rok = 1886
+narozen = 1831
+zemrel = 1901
+zanr = "roman"
+skupina = "A"
+slova = 210000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/65832/pg65832-images.html"
+# protiopiový indický román, oba díly (Verzamelde romantische werken VIII–IX); NL: 1 vydání (5,49)
+
+[[dilo]]
+autor = "Franz Wilhelm Junghuhn"
+nazev = "Licht- en schaduwbeelden uit de binnenlanden van Java"
+rok = 1854
+narozen = 1809
+zemrel = 1864
+zanr = "essay"
+skupina = "A"
+slova = 122000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/52477/pg52477-images.html"
+# autor †1864; vydání Leiden 1854 (pseud. „de gebroeders Dag en Nacht“; byl-li text přeložen z němčiny, pak v 19. stol.); NL: 2 vydání (1,99 / 5,49)
+
+[[dilo]]
+autor = "Maurice Maeterlinck"
+nazev = "Het leven der bijen"
+rok = 1901
+narozen = 1862
+zemrel = 1949
+zanr = "essay"
+skupina = "B"
+slova = 64000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/38522/pg38522-images.html"
+prekladatel = "G. M. van der Wissel-Herderschee (†1929)"
+# autor †1949; NL: 2 vydání (1,99 / 5,49)
+
+[[dilo]]
+autor = "E. F. E. Douwes Dekker"
+nazev = "Het boek van Siman den Javaan"
+rok = 1908
+narozen = 1879
+zemrel = 1950
+zanr = "roman"
+skupina = "B"
+slova = 97000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/45017/pg45017-images.html"
+# autor †1950 (Setiabudi, prasynovec Multatuliho); NL: 1 vydání (5,49)
+
+[[dilo]]
+autor = "Melati van Java"
+nazev = "Van slaaf tot vorst"
+rok = 1887
+narozen = 1853
+zemrel = 1927
+zanr = "roman"
+skupina = "B"
+slova = 126000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/66167/pg66167-images.html"
+# Marie Sloot, †1927; historický román (Surapati); NL: 1 vydání (5,49)
+
+[[dilo]]
+autor = "P. A. S. van Limburg Brouwer"
+nazev = "Akbar"
+rok = 1872
+narozen = 1829
+zemrel = 1873
+zanr = "roman"
+skupina = "B"
+slova = 89000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/6712/pg6712-images.html"
+# autor †1873; „een oostersche roman“; NL: 2 vydání (5,49 / 9,99)
+
+[[dilo]]
+autor = "Herman Robbers"
+nazev = "De roman van Bernard Bandt"
+rok = 1897
+narozen = 1868
+zemrel = 1937
+zanr = "roman"
+skupina = "B"
+slova = 95000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/38229/pg38229-images.html"
+# autor †1937; PG = 5. vydání 1915; NL: 1 vydání (5,49); jeho De vreemde plant a De bruidstijd van Annie de Boogh mají vydání zdarma
+
+[[dilo]]
+autor = "Émile Zola"
+nazev = "Rome. De drie steden"
+hledat = "De drie steden"
+rok = 1896
+narozen = 1840
+zemrel = 1902
+zanr = "roman"
+skupina = "B"
+slova = 246000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/61326/pg61326-images.html"
+prekladatel = "W. J. A. Roldanus Jr. (†1940)"
+# 2. díl trilogie (Lourdes už v katalogu OK); NL: 2 vydání Rome (1,99 / 5,49)
+
+[[dilo]]
+autor = "Émile Zola"
+nazev = "Parijs. De drie steden"
+hledat = "De drie steden"
+rok = 1898
+narozen = 1840
+zemrel = 1902
+zanr = "roman"
+skupina = "B"
+slova = 185000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/65340/pg65340-images.html"
+prekladatel = "W. J. A. Roldanus Jr. (†1940)"
+# 3. díl trilogie; NL: 2 vydání Parijs (1,99 / 5,49)
+
+[[dilo]]
+autor = "Annie Foore"
+nazev = "Bogoriana"
+rok = 1888
+narozen = 1847
+zemrel = 1890
+zanr = "roman"
+skupina = "B"
+slova = 109000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/65829/pg65829-images.html"
+# Francina Ising, †1890; „roman uit Indië“, PG = 3. vydání 1908; NL: 2 vydání (4,99 / 5,49)
+
+[[dilo]]
+autor = "Alexander Lange Kielland"
+nazev = "Vergif"
+rok = 1883
+narozen = 1849
+zemrel = 1906
+zanr = "roman"
+skupina = "C"
+slova = 55000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/32306/pg32306-images.html"
+prekladatel = "Margaretha Meijboom (†1927)"
+# autor †1906 (Gift); Wereldbibliotheek; NL: 1 vydání (5,49)
+
+[[dilo]]
+autor = "Alexander Lange Kielland"
+nazev = "Fortuna"
+rok = 1884
+narozen = 1849
+zemrel = 1906
+zanr = "roman"
+skupina = "C"
+slova = 56000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/33308/pg33308-images.html"
+prekladatel = "Margaretha Meijboom (†1927)"
+# pokračování Vergif, samostatně čitelný román; NL: 1 vydání (5,49)
+
+[[dilo]]
+autor = "Melati van Java"
+nazev = "Hermelijn"
+rok = 1885
+narozen = 1853
+zemrel = 1927
+zanr = "roman"
+skupina = "B"
+slova = 155000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/64438/pg64438-images.html"
+# dvoudílný román (PG = celé, 2. vydání); r. 1921 nejpůjčovanější kniha nizozemských knihoven; NL: 1 vydání (5,49)
+
+[[dilo]]
+autor = "Plato"
+nazev = "Platoons Phaidoon"
+hledat = "Phaidoon"
+rok = 1919
+narozen = -428
+zemrel = -348
+zanr = "essay"
+skupina = "B"
+slova = 32000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/71489/pg71489-images.html"
+prekladatel = "P. C. Boutens (†1943)"
+# Wereldbibliotheek 1919; NL: Platoons Phaidoon 1 vydání (5,49) + 2 moderní souborné výbory s Faidonem (7,49 / 7,99)
+
+[[dilo]]
+autor = "Jacob Dermout"
+nazev = "Piong Pan Ho"
+rok = 1906
+narozen = 1862
+zemrel = 1915
+zanr = "roman"
+skupina = "C"
+slova = 86000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/64000/pg64000-images.html"
+# autor †1915; „oorspronkelijke Indische roman“ o čínském obchodníkovi, oba díly; rok 1. vydání odhadem; NL: 1 vydání (5,49)
+
+[[dilo]]
+autor = "Karamati"
+nazev = "Clara van Merenstein"
+rok = 1896
+narozen = 1862
+zemrel = 1927
+zanr = "roman"
+skupina = "C"
+slova = 48000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/63999/pg63999-images.html"
+# Karamati = pseud. A. A. Fokkera (1862–1927; PG autorita „see also Fokker, Abraham Anthony“); „Haagsch-Indische roman“; NL: 1 vydání (5,49)
+
+[[dilo]]
+autor = "August P. van Groeningen"
+nazev = "Een nest menschen"
+rok = 1895
+narozen = 1866
+zemrel = 1894
+zanr = "noveller"
+skupina = "C"
+slova = 44000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/57245/pg57245-images.html"
+# autor †1894, předmluva P. Tideman (†1943); naturalistické povídky: Haagsche Leen, Eene doode musch,
+# Besmettelijke ziekte, Een schaftuur, Eenzaam, Kindervreugd, Op de bewaarschool, Een dagje uit a další; NL: 1 vydání (5,49)
+
+[[dilo]]
+autor = "Dr. Dioscorides"
+nazev = "Anno 2070"
+rok = 1865
+narozen = 1812
+zemrel = 1885
+zanr = "roman"
+skupina = "C"
+slova = 23000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/43213/pg43213-images.html"
+# pseud. Pietera Hartinga (†1885); raná nizozemská vědecká fantastika, PG = 3. vydání 1870; NL: 1 vydání (5,49)

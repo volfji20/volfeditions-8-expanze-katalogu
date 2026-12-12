@@ -1,0 +1,49 @@
+# Nederlandstalige auteurs (origineel Nederlands), overleden ≤ 1955; aanvulling op de canon in katalog.py (Agent E, 10. 12. 2026)
+Felix Timmermans|1886|1947
+Theo Thijssen|1879|1943
+Jan Jacob Slauerhoff|1898|1936
+Edgar du Perron|1899|1940
+Menno ter Braak|1902|1940
+Augusta de Wit|1864|1939
+Karel van de Woestijne|1878|1929
+Maurits Sabbe|1873|1938
+Hendrik Marsman|1899|1940
+J. H. Leopold|1865|1925
+P. C. Boutens|1870|1943
+Albert Verwey|1865|1937
+Jacques Perk|1859|1881
+Piet Paaltjens|1835|1894
+A. M. de Jong|1888|1943
+Top Naeff|1878|1953
+Gerbrand Adriaensz. Bredero|1585|1618
+P. C. Hooft|1581|1647
+Constantijn Huygens|1596|1687
+Betje Wolff|1738|1804
+Jacob Cats|1577|1660
+Conrad Busken Huet|1826|1886
+Willem Bilderdijk|1756|1831
+E. J. Potgieter|1808|1875
+Jacob Israël de Haan|1881|1924
+Herman de Man|1898|1946
+J. van Oudshoorn|1876|1951
+Johan de Meester|1860|1931
+Israël Querido|1872|1932
+# vlna 3 (agent E, 11. 12. 2026)
+Raden Adjeng Kartini|1879|1904
+Mina Krüseman|1839|1922
+Cecile Goekoop-de Jong van Beek en Donk|1866|1944
+M. T. H. Perelaer|1831|1901
+Franz Wilhelm Junghuhn|1809|1864
+Maurice Maeterlinck|1862|1949
+E. F. E. Douwes Dekker|1879|1950
+Melati van Java|1853|1927
+P. A. S. van Limburg Brouwer|1829|1873
+Herman Robbers|1868|1937
+Émile Zola|1840|1902
+Annie Foore|1847|1890
+Alexander Lange Kielland|1849|1906
+Plato|-428|-348
+Jacob Dermout|1862|1915
+Karamati|1862|1927
+August P. van Groeningen|1866|1894
+Dr. Dioscorides|1812|1885

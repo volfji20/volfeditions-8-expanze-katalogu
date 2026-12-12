@@ -1,0 +1,103 @@
+# Návrhy oprav zdrojů de, dávka de-v3-1 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/de/opravy.toml (čte opravy_zdroju.py).
+# Ověřeno simulací main() nad kopií data/cache/zdroje-surove/<slug>.json (nic neuloženo do zdroje/).
+# Pozor: nahradit_vzor se nepoužívá (slučuje bílé znaky a rozbil by verše), jen přesné „nahradit“.
+# Rozdělení kapitol: „nahradit“ vloží značku §§…§§ před první slova oddílu, „vlozit_nadpis“ ji odstraní a založí kapitolu
+# (stejný postup jako kartini v opravy-nl-v3-1.toml).
+
+["kisch-der-fall-des-generalstabschefs-redl"]
+# Celý text je 1 kapitola; originál (Die Schmiede 1924, PG 63991) nemá nadpisy, jen 8 zlomů „* * *“ (stahovač je zahodil)
+# → 9 oddílů I–IX podle zlomů originálu. Titulní list (Einbandentwurf Georg Salter, 6.–10. Tausend, Copyright 1924)
+# a reklama řady „Außenseiter der Gesellschaft“ (Band 1–14, „Ferner erscheinen…“, tiskárna Ohlenroth) pryč.
+zacatek = "Im Jahre vor Beginn des Weltkrieges"
+konec = "oder mit dem Kommando zum Selbstmord."
+nahradit = [
+  ["Im März 1913 waren zwei Briefe als verdächtig", "§§ABS§§ Im März 1913 waren zwei Briefe als verdächtig"],
+  ["Um Mitternacht läuten vier Offiziere an der", "§§ABS§§ Um Mitternacht läuten vier Offiziere an der"],
+  ["„Von einem Schlosser?“ frage ich den ehemaligen", "§§ABS§§ „Von einem Schlosser?“ frage ich den ehemaligen"],
+  ["Das Erste, was die Kommission beim Eintritt in die Wohnung", "§§ABS§§ Das Erste, was die Kommission beim Eintritt in die Wohnung"],
+  ["Jedenfalls ist das Verhalten Redls in dem größten", "§§ABS§§ Jedenfalls ist das Verhalten Redls in dem größten"],
+  ["Der Befehl des Platzkommandos Wien, der sich auf die Ausrückung", "§§ABS§§ Der Befehl des Platzkommandos Wien, der sich auf die Ausrückung"],
+  ["Die Schriftstücke, Bücher und photographischen Platten", "§§ABS§§ Die Schriftstücke, Bücher und photographischen Platten"],
+  ["Während Kaiser Franz Josef die ganze Affäre", "§§ABS§§ Während Kaiser Franz Josef die ganze Affäre"],
+]
+vlozit_nadpis = [["§§ABS§§ ", "II"], ["§§ABS§§ ", "III"], ["§§ABS§§ ", "IV"], ["§§ABS§§ ", "V"], ["§§ABS§§ ", "VI"], ["§§ABS§§ ", "VII"], ["§§ABS§§ ", "VIII"], ["§§ABS§§ ", "IX"]]
+nazvy = {"DER FALL DES GENERALSTABSCHEFS REDL" = "I"}  # jinak by název = název knihy (u poslední kapitoly → „Jegyzetek“)
+
+["kisch-aus-prager-gassen-und-nachten"]
+# Od kap. 10 (Das Lied vom Kanonier Jaburek) do konce má 289 odstavců prózy tvrdě zalomené řádky (\n po 40–79 znacích);
+# verše stojí v samostatných odstavcích a žádný zalomený řádek prózy není kratší než 30 znaků → spojit mezerou.
+# (Dva řádky končí spojovníkem „Pfand-“/„zwei-“ před „und“/„bis“ – správně s mezerou.)
+spojit_zalomene = 30
+
+["bilse-aus-einer-kleinen-garnison"]
+smazat_vzor = ["^Druck von W\\. Hoppe, Borsdorf-Leipzig\\.$"]  # tiráž tiskárny za posledním odstavcem
+
+["bloem-komodiantinnen"]
+smazat_vzor = ["^The cover image was created by the transcriber"]  # poznámka přepisovatele PG za posledním odstavcem
+
+["bechstein-thuringische-volksmahrchen"]
+# „Anmerkungen (D)“ = aparát Wikisource (opravy podle Druckfehlerberichtigung s. 166, už zapracované v textu) → pryč.
+vyhodit_kapitoly = "^Anmerkungen \\(D\\)$"
+# Název pohádky zopakovaný jako 1. odstavec kapitoly pryč (podtituly „Volksmährchen.“, „Ein Mährchen.“, „Eine Skizze…“ zůstávají).
+smazat_vzor = ["^Selinde\\.$", "^Harald von Eichen\\.$", "^Die Böhlershöhle\\.$", "^Der Riesenlöffel\\.$"]
+nahradit = [
+  # značky oprav Wikisource „[Korrektur: …]“ → opravené slovo
+  ["Urtel[Korrektur: Urteil]", "Urteil"], ["Matnel[Korrektur: Mantel]", "Mantel"], ["Qulle [Korrektur: Quelle]", "Quelle"],
+  # 8 autorových poznámek pod čarou ztratilo značku a stojí jako „↑ …“ na konci kapitoly → „[n] Text.“ a „slovo[n]“
+  # (místa značek podle de.wikisource: Selinde 6×, Die Böhlershöhle 1×, Der Riesenlöffel 1×)
+  ["weiße Wasser-Rosen", "weiße Wasser-Rosen[1]"], ["des Hahnenfußes goldne", "des Hahnenfußes[2] goldne"],
+  ["die Goldwurzel dort", "die Goldwurzel[3] dort"], ["Allermanharnisch und", "Allermanharnisch[4] und"],
+  ["Waldmeister kennen", "Waldmeister[5] kennen"], ["in dem Mährchen Melechsala zu lesen", "in dem Mährchen Melechsala[6] zu lesen"],
+  ["↑ Nymphaea alba L.", "[1] Nymphaea alba L."], ["↑ Ranunculus aquaticus", "[2] Ranunculus aquaticus"],
+  ["↑ Lilium martagon L.", "[3] Lilium martagon L."], ["↑ Allium victorialis.", "[4] Allium victorialis."],
+  ["↑ Asperula odorata.", "[5] Asperula odorata."], ["↑ Volksmährchen der Deutschen.", "[6] Volksmährchen der Deutschen."],
+  ["astloses Spinnenkraut", "astloses Spinnenkraut[1]"], ["↑ Anthericum Liliago.", "[1] Anthericum Liliago."],
+  ["für die Ribbe eines Riesens hält,", "für die Ribbe eines Riesens hält,[1]"], ["↑ Siehe des Herrn Hofrath", "[1] Siehe des Herrn Hofrath"],
+]
+
+["bartsch-der-satansgedanke"]
+# Celý román je 1 kapitola; originál (Staackmann, PG 49940) má 27 kapitol bez názvů (prázdné <h2>, za každou <hr class="chap">)
+# → kapitoly I–XXVII podle prvních slov kapitol v PG. Titulní list (Staackmann, Titelzeichnung Oswald Weise, Alle Rechte…,
+# tiskárna) pryč.
+zacatek = "Um die Zeit, als die ersten Jünger der Gesellschaft Jesu"
+nahradit = [
+  ["Das war am Hoch- und Domstift Salzburg", "§§KAP§§ Das war am Hoch- und Domstift Salzburg"],
+  ["In der Bibliothek des Fürstbischofs hatte Faust, wie überall, alle Bücher durchwühlt", "§§KAP§§ In der Bibliothek des Fürstbischofs hatte Faust, wie überall, alle Bücher durchwühlt"],
+  ["Es weilte damals auch das absonderlich schöne Mädchen in Salzburg", "§§KAP§§ Es weilte damals auch das absonderlich schöne Mädchen in Salzburg"],
+  ["Aber das war es, was Doktor Johann Faustus zu dem verzauberten Studenten gesagt hatte", "§§KAP§§ Aber das war es, was Doktor Johann Faustus zu dem verzauberten Studenten gesagt hatte"],
+  ["Aber sein Leben bestand nicht mehr wie ehedem aus Tollheiten, Zechgelagen, Gaukeleien und Schabernack", "§§KAP§§ Aber sein Leben bestand nicht mehr wie ehedem aus Tollheiten, Zechgelagen, Gaukeleien und Schabernack"],
+  ["Erzbischof Ernst saß erregt zwischen den beiden Gelehrten", "§§KAP§§ Erzbischof Ernst saß erregt zwischen den beiden Gelehrten"],
+  ["Wer die tiefe Frömmigkeit der Zeiten Eckharts und Taulers bedenkt", "§§KAP§§ Wer die tiefe Frömmigkeit der Zeiten Eckharts und Taulers bedenkt"],
+  ["Da war nun ein Tag des Septembers zur Zeit der „Duldt", "§§KAP§§ Da war nun ein Tag des Septembers zur Zeit der „Duldt"],
+  ["Von diesem Tage an redeten die beiden Geschwisterkinder nichts anderes, als nur mehr vom Doktor Faust", "§§KAP§§ Von diesem Tage an redeten die beiden Geschwisterkinder nichts anderes, als nur mehr vom Doktor Faust"],
+  ["Einer aber war in Salzburg, der verfolgte mit seinen mißtrauischen Augen nachdenklich das Tun Faustens", "§§KAP§§ Einer aber war in Salzburg, der verfolgte mit seinen mißtrauischen Augen nachdenklich das Tun Faustens"],
+  ["Wie leicht auszudenken ist, war bei denen Doktors in Salzburg laute und stürmische Rede", "§§KAP§§ Wie leicht auszudenken ist, war bei denen Doktors in Salzburg laute und stürmische Rede"],
+  ["Nun waren alle wieder in Salzburg außer dem Faust", "§§KAP§§ Nun waren alle wieder in Salzburg außer dem Faust"],
+  ["Faust zog am Gasthof zum Stein vorüber, wo Paracelsus, durch das Lärmen angelockt, aus seinem Fenster schaute", "§§KAP§§ Faust zog am Gasthof zum Stein vorüber, wo Paracelsus, durch das Lärmen angelockt, aus seinem Fenster schaute"],
+  ["„Es geht also nicht anders; man muß die zwei Unheimlichen gegeneinander hetzen", "§§KAP§§ „Es geht also nicht anders; man muß die zwei Unheimlichen gegeneinander hetzen"],
+  ["Senkrecht über der Vorstadt Mülln am Felsen lag, vor die Bürgerwehr geklebt, auf einer kleinen Bastion", "§§KAP§§ Senkrecht über der Vorstadt Mülln am Felsen lag, vor die Bürgerwehr geklebt, auf einer kleinen Bastion"],
+  ["Faust vernahm schon am andern Tag in der Frühe vom entsetzten Stainer, daß das Gastgebot der Ärzte übel geendet hätte", "§§KAP§§ Faust vernahm schon am andern Tag in der Frühe vom entsetzten Stainer, daß das Gastgebot der Ärzte übel geendet hätte"],
+  ["Helene Chrysoloras ließ den Kopf sinken, je mehr und leidenschaftlicher ihr junger Vetter in sie redete", "§§KAP§§ Helene Chrysoloras ließ den Kopf sinken, je mehr und leidenschaftlicher ihr junger Vetter in sie redete"],
+  ["Wer nur kann sich unterfangen, das Leid einer einzigen Nacht eines jungen Herzens abzumalen, welches liebt", "§§KAP§§ Wer nur kann sich unterfangen, das Leid einer einzigen Nacht eines jungen Herzens abzumalen, welches liebt"],
+  ["Es war ein mächtig langer Sack, wie aus dünnem geöltem Zeug, der sich gestaltete wie ein aufstehender Wurm", "§§KAP§§ Es war ein mächtig langer Sack, wie aus dünnem geöltem Zeug, der sich gestaltete wie ein aufstehender Wurm"],
+  ["Gegen den angrauenden Morgen hin ließ Faust, als er das Tal über Wörgl mehr ahnte, als erkannte", "§§KAP§§ Gegen den angrauenden Morgen hin ließ Faust, als er das Tal über Wörgl mehr ahnte, als erkannte"],
+  ["Kaum war er, der alternde Faustus, von Salzburg weggereist", "§§KAP§§ Kaum war er, der alternde Faustus, von Salzburg weggereist"],
+  ["Der verhaltene und harte Mann schwand zwar nicht zum Kniefall vor dem Weibe dahin", "§§KAP§§ Der verhaltene und harte Mann schwand zwar nicht zum Kniefall vor dem Weibe dahin"],
+  ["Das liebste Mädchen indessen wußte, wie schwere Rückfälle in die alte entsetzliche Melancholie ihr einzigster Mann hatte", "§§KAP§§ Das liebste Mädchen indessen wußte, wie schwere Rückfälle in die alte entsetzliche Melancholie ihr einzigster Mann hatte"],
+  ["Auch auf der Gasse ging es nicht geheuer zu", "§§KAP§§ Auch auf der Gasse ging es nicht geheuer zu"],
+  ["Am andern Tage war der Doktor von Innsbruck fort", "§§KAP§§ Am andern Tage war der Doktor von Innsbruck fort"],
+  ["Dann war der letzte Tag des eintausendfünfhunderteinundvierzigsten Jahres nach der Geburt des Herrn", "§§KAP§§ Dann war der letzte Tag des eintausendfünfhunderteinundvierzigsten Jahres nach der Geburt des Herrn"],
+]
+vlozit_nadpis = [["§§KAP§§ ", "II"], ["§§KAP§§ ", "III"], ["§§KAP§§ ", "IV"], ["§§KAP§§ ", "V"], ["§§KAP§§ ", "VI"], ["§§KAP§§ ", "VII"], ["§§KAP§§ ", "VIII"], ["§§KAP§§ ", "IX"], ["§§KAP§§ ", "X"], ["§§KAP§§ ", "XI"], ["§§KAP§§ ", "XII"], ["§§KAP§§ ", "XIII"], ["§§KAP§§ ", "XIV"], ["§§KAP§§ ", "XV"], ["§§KAP§§ ", "XVI"], ["§§KAP§§ ", "XVII"], ["§§KAP§§ ", "XVIII"], ["§§KAP§§ ", "XIX"], ["§§KAP§§ ", "XX"], ["§§KAP§§ ", "XXI"], ["§§KAP§§ ", "XXII"], ["§§KAP§§ ", "XXIII"], ["§§KAP§§ ", "XXIV"], ["§§KAP§§ ", "XXV"], ["§§KAP§§ ", "XXVI"], ["§§KAP§§ ", "XXVII"]]
+nazvy = {"Der Satansgedanke" = "I"}  # jinak název = název knihy
+
+["hillern-aus-eigener-kraft"]
+# Zdroj (de.wikisource, Gartenlaube 1870) má 2 technické části „I“/„II“ (Wikisource: „aus technischen Gründen … weicht von der
+# Vorlagenform ab“); originál má 35 číslovaných kapitol, jejichž nadpisy stojí v textu jako odstavce „1. Ein einziges Kind.“
+# → rozdělit podle nich (35 shod, žádná jiná). Titulek a „Von W. v. Hillern geb. Birch.“ před 1. kapitolou pryč,
+# 2× „(Fortsetzung folgt.)“ (zbytek časopiseckého vydání) pryč. Tisková chyba Gartenlaube „24. Frühlingsstürme“ = 34.
+smazat_vzor = ["^\\(Fortsetzung folgt\\.\\)$"]
+rozdelit_vzor = "^\\d{1,2}\\. \\S.{0,40}\\.$"
+uvod_pryc = true
+nazvy = {"24. Frühlingsstürme" = "34. Frühlingsstürme"}
+

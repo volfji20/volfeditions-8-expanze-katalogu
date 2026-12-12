@@ -1,0 +1,777 @@
+# Ruční opravy stažených zdrojů DE (opravy_zdroju.py; agent E, 10. 12. 2026). Bez záznamu se u DE odstraňují jen patičky.
+
+[kleist-ausgewahlte-schriften]
+vyhodit_kapitoly = "^(German books in London.*|Ausgewählte Schriften)$"
+vlozit_nadpis = [["Die heilige Cäcilie\noder\ndie Gewalt der Musik\n(Eine Legende)", "Die heilige Cäcilie oder die Gewalt der Musik"]]
+
+[mann-der-zauberberg-erster-band]
+konec = "Und trat hinaus."
+
+[mann-der-zauberberg-zweiter-band]
+konec = "FINIS OPERIS"
+
+[mann-tonio-kroger-erstausgabe]
+vyhodit_kapitoly = "^(Werke von Thomas Mann|In »Fischers Romanbibliothek«:|Fischers illustrierte Bücher:)$"
+
+[hauff-der-mann-im-mond-oder-der-zug-des-herzens-ist-des-schicksals-stimm]
+vyhodit_kapitoly = "^ZWEITER TEIL\\.$"
+
+["morike-aus-der-jugendzeit"]
+# poznámky přepisovatele (2×), motto edice, titulní list s Copyright 1920 pryč; seznam změn na konci odstraňují patičky
+vyhodit_kapitoly = "^Aus der Jugendzeit;? Historie von der schönen Lau$"
+nazvy = {"Inhalt. – Aus der Jugendzeit – Selbstgeständnis." = "Aus der Jugendzeit – Selbstgeständnis."}
+# čísla poznámek v textu pryč, a s nimi i osiřelé vysvětlivky 1)–7) na konci Historie
+nahradit = [["ferndigen1)", "ferndigen"], ["Kappis2)", "Kappis"], ["Öhrn3)", "Öhrn"], ["Jäst4)", "Jäst"], ["gwä5)", "gwä"], ["Teichel6)", "Teichel"], ["Seilers7)", "Seilers"]]
+smazat_odstavce = ["1) vom vorigen.", "2) Kohl.", "3) Hausflur.", "4) Zorn.", "5) Nicht gewesen.", "6) Wasserleitungsröhren.", "7) Mit den Seilersleuten."]
+
+["schiller-briefe-schillers-und-goethes-an-a-w-schlegel-aus-den-jahren-179"]
+# tiráž uprostřed Goethových dopisů
+smazat_odstavce = ["Bonn, gedruckt bei Carl Georgi."]
+
+["kleist-heinrich-von-kleist-s-politische-schriften-und-andere-nachtrage-z"]
+# tvrdé zalomení řádků → mezera (verše jsou zde po řádcích v samostatných odstavcích); věnování se vrátí do řádků
+nahradit_vzor = [["\\n", " "]]
+nahradit = [
+  ["Friedrich von Raumer zur Feier seines sechszigjährigen Amtsjubiläums am 8. December 1861 in aufrichtiger Verehrung gewidmet von dem Herausgeber.", "Friedrich von Raumer\nzur Feier\nseines sechszigjährigen Amtsjubiläums\nam 8. December 1861\nin aufrichtiger Verehrung\ngewidmet\nvon\ndem Herausgeber."],
+]
+# titulní list, mezititul „Nachtrag zu H. v. Kleist’s Werken“ a tiráž tiskárny pryč (poznámky přepisovatele na konci odstraňují patičky; „Anmerkungen.“ jsou Köpkeho a zůstávají)
+smazat_odstavce = ["Mit einer Einleitung zum ersten Mal herausgegeben von Rudolf Köpke.", "Berlin, 1862. Verlag von A. Charisius. Lüderitz’sche Buchhandlung.", "Nachtrag zu Heinrich von Kleist’s Werken.", "Berlin, Druck von Gustav Schade. Marienstraße Nr. 10."]
+# 1. kapitola (věnování Raumerovi) by jinak dostala název „I“ (jméno autora v názvu)
+nazvy = {"Heinrich von Kleist’s Politische Schriften und andere Nachträge zu seinen Werken." = "Widmung", "Inhalt. – Einleitung. – I." = "Einleitung. – I.", "2. [Aufruf.]" = "2. Aufruf."}
+
+["hofmannsthal-gedichte"]
+# „…“ v krátkém názvu by vedlo ke sloučení s předchozí básní (opravy_zdroju.py), proto „...“
+nazvy = {"INHALT – DIE GESAMMELTEN GEDICHTE – VORFRÜHLING" = "DIE GESAMMELTEN GEDICHTE – VORFRÜHLING", "DEIN ANTLITZ …" = "DEIN ANTLITZ ...", "MANCHE FREILICH …" = "MANCHE FREILICH ..."}
+smazat_odstavce = ["Gedruckt bei\nPoeschel & Trepte\nin Leipzig"]
+# „Idylle“ je v nahrané LP_DE_0099 (Der Tod des Tizian. Idylle) – překryv pryč (agent E, 10. 12.)
+vyhodit_kapitoly = "^IDYLLE$"
+
+["goethe-briefe-von-goethe-an-lavater-aus-den-jahren-1774-bis-1783"]
+smazat_vzor = ["^Die Verlagshandlung wird für den beigefügten Anhang", "^\\[2\\] Siehe den Anhang\\.$"]
+# dopisy Reichovi jsou celé v LP_DE_0245 (Briefe an Leipziger Freunde) – překryv pryč (agent E, 10. 12.)
+konec = "ern und Ausschneiden noch unendlich verrenkten Weiblichkeit?"
+# tvrdé zalomení řádků → mezera; nápis a seznam se vrátí do řádků (poznámky přepisovatele na konci odstraňují patičky)
+nahradit_vzor = [["\\n", " "]]
+nahradit = [
+  ["FORTUNAE DUCI REDUCI NATISQUE GENIO ET TERMINO EX VOTO.", "FORTUNAE\nDUCI REDUCI\nNATISQUE\nGENIO\nET\nTERMINO\nEX VOTO."],
+  ["auch gut werde.[2] Verlaß", "auch gut werde. Verlaß"],
+  ["Prinz Ferdinand. Erbprinz von Hanau. Marckgraf v. Baden. Marckgräfinn. Edelsheim. Fürst v. Dessau vor allen. Seinen Sohn. Waltersee. Pfeffel. Lersé. Caliostro. Brankoni. Bode. Frau von Diede. Etwa iemand neues &c.", "Prinz Ferdinand.\nErbprinz von Hanau.\nMarckgraf v. Baden.\nMarckgräfinn.\nEdelsheim.\nFürst v. Dessau vor allen.\nSeinen Sohn.\nWaltersee.\nPfeffel.\nLersé.\nCaliostro.\nBrankoni.\nBode.\nFrau von Diede.\nEtwa iemand neues &c."],
+]
+smazat_odstavce = ["Briefe Goethe’s an Lavater."]
+
+["rilke-auguste-rodin-mit-96-vollbildern"]
+# seznam 96 obrázků (2×) a poděkování za obrázky pryč, obrázky v knize nejsou
+vyhodit_kapitoly = "^ABBILDUNGEN$"
+smazat_vzor = ["^1\\. SARGENT: BILDNIS RODINS", "^Die Auswahl der Abbildungen ist in Gemeinschaft mit Rodin erfolgt"]
+nahradit = [["Zusammenfassun-gen", "Zusammenfassungen"], ["zusammen-nimmt", "zusammennimmt"]]
+
+["goethe-die-laune-des-verliebten-ein-schaferspiel-in-versen-und-einem-akt"]
+nahradit = [["daß sle mit dem Kopfputze", "daß sie mit dem Kopfputze"], ["Lamon [faßt Egle bei der Hand, sie fortzuführen]. Ach, laß sie doch nur gehn! Vor Bosheit möcht' ich sterben; Da muß sie einem nun den schönen Tanz verderben! Den Tanz mit Rechts und Links, sie kann ihn ganz allein, Wie sich's gehört; ich hofft auf sie, nun fällt's ihr ein, Zu Haus zu bleiben! Komm, ich mag ihr nichts mehr sagen.", "Lamon [faßt Egle bei der Hand, sie fortzuführen].\nAch, laß sie doch nur gehn! Vor Bosheit möcht' ich sterben;\nDa muß sie einem nun den schönen Tanz verderben!\nDen Tanz mit Rechts und Links, sie kann ihn ganz allein,\nWie sich's gehört; ich hofft auf sie, nun fällt's ihr ein,\nZu Haus zu bleiben! Komm, ich mag ihr nichts mehr sagen."]]
+
+["goethe-goethes-briefe-an-leipziger-freunde"]
+# „LXV.“ mezi XLIV. a XLVI. = XLV.; názvy s * nebo [n] (podíl „smetí“ v krátkém názvu > 0,3) by opravy_zdroju.py
+# sloučil s předchozí kapitolou, proto bez značky (hvězdička = dopis psaný Goethem vlastnoručně, viz úvod)
+nazvy = {"LXV." = "XLV.", "IV.[116]" = "IV.", "VII.[120]" = "VII.", "I.[129]" = "I.", "II.[154]" = "II.", "*XIX." = "XIX.", "*XXV.[252]" = "XXV.", "*XXVI." = "XXVI.", "*XXXI." = "XXXI."}
+
+# Spojené díly (agent E, 10. 12.): označit začátky dílů
+["gerstacker-der-erbe".nazvy]
+"1. Beim Frühstück." = "Erster Band – 1. Beim Frühstück."
+"1. Am Krankenbett." = "Zweiter Band – 1. Am Krankenbett."
+"1. Neue Fäden." = "Dritter Band – 1. Neue Fäden."
+
+["gerstacker-pfarre-und-schule".nazvy]
+"Erstes Kapitel. Einleitung." = "Erster Band – Erstes Kapitel. Einleitung."
+"Erstes Kapitel. Die Kaffeegesellschaft." = "Zweiter Band – Erstes Kapitel. Die Kaffeegesellschaft."
+"Erstes Kapitel. Die Treibjagd." = "Dritter Band – Erstes Kapitel. Die Treibjagd."
+
+["chownitz-colestine-oder-der-eheliche-verdacht".nazvy]
+"Erstes Kapitel. Eine Morgenszene auf dem Wasserglacis." = "Erster Theil – Erstes Kapitel. Eine Morgenszene auf dem Wasserglacis."
+"Erstes Kapitel. Edmund und einer seiner besten Freunde." = "Zweiter Theil – Erstes Kapitel. Edmund und einer seiner besten Freunde."
+
+["zschokke-die-schwarzen-bruder".nazvy]
+"Erster Abschnitt.1) – Erstes Kapitel. Der rothe Mantel." = "Erster Theil – Erster Abschnitt – Erstes Kapitel. Der rothe Mantel."
+"Erster Abschnitt. – Erstes Kapitel. Seelengröße." = "Zweiter Theil – Erster Abschnitt – Erstes Kapitel. Seelengröße."
+"Erster Abschnitt. – Erstes Kapitel. Die Auferstehung." = "Dritter Theil – Erster Abschnitt – Erstes Kapitel. Die Auferstehung."
+
+["gerstacker-der-erbe"]
+smazat_vzor = ["^Druck von G\\. Pätz in Naumburg.{0,12}$"]
+
+["gerstacker-pfarre-und-schule"]
+smazat_vzor = ["^Druck von Breitkopf und Härtel in Leipzig\\.$"]
+
+["gerstacker-huben-und-druben"]
+vyhodit_kapitoly = "^Hüben und Drüben\\.?$"
+smazat_vzor = ["^Leipzig, Druck von Giesecke & Devrient\\.$"]
+
+["chownitz-colestine-oder-der-eheliche-verdacht"]
+vyhodit_kapitoly = "^Cölestine, oder der eheliche Verdacht\\.?$"
+smazat_vzor = ["^Gedruckt bei Friedrich Andrä\\.$"]
+
+["zschokke-die-schwarzen-bruder"]
+smazat_vzor = ["^Eine abentheuerliche Geschichte\\nvon\\nM\\. J\\. R\\.$", "^Berlin und Frankfurt, bei Johann Andreas Kunze\\.$"]
+
+# Vlna 2 (agent E, 10. 12.): Wikisource – nadpisy kapitol jen jako odstavce
+["spielhagen-was-will-das-werden"]
+rozdelit_vzor = "^((Erstes|Zweites|Drittes|Viertes|Fünftes|Sechstes|Siebentes|Achtes|Neuntes) Buch\\.?|\\d{1,2}\\.)$"
+uvod_pryc = true
+# subagent E 10. 12.: kap. 7 Siebentes Buch – věta rozdělená zlomem strany → sloučit; 7. kniha má v předloze čísla 7, 10, 11
+# (text souvislý, nic nechybí) → přečíslováno 10 → 8, 11 → 9 (indexy po rozdělení)
+nahradit = [["Sein schönes Gesicht hatte sich wenig verändert, außer daß es", "Sein schönes Gesicht hatte sich wenig verändert, außer daß es einen freundlicheren Ausdruck zu haben schien, wenigstens jetzt hatte, als er mir lächelnd die Hand reichte, hinzufügend: „Jedenfalls bin ich mir keiner Schuld bewußt.“"]]
+smazat_odstavce = ["einen freundlicheren Ausdruck zu haben schien, wenigstens jetzt hatte, als er mir lächelnd die Hand reichte, hinzufügend: „Jedenfalls bin ich mir keiner Schuld bewußt.“"]
+nazvy_poradi = {68 = "8", 69 = "9"}
+
+["spielhagen-was-die-schwalbe-sang"]
+rozdelit_vzor = "^\\d{1,2}\\.$"
+uvod_pryc = true
+
+# Vlna 2, dávka de-af (agent E, 10. 12.): titulní listy, tiráže a reklamy nakladatelů pryč
+["keller-das-verlorene-lachen"]
+vyhodit_kapitoly = "^Das verlorene Lachen\\.?$"
+
+["ebner-eschenbach-dorf-und-schlossgeschichten"]
+# Der Kreisphysicus (kap. 0–4) a Er laßt die Hand küssen jsou v nahrané LP_DE_0142 → pryč i s jejich poznámkami [1]–[6]
+ponechat_kapitoly = [5, 27]
+vyhodit_kapitoly = "^Er laßt die Hand küssen\\.$"
+smazat_vzor = ["^Druck von G\\. Bernstein in Berlin\\.$", "^\\[[1-7]\\] (Großmütterchen|Andersgläubiger|Esel|Lieber Herr!|Mein Seelchen|Ein Riese|Polen)\\.?$"]
+nahradit = [["Lechi\u2060[7]", "Lechi"]]
+
+["ebner-eschenbach-dorf-und-schlossgeschichten".nazvy]
+"Inhalt. – Der Kreisphysicus. – I." = "Der Kreisphysicus. – I."
+
+["freytag-das-nest-der-zaunkonige"]
+smazat_vzor = ["^Druck von August Pries in Leipzig\\.$"]
+konec = "[5] Der Sauhirt schneidet Reiser."
+
+["rosegger-erdsegen"]
+vyhodit_kapitoly = "^Erdsegen\\.?$"
+konec = "oller Durst und Dankbarkeit für dich, du alter treuer Knabe."
+
+["rosegger-die-forsterbuben"]
+konec = "Elias und Fridolin Rufmann.«"
+
+["rosegger-sonderlinge"]
+vyhodit_kapitoly = "^Sonderlinge\\.?$"
+konec = "so lange leben will, bis die Leute gescheiter geworden sind."
+
+# Thoma: ediční pravidla Wikizdrojů a titulní list pryč; dopisy rozdělené podle prvního řádku adresy
+["thoma-briefwechsel-eines-bayrischen-landtagsabgeordneten"]
+zacatek = "Gelibte Leser"
+vlozit_nadpis = [
+  ["Gelibte Leser", "Gelibte Leser"],
+  ["An Wollgeborn", "An Wollgeborn"],
+  ["An den wohlgebornen Herrn", "An den wohlgebornen Herrn"],
+  ["An hochwierden hern", "An hochwierden hern"],
+  ["An Wollgeborn", "An Wollgeborn"],
+  ["An Herrn Bechler Gorbinian", "An Herrn Bechler Gorbinian"],
+  ["An hern Jozef Filser", "An hern Jozef Filser"],
+  ["An Hern Bechler Gorbinian", "An Hern Bechler Gorbinian"],
+  ["An den hochwierningen Gabidlforsdand und geischlingen Rad Dobias Angerer", "An den hochwierningen Gabidlforsdand und geischlingen Rad Dobias Angerer"],
+  ["An den Bechler Gorbinian", "An den Bechler Gorbinian"],
+  ["An hochwierningen Hern Bfahrer", "An hochwierningen Hern Bfahrer"],
+  ["An Hern Klämend Fischer, Schuhlerer", "An Hern Klämend Fischer, Schuhlerer"],
+  ["An Wollgeborn", "An Wollgeborn"],
+  ["An Wollgeborn", "An Wollgeborn"],
+  ["An Ekselenz", "An Ekselenz"],
+  ["An Hern Gorbinian Bechler", "An Hern Gorbinian Bechler"],
+  ["An Hern Jozef Filser", "An Hern Jozef Filser"],
+  ["An hochwiern hern Bfahrer", "An hochwiern hern Bfahrer"],
+  ["An den hochwierningen Gabidlforsdand", "An den hochwierningen Gabidlforsdand"],
+  ["An hern Schtazionskommadand", "An hern Schtazionskommadand"],
+  ["An hern", "An hern"],
+  ["An Mari Filserin Ögonohmsgathin", "An Mari Filserin Ögonohmsgathin"],
+  ["Bolidische Gedangen", "Bolidische Gedangen"],
+]
+
+# Dávka de-ai (agent E, 10. 12.): cizí texty (předmluva Lottiga, esej Hanse Francka †1964) a reklamy pryč
+["rosegger-der-adlerwirt-von-kirchbrunn"]
+vyhodit_kapitoly = "^Peter Rosegger: – Der Adlerwirt von Kirchbrunn\\.$"
+konec = "ichen Erfahrungen der Vergangenheit in der Zukunft sich zunutze mache."
+smazat_vzor = ["^Druck von Grimme & Trömel in Leipzig\\.$"]
+
+["rosegger-der-adlerwirt-von-kirchbrunn".nazvy]
+"Der Adlerwirt von Kirchbrunn. Eine Dorfgeschichte. – 1. Abschnitt." = "1. Abschnitt."
+
+["altenberg-neues-altes"]
+vyhodit_kapitoly = "^(PETER ALTENBERG Von Hans Franck|Werke von Peter Altenberg)"
+
+["lasker-schuler-gesichte"]
+konec = "Morgen Mittwoch acht Uhr, große Galavorstellung."
+
+["huch-das-judengrab"]
+konec = "er weite Mantel meines Vaters sich wie ein Vorhang über mir herabgelassen hatte."
+
+["gerstacker-aus-zwei-welttheilen"]
+smazat_vzor = ["^Druck von Breitkopf und Härtel in Leipzig\\.$"]
+
+# Uhland: poznámkový aparát přilepený k poslední kapitole → vlastní kapitola „Anmerkungen“
+["uhland-walther-von-der-vogelweide"]
+nahradit = [["[A] Das Treffendste, was mir bekannt ist", "⟦ANM⟧[A] Das Treffendste, was mir bekannt ist"]]
+vlozit_nadpis = [["⟦ANM⟧", "Anmerkungen"]]
+smazat_odstavce = ["Walther von der Vogelweide"]
+
+# Felsenbildnis (v Buch der Novellen I), Als Hans der Grete schrieb a Die guldene Grete (ve Feierabende) – překryv pryč
+["rosegger-geschichten-aus-steiermark"]
+vyhodit_kapitoly = "^(Inhalt\\. – Das Felsenbildnis|Als Hans der Grete schrieb\\.$|Die guldene Grete\\.$)"
+konec = "d frei sich durch die Welt bettelte — stolz, ein hoher Herr."
+
+# subagent E 10. 12. (nálezy redaktorů)
+["kraus-die-demolirte-literatur"]  # jen brožura 1899; časopisecká verze, úvod Wikisource a aparát Braakenburg (Kösel 1979) pryč
+vyhodit_kapitoly = "^(Die demolirte Literatur|Erstausgabe: Wiener Zeitschrift, 1896/97)$"
+smazat_vzor = ["^Br\\. 1 Die demolirte Literatur Fünfte Auflage\\. Wien 1899\\. Verlag von A\\. Bauer$"]
+
+["kraus-die-demolirte-literatur".nazvy]
+"Zweitfassung: Broschüre, A. Bauer, 1899" = "Die demolirte Literatur"
+
+# subagent E 10. 12.
+["zschokke-abaellino-der-grosse-bandit"]  # kap. 20–23: natvrdo zalomené řádky (jinde v knize \n není) → mezera
+nahradit_vzor = [["\n", " "]]
+vyhodit_kapitoly = "^Innhalt\\.$"
+konec = "übrig Märchen zu erzählen? —"
+
+# subagent E 10. 12.
+["huch-lebenslauf-des-heiligen-wonnebald-puck"]
+smazat_vzor = ["^Eine Erzählung\\nvon\\nRicarda Huch$", "^Im Insel-Verlag zu Leipzig$", "^21\\. bis 30\\. Tausend\\n"]
+
+# subagent E 10. 12.
+["sudermann-stein-unter-steinen"]  # kap. 0 reklama Cotta, kap. 1 titulní list s Copyright 1905
+vyhodit_kapitoly = "^Stein unter Steinen$"
+
+# subagent E 10. 12.
+["altenberg-prodromos"]
+smazat_vzor = ["^PETER ALTENBERG / PRÒDRŎMŎS$"]
+nahradit = [["ungestörter Schal in sauerstoffreiner Luft", "ungestörter Schlaf in sauerstoffreiner Luft"]]
+
+# subagent E 10. 12.
+["ganghofer-dschapei"]  # popisky ilustrací (text je v knize i na svém místě)
+smazat_vzor = ["\\(S\\. 86\\.\\)$", "\\(S\\. 98\\.\\)$"]
+
+# subagent E 10. 12.
+["bonsels-blut"]  # kap. 0 tiráž DVA 1923 / Copyright 1914; za „Ende.“ seznam oprav přepisovatele
+spojit_zalomene = 45  # E 10. 12.: zalomení prózy, verše (řádky < 45 znaků) zůstávají
+vyhodit_kapitoly = "^Blut$"
+konec = "Ende."
+
+# subagent E 10. 12.
+["rosegger-feierabende"]  # titulní list, samostatné názvy částí (předmluva části nese název části), zdvojené iniciály, tiráž
+vyhodit_kapitoly = "^(Feierabende\\.|I\\. Theil\\. Sommerabende\\.|II\\. Theil\\. Winterabende\\.)$"
+smazat_vzor = ["^[A-ZÄÖÜ]$", "^K\\. k\\. Hofbuchdruckerei Carl Fromme in Wien\\.$"]
+
+["rosegger-feierabende".nazvy]
+"Sommerabende." = "I. Theil. Sommerabende."
+"Winterabende." = "II. Theil. Winterabende."
+
+# subagent E 10. 12.
+["rosegger-das-buch-der-novellen-erster-band"]  # titulní list, zdvojené iniciály, reklama Staackmann za koncem
+vyhodit_kapitoly = "^Das Buch der Novellen\\.$"
+smazat_vzor = ["^[A-ZÄÖÜ]$"]
+konec = "„Das Leben siegt!“"
+
+["rosegger-das-buch-der-novellen-erster-band".nazvy]
+"Inhalt des ersten Bandes. – Die Harfenspieler." = "Die Harfenspieler."
+
+# E 10. 12.: kap. „19.“ odst. 0–36 = cizí román z Gartenlaube (Schilcher, Rutenberg…) → pryč; dopisy jako kapitoly
+["heyse-marthas-briefe-an-maria"]
+smazat_vzor = [
+  "^Die\\ Drei,\\ die\\ zu\\ den\\ Mandarinen\\ gegangen\\ waren,\\ kamen\\ vom\\ Ha",
+  "^„Endlich!“\\ sagte\\ Rutenberg\\ und\\ nahm\\ es\\ ihm\\ aus\\ der\\ Hand\\.\\ „Du",
+  "^„Hab'\\ so\\ eine\\ Ahnung!“",
+  "^Rutenberg\\ öffnete\\ die\\ Depesche\\ und\\ las\\ sie\\ vor:\\ „Heute,\\ mit\\ ",
+  "^„Siehst\\ du\\ wohl,\\ sie\\ sind\\ es!\\ Lakonisch,\\ aber\\ deutlich\\.\\ Schi",
+  "^Fritz\\ deutete\\ mit\\ dem\\ Arm\\ hinaus\\.\\ „Der\\ Dampfer\\ hält\\ bei\\ der\\ ",
+  "^„Richtig!“\\ rief\\ Rutenberg,\\ der\\ an\\ die\\ Brüstung\\ stürzte\\ und\\ h",
+  "^Er\\ sprach\\ das\\ Wort\\ nicht\\ zu\\ Ende\\.\\ Eben\\ kam\\ ihm\\ Arthurs\\ Gesic",
+  "^Schilcher\\ war\\ auch\\ an\\ die\\ Brüstung\\ getreten,\\ noch\\ immer\\ sein",
+  "^Er\\ wollte\\ sich\\ schon\\ in\\ Bewegung\\ setzen,\\ doch\\ Rutenberg\\ hiel",
+  "^Er\\ stieß\\ seinen\\ Schilcher\\ freundschaftlich\\ zurück\\ und\\ ging\\ a",
+  "^Schilcher\\ sah\\ ihn\\ hinuntersteigen,\\ sah\\ die\\ andern\\ landen\\.\\ Pa",
+  "^„O\\ nein,\\ sagte\\ Fritz\\ Waldeck\\.\\ „das\\ müssen\\ Sie\\ nicht\\.\\ Mein\\ Zi",
+  "^„Was\\?\\ Sie\\ wollen\\ fort\\?“",
+  "^Auch\\ Schilcher\\ war\\ erschrocken\\.\\ Gertrud\\ sah\\ den\\ jungen\\ Mann\\ ",
+  "^Wie\\ rührend\\ freundlich\\ schauen\\ Sie\\ mich\\ an,\\ Herr\\ Oberappella",
+  "^„Warum\\ müssen\\ Sie\\?\\ …“",
+  "^„Meine\\ Reisegesellschaft,\\ in\\ Pompeji\\ …\\ morgen\\ wollen\\ sie\\ nac",
+  "^Schilcher\\ ließ\\ verzagend\\ den\\ Kopf\\ hängen\\.\\ So\\ gefällt\\ mir‘s!\\ ",
+  "^„Und\\ was\\ wollen\\ Sie\\ dann\\ zu\\ Hause\\?\\ fragte\\ er\\ verdrießlich\\.",
+  "^Fritz\\ Waldeck\\ lächelte,\\ ihm\\ war\\ selber\\ nicht\\ gut\\ dabei\\.\\ „Was",
+  "^„Und\\ was\\ lernen\\ Sie\\ denn\\ eigentlich,\\ wenn\\ ich\\ fragen\\ darf\\?“",
+  "^„So\\ ungefähr\\ Kunstgeschichte,“\\ erwiderte\\ Fritz,\\ die\\ Achseln\\ ",
+  "^„Kann\\ ich\\ ihm\\ gar\\ nicht\\ verdenken,“\\ brummte\\ Schilcher\\.\\ „Und\\ ",
+  "^„Mein\\ Onkel\\ hat's,\\ er\\ will\\ aber\\ durchaus\\ Vater\\ an\\ mir\\ spiele",
+  "^„Kann's\\ ihm\\ auch\\ nicht\\ verdenken,“\\ fiel\\ Schilcher\\ ein\\.\\ „Aber",
+  "^Man\\ hörte\\ jetzt\\ Wilds\\ und\\ Rutenbergs\\ Stimmen,\\ die\\ beiden\\ sti",
+  "^„Aber\\ das\\ ist\\ ja\\ ein\\ Felsenmärchen“\\ sagte\\ Wild,\\ der\\ entgegen",
+  "^Schilcher\\ drückte\\ ihm\\ die\\ Hand,\\ dann\\ streichelte\\ er\\ ihm\\ mit\\ ",
+  "^Etwas\\ atemlos\\ keuchte\\.\\ nun\\ auch\\ Lugau\\ zur\\ Terrasse\\ hinauf;\\ e",
+  "^„Bin\\ ich\\ noch\\ am\\ Geben\\?“",
+  "^„Ja\\.\\ –\\ Sehen\\ Sie\\ mich\\ an\\.\\ Wild\\ behauptet,\\ ich\\ wär'\\ auf\\ der\\ l",
+  "^Schilcher\\ betrachtete\\ den\\ kleinen\\ dicken\\ Mann\\ mit\\ ernsten\\ Na",
+  "^Alle\\ hatten\\ die\\ Höhe\\ erreicht,\\ alles\\ begrüßte\\ sich,\\ Rutenber",
+  "^„Bei\\ Gott,\\ ein\\ Irrtum\\ ist\\ nicht\\ mehr\\ möglich,“\\ sagte\\ Wild,\\ d",
+  "^„Gefahr\\?\\ Wieso\\?“\\ fragte\\ Schilcher\\.",
+  "^Rutenberg,\\ der\\ Schilcher\\ gegenüberstand,\\ winkte\\ ihm\\ heimlich",
+]
+smazat_odstavce = ["Marthas Briefe an Maria.", "Fünfter Brief.", "Sechster Brief."]
+nahradit = [["Es hat mir sehr wohlgethan, liebste Freundin,", "13. Oktober abends. Es hat mir sehr wohlgethan, liebste Freundin,"], ["↑ Vor 31 Jahren", "⟦ANM⟧↑ Vor 31 Jahren"]]  # „D. Red.“ po novém stažení (10. 12.) už není nadpis
+vlozit_nadpis = [["⟦ANM⟧", "Anmerkungen"], ["Erster Brief.", "Erster Brief."], ["Zweiter Brief.", "Zweiter Brief."], ["Dritter Brief.", "Dritter Brief."], ["Vierter Brief.", "Vierter Brief."], ["Siebenter Brief.", "Siebenter Brief."], ["Achter Brief.", "Achter Brief."], ["Neunter Brief.", "Neunter Brief."], ["Zehnter Brief.", "Zehnter Brief."]]
+
+["heyse-marthas-briefe-an-maria".nazvy]
+"Marthas Briefe an Maria" = "Vorbemerkung"
+"13. Oktober abends." = "Fünfter Brief."
+"19." = "Sechster Brief."
+
+# Dávka de-aj (E, 10. 12. noc): tiráže a titulní řádky pryč
+["gerstacker-kreuz-und-quer"]
+smazat_vzor = ["^Leipzig, Druck von Giesecke & Devrient\\.$", "^\\[\\d+\\]:\\s*$"]
+
+["mollhausen-engelid"]
+vyhodit_kapitoly = "^Engelid\\.$"
+
+["mollhausen-das-haus-in-der-schlucht"]
+smazat_odstavce = ["Das Haus in der Schlucht.", "Von Balduin Möllhausen."]
+
+["lewald-josias"]
+smazat_odstavce = ["Nachdruck verboten. Alle Rechte vorbehalten."]
+
+["heyse-lorenz-und-lore"]
+smazat_odstavce = ["Lorenz und Lore.", "Von Paul Heyse."]
+
+["suttner-ketten-und-verkettungen"]
+smazat_odstavce = ["Novellette von B. Oulot."]
+
+# ---------- vlna 3, dávka de-v3-2 (subagent E, 11. 12. 2026) ----------
+# Návrhy oprav zdrojů de, dávka de-v3-2 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/de/opravy.toml (čte opravy_zdroju.py).
+# Všechny vzory ověřeny simulací main() z opravy_zdroju.py (trh de) nad data/cache/zdroje-surove/<slug>.json; každý najde přesně, co má.
+# „nazvy“ je v opravy_zdroju.py slovník, proto podtabulka [".nazvy"].
+
+["heimburg-antons-erben"]
+# Zdroj = de.wikisource „Antons Erben“ (Die Gartenlaube 1898, Heft 1–14), technicky rozdělený na podstránky /I a /II → 2 kapitoly.
+# Gartenlaube nemá číslované kapitoly; oddíly děj odděluje vodorovnou čarou ({{line|5}}): 14 v části /I, 15 v /II (+ závěrečná).
+# Hranice /I–/II (konec 7. pokračování, „„Christel!“ stöhnt er.“ → „Auf der Landstraße fährt ein Wagen“, o půl roku později)
+# je zároveň předěl děje. Celkem tedy 31 oddílů → kapitoly I–XXXI. Před každý první odstavec za čarou se vloží značka
+# (nahradit, každá ×1) a vlozit_nadpis ji promění v nadpis (značka se spotřebuje, text odstavce zůstane celý).
+# Podnadpis časopisu „Roman von W. Heimburg.“ (1. odstavec) pryč.
+smazat_odstavce = ["Roman von W. Heimburg."]
+nahradit = [
+  ["Anton – seine alte Mutter, die verwitwete", "§II§Anton – seine alte Mutter, die verwitwete"],
+  ["Am andern Morgen, als Anton in Braunschweig ist", "§III§Am andern Morgen, als Anton in Braunschweig ist"],
+  ["Zwei Jahre sind verflossen. Es ist an einem kalten", "§IV§Zwei Jahre sind verflossen. Es ist an einem kalten"],
+  ["Bei Pastors hat die Kunde von dem Verkauf Wartaus", "§V§Bei Pastors hat die Kunde von dem Verkauf Wartaus"],
+  ["Fräulein Tonette sitzt an diesem Abend im Zimmer", "§VI§Fräulein Tonette sitzt an diesem Abend im Zimmer"],
+  ["Was Christel im Pfarrhaus gesehen und gehört", "§VII§Was Christel im Pfarrhaus gesehen und gehört"],
+  ["Droben in ihrer Mädchenstube", "§VIII§Droben in ihrer Mädchenstube"],
+  ["Das Weihnachtsfest ist vorübergezogen, ganz still.", "§IX§Das Weihnachtsfest ist vorübergezogen, ganz still."],
+  ["Am folgenden Tage steht sie wieder fest auf ihren Füßen", "§X§Am folgenden Tage steht sie wieder fest auf ihren Füßen"],
+  ["Auf dem Gottesacker sind die Leidtragenden", "§XI§Auf dem Gottesacker sind die Leidtragenden"],
+  ["Es ist gerade, als ob es in der Luft liege", "§XII§Es ist gerade, als ob es in der Luft liege"],
+  ["Sie ist fort und bleibt fort – Mohrmanns lassen sich scheiden!", "§XIII§Sie ist fort und bleibt fort – Mohrmanns lassen sich scheiden!"],
+  ["Am fünften März haben die Altwitzer reisen wollen", "§XIV§Am fünften März haben die Altwitzer reisen wollen"],
+  ["Vor dem „Hotel Schweizerhof“ in Luzern", "§XV§Vor dem „Hotel Schweizerhof“ in Luzern"],
+  ["Am folgenden Tage lernt Frau Pastorin die Wirtschaft kennen", "§XVII§Am folgenden Tage lernt Frau Pastorin die Wirtschaft kennen"],
+  ["Im Speisezimmer auf Schloß Wartau brennen die Lampen", "§XVIII§Im Speisezimmer auf Schloß Wartau brennen die Lampen"],
+  ["Nun ist’s einen Tag vor der Taufe.", "§XIX§Nun ist’s einen Tag vor der Taufe."],
+  ["Wie das tobt in den Lüften auf einmal!", "§XX§Wie das tobt in den Lüften auf einmal!"],
+  ["„Nur Mut, die Sonne muß wieder scheinen,“ hat Anton", "§XXI§„Nur Mut, die Sonne muß wieder scheinen,“ hat Anton"],
+  ["Anton hat am Begräbnistage einen Kranz geschickt", "§XXII§Anton hat am Begräbnistage einen Kranz geschickt"],
+  ["Ueber Wartau liegt der Novemberhimmel", "§XXIII§Ueber Wartau liegt der Novemberhimmel"],
+  ["„So! Nun sind wir ja so weit,“ sagt Fräulein Tonette", "§XXIV§„So! Nun sind wir ja so weit,“ sagt Fräulein Tonette"],
+  ["Der Winter schleicht vorüber, furchtbar öde und still.", "§XXV§Der Winter schleicht vorüber, furchtbar öde und still."],
+  ["Anton sitzt die halbe Nacht auf mit seinem Inspektor", "§XXVI§Anton sitzt die halbe Nacht auf mit seinem Inspektor"],
+  ["Wieder einmal Herbst, Spätherbst!", "§XXVII§Wieder einmal Herbst, Spätherbst!"],
+  ["Christel schleppt sich ein paar Tage weiter", "§XXVIII§Christel schleppt sich ein paar Tage weiter"],
+  ["Das ist eine Lust in der Kinderstube des Rödershofes!", "§XXIX§Das ist eine Lust in der Kinderstube des Rödershofes!"],
+  ["Scorodowo heißt das Gut", "§XXX§Scorodowo heißt das Gut"],
+  ["„Die Frau is kein Mannsen mehr, die Frau is ein Weibsen", "§XXXI§„Die Frau is kein Mannsen mehr, die Frau is ein Weibsen"],
+]
+vlozit_nadpis = [["§II§", "II"], ["§III§", "III"], ["§IV§", "IV"], ["§V§", "V"], ["§VI§", "VI"], ["§VII§", "VII"], ["§VIII§", "VIII"], ["§IX§", "IX"], ["§X§", "X"], ["§XI§", "XI"], ["§XII§", "XII"], ["§XIII§", "XIII"], ["§XIV§", "XIV"], ["§XV§", "XV"], ["§XVII§", "XVII"], ["§XVIII§", "XVIII"], ["§XIX§", "XIX"], ["§XX§", "XX"], ["§XXI§", "XXI"], ["§XXII§", "XXII"], ["§XXIII§", "XXIII"], ["§XXIV§", "XXIV"], ["§XXV§", "XXV"], ["§XXVI§", "XXVI"], ["§XXVII§", "XXVII"], ["§XXVIII§", "XXVIII"], ["§XXIX§", "XXIX"], ["§XXX§", "XXX"], ["§XXXI§", "XXXI"]]
+
+["heimburg-antons-erben".nazvy]
+"Antons Erben." = "I"
+"II – II" = "XVI"
+
+["roda-schwabylon-oder-der-sturmfreie-junggeselle"]
+# Titulní list (podtitul, „1921“, „Rösl & Cie. / München“, „1.-5. Tausend“, Copyright) před věnováním pryč;
+# věnování Duschanu Petrowitschovi zůstává jako vlastní kapitola „Widmung“ (poznámky přepisovatele a Inhalt odstraňují patičky).
+zacatek = "Dem Oberstleutnant"
+# Za závěrečnou básní „Todesfall“ reklama nakladatele („Von Roda Roda sind erschienen …“) a tiráž tiskárny pryč.
+konec = "Und vom Juristenball."
+# Autorovy poznámky [A]–[D] (písmena) zůstávají; formát je stejný jako „[1] Text.“.
+# „Münchener Sittlichkeit“: tabulka Ehebrüche (3 města × 3 roky) rozsypaná do 15 jednoslovných odstavců → jeden odstavec
+# s řádky (\n); jednotlivé buňky pryč (vzor je ukotvený, jinde v knize takové samostatné odstavce nejsou).
+smazat_vzor = ["^(München|Wien|Berlin|191[789]|0,0[34]\\d)$"]
+nahradit = [["Ehebrüche in", "Ehebrüche in\nMünchen – Wien – Berlin\n1917: 0,047 – 0,048 – 0,048\n1918: 0,046 – 0,039 – 0,046\n1919: 0,047 – 0,049 – 0,047"]]
+
+["roda-schwabylon-oder-der-sturmfreie-junggeselle".nazvy]
+# řecký název knihy na titulním listu → věnování
+"Σχϝαβυλων" = "Widmung"
+# záhlaví „B. G. Nuschitsch nacherzählt“ slepené s názvem kusu (v Inhalt jen „Das Vertrauen der Öffentlichkeit“, „Die Schwabinger Alp“)
+"B. G. Nuschitsch nacherzählt Das Vertrauen der Öffentlichkeit" = "Das Vertrauen der Öffentlichkeit (B. G. Nuschitsch nacherzählt)"
+"B. G. Nuschitsch nacherzählt Die Schwabinger Alp" = "Die Schwabinger Alp (B. G. Nuschitsch nacherzählt)"
+
+["bartsch-vom-sterbenden-rokoko"]
+# Jediná poznámka („Anm. d. Herausgebers“, fiktivní vydavatel = Bartschův text) nebyla převedena: značka „Butter1.“ a poznámka „1 Er war …“
+nahradit = [
+  ["ein wenig Butter1.", "ein wenig Butter[1]."],
+  ["1 Er war also auch der Erfinder der Sandwiches. Anm. d. Herausgebers.", "[1] Er war also auch der Erfinder der Sandwiches. Anm. d. Herausgebers."],
+]
+
+["speyer-wie-wir-einst-so-glucklich-waren"]
+# Tvrdé zalomení řádků prózy (kap. 1, 2 a 9–13, 226 odstavců) → mezera; verše jsou v samostatných odstavcích bez \n, nic nerozbije.
+nahradit_vzor = [["\n", " "]]
+# Za posledním odstavcem reklama Albert Langen (Heinrich: Karl Asenkofer; Holm: Thomas Kerkhoven, recenze) a tiráž tiskárny pryč.
+konec = "Baum und stürzte nieder."
+
+["dreyer-die-siedler-von-hohenmoor"]
+# Tvrdé zalomení řádků prózy téměř ve všech odstavcích (1 951) → mezera; 3× „Kraft-\nund“ apod. dá správně „Kraft- und“.
+# Verše (závěrečná píseň, „Da sprach der Horst …“) jsou samostatné odstavce bez \n.
+nahradit_vzor = [["\n", " "]]
+# Za závěrečnou písní reklama Staackmann („Vom gleichen Verfasser erschienen …“, recenze, prospekt) pryč.
+konec = "Wir machen dich frei!"
+
+["mullner-der-kaliber"]
+# Titulní listy „Müllner’s Novellen“ a „Erster Theil.“ (Der Kaliber. Leipzig, 1829. Verlag von Carl Focke …) pryč.
+vyhodit_kapitoly = "^(Der Kaliber|Erster Theil\\.)$"
+# Patitul „Der Kaliber“ s mottem z „Die Schuld“ je přilepený na konec „Vorwort.“ → vlastní oddíl s plným názvem novely
+# z titulního listu (motto celé novely). Název nesmí být jen „Der Kaliber“: kapitolu shodnou s názvem knihy cisti_knihu maže.
+vlozit_nadpis = [["Der Kaliber", "Der Kaliber. Aus den Papieren eines Criminalbeamten."]]
+# Tři Müllnerovy poznámky pod čarou ztratily na Wikisource značku a stojí jako „↑ …“ → „[1] …“ a značka na místo odkazu
+# (XIII „Geldrollen-Holz“; XVIII Rebhahnova otázka po kulce; XX konec rozsudku).
+nahradit = [
+  ["ein Geldrollen-Holz seyn können.“", "ein Geldrollen-Holz[1] seyn können.“"],
+  ["↑ Ein kurzer, hölzerner Cylinder,", "[1] Ein kurzer, hölzerner Cylinder,"],
+  ["„Was? Kugel? Kugel aus der Leiche? ist sie da?“", "„Was? Kugel? Kugel aus der Leiche? ist sie da?“[1]"],
+  ["↑ Daß Rebhahn erst jetzt darnach fragte,", "[1] Daß Rebhahn erst jetzt darnach fragte,"],
+  ["in einem Zucht- oder Arbeits-Hause zu verwahren, von Rechtswegen.“", "in einem Zucht- oder Arbeits-Hause zu verwahren, von Rechtswegen.“[1]"],
+  ["↑ Dieses Urthel ist fast noch charakteristischer", "[1] Dieses Urthel ist fast noch charakteristischer"],
+]
+
+["mullner-der-kaliber".nazvy]
+# „ÿ“ = frakturová varianta y (jinde v textu „psychisch“ není), pro čtenáře e-knihy normalizovat
+"XXI. Der psÿchische Arzt." = "XXI. Der psychische Arzt."
+
+# ---------- vlna 3, dávka de-v3-1 (subagent E, 11. 12. 2026) ----------
+# Návrhy oprav zdrojů de, dávka de-v3-1 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/de/opravy.toml (čte opravy_zdroju.py).
+# Ověřeno simulací main() nad kopií data/cache/zdroje-surove/<slug>.json (nic neuloženo do zdroje/).
+# Pozor: nahradit_vzor se nepoužívá (slučuje bílé znaky a rozbil by verše), jen přesné „nahradit“.
+# Rozdělení kapitol: „nahradit“ vloží značku §§…§§ před první slova oddílu, „vlozit_nadpis“ ji odstraní a založí kapitolu
+# (stejný postup jako kartini v opravy-nl-v3-1.toml).
+
+["kisch-der-fall-des-generalstabschefs-redl"]
+# Celý text je 1 kapitola; originál (Die Schmiede 1924, PG 63991) nemá nadpisy, jen 8 zlomů „* * *“ (stahovač je zahodil)
+# → 9 oddílů I–IX podle zlomů originálu. Titulní list (Einbandentwurf Georg Salter, 6.–10. Tausend, Copyright 1924)
+# a reklama řady „Außenseiter der Gesellschaft“ (Band 1–14, „Ferner erscheinen…“, tiskárna Ohlenroth) pryč.
+zacatek = "Im Jahre vor Beginn des Weltkrieges"
+konec = "oder mit dem Kommando zum Selbstmord."
+nahradit = [
+  ["Im März 1913 waren zwei Briefe als verdächtig", "§§ABS§§ Im März 1913 waren zwei Briefe als verdächtig"],
+  ["Um Mitternacht läuten vier Offiziere an der", "§§ABS§§ Um Mitternacht läuten vier Offiziere an der"],
+  ["„Von einem Schlosser?“ frage ich den ehemaligen", "§§ABS§§ „Von einem Schlosser?“ frage ich den ehemaligen"],
+  ["Das Erste, was die Kommission beim Eintritt in die Wohnung", "§§ABS§§ Das Erste, was die Kommission beim Eintritt in die Wohnung"],
+  ["Jedenfalls ist das Verhalten Redls in dem größten", "§§ABS§§ Jedenfalls ist das Verhalten Redls in dem größten"],
+  ["Der Befehl des Platzkommandos Wien, der sich auf die Ausrückung", "§§ABS§§ Der Befehl des Platzkommandos Wien, der sich auf die Ausrückung"],
+  ["Die Schriftstücke, Bücher und photographischen Platten", "§§ABS§§ Die Schriftstücke, Bücher und photographischen Platten"],
+  ["Während Kaiser Franz Josef die ganze Affäre", "§§ABS§§ Während Kaiser Franz Josef die ganze Affäre"],
+]
+vlozit_nadpis = [["§§ABS§§ ", "II"], ["§§ABS§§ ", "III"], ["§§ABS§§ ", "IV"], ["§§ABS§§ ", "V"], ["§§ABS§§ ", "VI"], ["§§ABS§§ ", "VII"], ["§§ABS§§ ", "VIII"], ["§§ABS§§ ", "IX"]]
+nazvy = {"DER FALL DES GENERALSTABSCHEFS REDL" = "I"}  # jinak by název = název knihy (u poslední kapitoly → „Jegyzetek“)
+
+["kisch-aus-prager-gassen-und-nachten"]
+# Od kap. 10 (Das Lied vom Kanonier Jaburek) do konce má 289 odstavců prózy tvrdě zalomené řádky (\n po 40–79 znacích);
+# verše stojí v samostatných odstavcích a žádný zalomený řádek prózy není kratší než 30 znaků → spojit mezerou.
+# (Dva řádky končí spojovníkem „Pfand-“/„zwei-“ před „und“/„bis“ – správně s mezerou.)
+spojit_zalomene = 30
+
+["bilse-aus-einer-kleinen-garnison"]
+smazat_vzor = ["^Druck von W\\. Hoppe, Borsdorf-Leipzig\\.$"]  # tiráž tiskárny za posledním odstavcem
+
+["bloem-komodiantinnen"]
+smazat_vzor = ["^The cover image was created by the transcriber"]  # poznámka přepisovatele PG za posledním odstavcem
+
+["bechstein-thuringische-volksmahrchen"]
+# „Anmerkungen (D)“ = aparát Wikisource (opravy podle Druckfehlerberichtigung s. 166, už zapracované v textu) → pryč.
+vyhodit_kapitoly = "^Anmerkungen \\(D\\)$"
+# Název pohádky zopakovaný jako 1. odstavec kapitoly pryč (podtituly „Volksmährchen.“, „Ein Mährchen.“, „Eine Skizze…“ zůstávají).
+smazat_vzor = ["^Selinde\\.$", "^Harald von Eichen\\.$", "^Die Böhlershöhle\\.$", "^Der Riesenlöffel\\.$"]
+nahradit = [
+  # značky oprav Wikisource „[Korrektur: …]“ → opravené slovo
+  ["Urtel[Korrektur: Urteil]", "Urteil"], ["Matnel[Korrektur: Mantel]", "Mantel"], ["Qulle [Korrektur: Quelle]", "Quelle"],
+  # 8 autorových poznámek pod čarou ztratilo značku a stojí jako „↑ …“ na konci kapitoly → „[n] Text.“ a „slovo[n]“
+  # (místa značek podle de.wikisource: Selinde 6×, Die Böhlershöhle 1×, Der Riesenlöffel 1×)
+  ["weiße Wasser-Rosen", "weiße Wasser-Rosen[1]"], ["des Hahnenfußes goldne", "des Hahnenfußes[2] goldne"],
+  ["die Goldwurzel dort", "die Goldwurzel[3] dort"], ["Allermanharnisch und", "Allermanharnisch[4] und"],
+  ["Waldmeister kennen", "Waldmeister[5] kennen"], ["in dem Mährchen Melechsala zu lesen", "in dem Mährchen Melechsala[6] zu lesen"],
+  ["↑ Nymphaea alba L.", "[1] Nymphaea alba L."], ["↑ Ranunculus aquaticus", "[2] Ranunculus aquaticus"],
+  ["↑ Lilium martagon L.", "[3] Lilium martagon L."], ["↑ Allium victorialis.", "[4] Allium victorialis."],
+  ["↑ Asperula odorata.", "[5] Asperula odorata."], ["↑ Volksmährchen der Deutschen.", "[6] Volksmährchen der Deutschen."],
+  ["astloses Spinnenkraut", "astloses Spinnenkraut[1]"], ["↑ Anthericum Liliago.", "[1] Anthericum Liliago."],
+  ["für die Ribbe eines Riesens hält,", "für die Ribbe eines Riesens hält,[1]"], ["↑ Siehe des Herrn Hofrath", "[1] Siehe des Herrn Hofrath"],
+]
+
+["bartsch-der-satansgedanke"]
+# Celý román je 1 kapitola; originál (Staackmann, PG 49940) má 27 kapitol bez názvů (prázdné <h2>, za každou <hr class="chap">)
+# → kapitoly I–XXVII podle prvních slov kapitol v PG. Titulní list (Staackmann, Titelzeichnung Oswald Weise, Alle Rechte…,
+# tiskárna) pryč.
+zacatek = "Um die Zeit, als die ersten Jünger der Gesellschaft Jesu"
+nahradit = [
+  ["Das war am Hoch- und Domstift Salzburg", "§§KAP§§ Das war am Hoch- und Domstift Salzburg"],
+  ["In der Bibliothek des Fürstbischofs hatte Faust, wie überall, alle Bücher durchwühlt", "§§KAP§§ In der Bibliothek des Fürstbischofs hatte Faust, wie überall, alle Bücher durchwühlt"],
+  ["Es weilte damals auch das absonderlich schöne Mädchen in Salzburg", "§§KAP§§ Es weilte damals auch das absonderlich schöne Mädchen in Salzburg"],
+  ["Aber das war es, was Doktor Johann Faustus zu dem verzauberten Studenten gesagt hatte", "§§KAP§§ Aber das war es, was Doktor Johann Faustus zu dem verzauberten Studenten gesagt hatte"],
+  ["Aber sein Leben bestand nicht mehr wie ehedem aus Tollheiten, Zechgelagen, Gaukeleien und Schabernack", "§§KAP§§ Aber sein Leben bestand nicht mehr wie ehedem aus Tollheiten, Zechgelagen, Gaukeleien und Schabernack"],
+  ["Erzbischof Ernst saß erregt zwischen den beiden Gelehrten", "§§KAP§§ Erzbischof Ernst saß erregt zwischen den beiden Gelehrten"],
+  ["Wer die tiefe Frömmigkeit der Zeiten Eckharts und Taulers bedenkt", "§§KAP§§ Wer die tiefe Frömmigkeit der Zeiten Eckharts und Taulers bedenkt"],
+  ["Da war nun ein Tag des Septembers zur Zeit der „Duldt", "§§KAP§§ Da war nun ein Tag des Septembers zur Zeit der „Duldt"],
+  ["Von diesem Tage an redeten die beiden Geschwisterkinder nichts anderes, als nur mehr vom Doktor Faust", "§§KAP§§ Von diesem Tage an redeten die beiden Geschwisterkinder nichts anderes, als nur mehr vom Doktor Faust"],
+  ["Einer aber war in Salzburg, der verfolgte mit seinen mißtrauischen Augen nachdenklich das Tun Faustens", "§§KAP§§ Einer aber war in Salzburg, der verfolgte mit seinen mißtrauischen Augen nachdenklich das Tun Faustens"],
+  ["Wie leicht auszudenken ist, war bei denen Doktors in Salzburg laute und stürmische Rede", "§§KAP§§ Wie leicht auszudenken ist, war bei denen Doktors in Salzburg laute und stürmische Rede"],
+  ["Nun waren alle wieder in Salzburg außer dem Faust", "§§KAP§§ Nun waren alle wieder in Salzburg außer dem Faust"],
+  ["Faust zog am Gasthof zum Stein vorüber, wo Paracelsus, durch das Lärmen angelockt, aus seinem Fenster schaute", "§§KAP§§ Faust zog am Gasthof zum Stein vorüber, wo Paracelsus, durch das Lärmen angelockt, aus seinem Fenster schaute"],
+  ["„Es geht also nicht anders; man muß die zwei Unheimlichen gegeneinander hetzen", "§§KAP§§ „Es geht also nicht anders; man muß die zwei Unheimlichen gegeneinander hetzen"],
+  ["Senkrecht über der Vorstadt Mülln am Felsen lag, vor die Bürgerwehr geklebt, auf einer kleinen Bastion", "§§KAP§§ Senkrecht über der Vorstadt Mülln am Felsen lag, vor die Bürgerwehr geklebt, auf einer kleinen Bastion"],
+  ["Faust vernahm schon am andern Tag in der Frühe vom entsetzten Stainer, daß das Gastgebot der Ärzte übel geendet hätte", "§§KAP§§ Faust vernahm schon am andern Tag in der Frühe vom entsetzten Stainer, daß das Gastgebot der Ärzte übel geendet hätte"],
+  ["Helene Chrysoloras ließ den Kopf sinken, je mehr und leidenschaftlicher ihr junger Vetter in sie redete", "§§KAP§§ Helene Chrysoloras ließ den Kopf sinken, je mehr und leidenschaftlicher ihr junger Vetter in sie redete"],
+  ["Wer nur kann sich unterfangen, das Leid einer einzigen Nacht eines jungen Herzens abzumalen, welches liebt", "§§KAP§§ Wer nur kann sich unterfangen, das Leid einer einzigen Nacht eines jungen Herzens abzumalen, welches liebt"],
+  ["Es war ein mächtig langer Sack, wie aus dünnem geöltem Zeug, der sich gestaltete wie ein aufstehender Wurm", "§§KAP§§ Es war ein mächtig langer Sack, wie aus dünnem geöltem Zeug, der sich gestaltete wie ein aufstehender Wurm"],
+  ["Gegen den angrauenden Morgen hin ließ Faust, als er das Tal über Wörgl mehr ahnte, als erkannte", "§§KAP§§ Gegen den angrauenden Morgen hin ließ Faust, als er das Tal über Wörgl mehr ahnte, als erkannte"],
+  ["Kaum war er, der alternde Faustus, von Salzburg weggereist", "§§KAP§§ Kaum war er, der alternde Faustus, von Salzburg weggereist"],
+  ["Der verhaltene und harte Mann schwand zwar nicht zum Kniefall vor dem Weibe dahin", "§§KAP§§ Der verhaltene und harte Mann schwand zwar nicht zum Kniefall vor dem Weibe dahin"],
+  ["Das liebste Mädchen indessen wußte, wie schwere Rückfälle in die alte entsetzliche Melancholie ihr einzigster Mann hatte", "§§KAP§§ Das liebste Mädchen indessen wußte, wie schwere Rückfälle in die alte entsetzliche Melancholie ihr einzigster Mann hatte"],
+  ["Auch auf der Gasse ging es nicht geheuer zu", "§§KAP§§ Auch auf der Gasse ging es nicht geheuer zu"],
+  ["Am andern Tage war der Doktor von Innsbruck fort", "§§KAP§§ Am andern Tage war der Doktor von Innsbruck fort"],
+  ["Dann war der letzte Tag des eintausendfünfhunderteinundvierzigsten Jahres nach der Geburt des Herrn", "§§KAP§§ Dann war der letzte Tag des eintausendfünfhunderteinundvierzigsten Jahres nach der Geburt des Herrn"],
+]
+vlozit_nadpis = [["§§KAP§§ ", "II"], ["§§KAP§§ ", "III"], ["§§KAP§§ ", "IV"], ["§§KAP§§ ", "V"], ["§§KAP§§ ", "VI"], ["§§KAP§§ ", "VII"], ["§§KAP§§ ", "VIII"], ["§§KAP§§ ", "IX"], ["§§KAP§§ ", "X"], ["§§KAP§§ ", "XI"], ["§§KAP§§ ", "XII"], ["§§KAP§§ ", "XIII"], ["§§KAP§§ ", "XIV"], ["§§KAP§§ ", "XV"], ["§§KAP§§ ", "XVI"], ["§§KAP§§ ", "XVII"], ["§§KAP§§ ", "XVIII"], ["§§KAP§§ ", "XIX"], ["§§KAP§§ ", "XX"], ["§§KAP§§ ", "XXI"], ["§§KAP§§ ", "XXII"], ["§§KAP§§ ", "XXIII"], ["§§KAP§§ ", "XXIV"], ["§§KAP§§ ", "XXV"], ["§§KAP§§ ", "XXVI"], ["§§KAP§§ ", "XXVII"]]
+nazvy = {"Der Satansgedanke" = "I"}  # jinak název = název knihy
+
+["hillern-aus-eigener-kraft"]
+# Zdroj (de.wikisource, Gartenlaube 1870) má 2 technické části „I“/„II“ (Wikisource: „aus technischen Gründen … weicht von der
+# Vorlagenform ab“); originál má 35 číslovaných kapitol, jejichž nadpisy stojí v textu jako odstavce „1. Ein einziges Kind.“
+# → rozdělit podle nich (35 shod, žádná jiná). Titulek a „Von W. v. Hillern geb. Birch.“ před 1. kapitolou pryč,
+# 2× „(Fortsetzung folgt.)“ (zbytek časopiseckého vydání) pryč. Tisková chyba Gartenlaube „24. Frühlingsstürme“ = 34.
+smazat_vzor = ["^\\(Fortsetzung folgt\\.\\)$"]
+rozdelit_vzor = "^\\d{1,2}\\. \\S.{0,40}\\.$"
+uvod_pryc = true
+nazvy = {"24. Frühlingsstürme" = "34. Frühlingsstürme"}
+
+
+# ---------- vlna 3, dávka de-v3-4 (subagent E, 11. 12. 2026) ----------
+# Návrhy oprav zdrojů de, dávka de-v3-4 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/de/opravy.toml (čte opravy_zdroju.py).
+# Ověřeno simulací main() nad kopií data/cache/zdroje-surove/<slug>.json (nic neuloženo do zdroje/).
+# nahradit_vzor se nepoužívá (slučuje bílé znaky), jen přesné „nahradit“. Rozdělení kapitol: „nahradit“ vloží značku §§KAP§§
+# před první slova kapitoly, „vlozit_nadpis“ ji odstraní a založí kapitolu (postup jako kisch v opravy-de-v3-1.toml).
+
+["essig-die-weiber-von-weinsberg"]
+# tiráž tiskárny za „Ende.“ (Wikisource ji vede jen jako DRUCKER, do textu nepatří)
+smazat_vzor = ["^Buchdruckerei Roitzsch, Albert Schulze, Roitzsch\\.$"]
+nahradit = [
+  # autorova poznámka pod čarou ztratila značku a stojí jako „↑ …“ na konci 4. aufzugu → „[1] Text.“ a „slovo[1]“
+  # (Weißenhof = psychiatrická léčebna u Weinsbergu, otevřená 1903; jediný výskyt v textu)
+  ["Er muß auf den Weißenhof.", "Er muß auf den Weißenhof[1]."],
+  ["↑ Neue Irrenanstalt bei Weinsberg.", "[1] Neue Irrenanstalt bei Weinsberg."],
+]
+
+["ernst-die-grosste-sunde"]
+# Celé drama je 1 kapitola; originál (Hamburg: Conrad Kloss 1895) má Vorwort, seznam osob a 5 aktů („1. Akt.“ … „5. Akt.“).
+# → kapitoly Vorwort, Personen, 1.–5. Akt. Před Vorwort: Editionsrichtlinien Wikisource a titulní list pryč, motto (Mt 12,31)
+# zůstává na začátku kapitoly Vorwort.
+smazat_vzor = ["^Hamburg 1895\\.$", "^Verlag von Conrad Kloss\\.$"]
+rozdelit_vzor = "^(Vorwort|Personen:|[1-5]\\. Akt)\\.?$"
+zacatek = "Motto:"
+nazvy = {"Personen:" = "Personen"}
+nahradit = [
+  # složená závorka „}“ ze seznamu osob (Magdalene a Fritz = „beider Kinder“, tj. děti manželů Wöhlersových)
+  ["Magdalene, Behrings Braut, 20 Jahre alt,\nFritz, 12 Jahre alt", "Magdalene, Behrings Braut, 20 Jahre alt, und\nFritz, 12 Jahre alt, beider Kinder."],
+  # autorova poznámka „*)“ (závorky [ ] v Wolfgangově vyprávění lze při inscenaci vynechat) → „[1]“; presun_poznamky ji přesune do 1. aktu
+  ["kindlichen Tone): *) In einem fernen Lande", "kindlichen Tone):[1] In einem fernen Lande"],
+  ["↑ *) Die in [ ] stehenden Stellen", "[1] Die in [ ] stehenden Stellen"],
+]
+smazat_odstavce = ["}", "beider Kinder."]
+
+["heiberg-ein-mann"]
+# titulní kapitola „Ein Mann.“ (jen „Roman von Hermann Heiberg.“) pryč; rozbitá šablona Wikisource „{PRZU}}“ v kap. 2
+vyhodit_kapitoly = "^Ein Mann\\.$"
+nahradit = [["{PRZU}} „Ja, bleibe hier stehen", "„Ja, bleibe hier stehen"]]
+
+["werner-gebannt-und-erlost"]
+# Zdroj = 2 stránky Wikisource (Gartenlaube 1883, Hefte 1–29) bez členění; hranice stránek leží uprostřed kapitoly.
+# Originál dělí román vodorovnými čarami: 11 dlouhých (10em) = 12 kapitol, 5 krátkých (5em) = zlomy scén.
+# → sloučit obě části, 12 kapitol I–XII podle dlouhých čar, zlomy scén jako „* * *“. „Von E. Werner.“ pryč.
+sloucit = [1]
+smazat_vzor = ["^Von E\\. Werner\\.$"]
+nahradit = [
+  ["„Das ist ja ein halsbrechender Weg! Immer aufwärts", "§§KAP§§ „Das ist ja ein halsbrechender Weg! Immer aufwärts"],
+  ["Rosenberg gehörte nicht zu den eigentlichen Gütern", "§§KAP§§ Rosenberg gehörte nicht zu den eigentlichen Gütern"],
+  ["Buchdorf, das Gut, welches der Freiherr", "§§KAP§§ Buchdorf, das Gut, welches der Freiherr"],
+  ["Es war in den Morgenstunden des nächsten Tages, als Raimund von Werd", "§§KAP§§ Es war in den Morgenstunden des nächsten Tages, als Raimund von Werd"],
+  ["Monate waren vergangen, der Winter hatte seine unbestrittene Herrsch", "§§KAP§§ Monate waren vergangen, der Winter hatte seine unbestrittene Herrsch"],
+  ["Im Pfarrhause war der Gemeindevorstand versammelt", "§§KAP§§ Im Pfarrhause war der Gemeindevorstand versammelt"],
+  ["Wieder waren Wochen vergangen. Der Winter herrschte noch immer", "§§KAP§§ Wieder waren Wochen vergangen. Der Winter herrschte noch immer"],
+  ["Auf der Försterei, die inmitten der großen Bergforsten von Felseneck", "§§KAP§§ Auf der Försterei, die inmitten der großen Bergforsten von Felseneck"],
+  ["Es war bereits gegen Abend, als die beiden Herren in Werdenfels anla", "§§KAP§§ Es war bereits gegen Abend, als die beiden Herren in Werdenfels anla"],
+  ["Der Frühling nahte. Drunten in der Ebene begann er sich schon leise", "§§KAP§§ Der Frühling nahte. Drunten in der Ebene begann er sich schon leise"],
+  ["Es war Sommer geworden, und in dem hellen Sonnenschein eines Junitag", "§§KAP§§ Es war Sommer geworden, und in dem hellen Sonnenschein eines Junitag"],
+]
+vlozit_odstavce = [
+  ["leuchtenden Schneegewande in voller Klarheit dastand.", ["* * *"]],
+  ["unter sechszig Jahren entdeckt haben – ich kenne das!“", ["* * *"]],
+  ["seine Schülerin ebenso eifrig und mitleidslos wie er selbst.", ["* * *"]],
+  ["Er ist ja ein Werdenfels – das schließt ihn von Deiner Nähe aus!“", ["* * *"]],
+  ["ungfrau in das Thal niedersteigt, dann bringt sie Verderben!", ["* * *"]],
+]
+vlozit_nadpis = [["§§KAP§§ ", "II"], ["§§KAP§§ ", "III"], ["§§KAP§§ ", "IV"], ["§§KAP§§ ", "V"], ["§§KAP§§ ", "VI"], ["§§KAP§§ ", "VII"],
+                 ["§§KAP§§ ", "VIII"], ["§§KAP§§ ", "IX"], ["§§KAP§§ ", "X"], ["§§KAP§§ ", "XI"], ["§§KAP§§ ", "XII"]]
+nazvy = {"Gebannt und erlöst – Gebannt und erlöst." = "I"}
+
+["schurz-lebenserinnerungen-bis-zum-jahre-1852"]
+# Zdroj = hlavní stránka + /Weiter (Wikisource), 2 kapitoly; originál (Berlin: Georg Reimer, Bd. I) má Vorwort a 13 kapitol
+# s podtituly → 14 kapitol „Erstes Kapitel. Heimat und Vorfahren …“; navigace Wikisource „<< ZURÜCK <<“ pryč.
+smazat_vzor = ["^<< ZURÜCK <<$"]
+rozdelit_vzor = "^(Vorwort|[A-ZÄÖÜ][a-zäöü]+es Kapitel)\\.$"
+smazat_odstavce = [
+  "Heimat und Vorfahren. Erste Jugendjahre.", "Elternhaus und Heimatdorf. Die ersten Schuljahre.", "Auf dem Gymnasium in Köln.",
+  "Der Student.", "Das Jahr der Revolution.", "Der Pfälzisch-badische Aufstand.", "Als Flüchtling in der Schweiz.",
+  "Auf dem Wege zu Kinkels Befreiung.", "Kinkels Befreiung.", "Die Flucht.", "In Paris.", "In London.", "Der Abschied von der alten Welt.",
+]
+[ "schurz-lebenserinnerungen-bis-zum-jahre-1852".nazvy ]
+"Erstes Kapitel" = "Erstes Kapitel. Heimat und Vorfahren. Erste Jugendjahre"
+"Zweites Kapitel" = "Zweites Kapitel. Elternhaus und Heimatdorf. Die ersten Schuljahre"
+"Drittes Kapitel" = "Drittes Kapitel. Auf dem Gymnasium in Köln"
+"Viertes Kapitel" = "Viertes Kapitel. Der Student"
+"Fünftes Kapitel" = "Fünftes Kapitel. Das Jahr der Revolution"
+"Sechstes Kapitel" = "Sechstes Kapitel. Der Pfälzisch-badische Aufstand"
+"Siebentes Kapitel" = "Siebentes Kapitel. Als Flüchtling in der Schweiz"
+"Achtes Kapitel" = "Achtes Kapitel. Auf dem Wege zu Kinkels Befreiung"
+"Neuntes Kapitel" = "Neuntes Kapitel. Kinkels Befreiung"
+"Zehntes Kapitel" = "Zehntes Kapitel. Die Flucht"
+"Elftes Kapitel" = "Elftes Kapitel. In Paris"
+"Zwölftes Kapitel" = "Zwölftes Kapitel. In London"
+"Dreizehntes Kapitel" = "Dreizehntes Kapitel. Der Abschied von der alten Welt"
+
+["hamsun-sklaven-der-liebe-und-andere-novellen"]
+# podtituly slepené s názvem novely bez interpunkce
+nazvy = {"Über das Meer Ein Reisebrief" = "Über das Meer. Ein Reisebrief", "Vater und Sohn Eine Spielergeschichte" = "Vater und Sohn. Eine Spielergeschichte"}
+
+# ---------- vlna 3, dávka de-v3-3 (subagent E, 11. 12. 2026) ----------
+# Návrhy oprav zdrojů de, dávka de-v3-3 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/de/opravy.toml (čte opravy_zdroju.py).
+# Ověřeno simulací main() nad kopií data/cache/zdroje-surove/<slug>.json (nic neuloženo do zdroje/).
+# Pozn.: OBSAH_RE v opravy_zdroju.py nechytá „Inhaltsverzeichnis“ (vzor chce „inhaltsverzeichni(ß|ss)“) → u Wolzogena
+# a Wengeroff ruční vyhodit_kapitoly. Opravit by šlo i obecně: „inhaltsverzeichni(s|ß|ss)“.
+
+["wolzogen-der-dichter-in-dollarica"]
+# PG 40391 (Fontane, 2. Aufl. 1912). Titulní list s reklamou nakladatele („Es erschien von Ernst von Wolzogen…“), tiráží
+# a tiskárnou pryč; ponechat jen autorovo věnování Germanistic Society (jinak by kapitola s názvem knihy zmizela celá).
+zacatek = "The Germanistic Society of America"
+# „Inhaltsverzeichnis.“ (OBSAH_RE ho nechytí: chce „-verzeichniss“), „Namen- und Sachregister.“ (rejstřík s čísly stran
+# + 3 strany reklam Fontane s recenzemi) a „Bemerkungen zur Textgestalt“ (poznámka přepisovatele PG) pryč.
+# Kapitolu „Anmerkungen“ ruší vložení poznámek ke kapitolám níže.
+vyhodit_kapitoly = "^(Inhaltsverzeichnis\\.|Namen- und Sachregister\\.|Bemerkungen zur Textgestalt|Anmerkungen)$"
+# 288 čísel stran PG „[pg 12]“ v textu (i uprostřed slov „Barm[pg 10]herzigkeit“) a 33 odstavců jen s nimi.
+# (Bez veršů; jediné víceřádkové odstavce jsou 2 bloky marginálií v kap. 8 a 12, sloučení mezerou nevadí.)
+nahradit_vzor = [["\\[pg [0-9IVXLC]+\\]", ""]]
+smazat_vzor = ["^\\s*$"]
+nahradit = [
+  # 5 autorových poznámek: značky „Yankees1“ → „Yankees[1]“, text z kapitoly „Anmerkungen“ na konec příslušné kapitoly
+  ["Yankees1 und", "Yankees[1] und"], ["Colleges2.", "Colleges[2]."], ["erschleichen3,", "erschleichen[3],"],
+  ["Drew4.", "Drew[4]."], ["Jack London5:", "Jack London[5]:"],
+]
+vlozit_odstavce = [
+  ["wie man seine Rasse rein erhält!", ["[1] Das Wort Yankee kommt von einer mißhörten indianischen Aussprache des Wortes „english“ her und wurde in den Befreiungskriegen den Amerikanern von den Engländern als Spottname angehängt."]],
+  ["denselben Höchstzielen wahrer Kultur nach.", ["[2] Der Unterschied zwischen diesen beiden Gattungen ist schwer zu umgrenzen. Professor Münsterberg von Havard definiert ihn dahin, daß sich das College mit der Ansammlung von Wissen, die Universität dagegen mit dessen kritischer Würdigung und mit exakter Forschung beschäftigen soll, doch fließen die Grenzen schon deshalb oft ineinander, weil eben an den meisten Universitäten auch noch nicht viel von selbständiger Forschung und wissenschaftlicher Systematik zu finden ist."]],
+  ["einen mehrjährigen Kursus zwecks Charakterverbesserung durchzumachen?", ["[3] „A drink with a wink“ heißt das. In den Staaten, wo die Prohibition streng durchgeführt ist, fordert man unter möglichst unmerklichem Augenzwinkern ein Glas Milch und bekommt alsdann in einem undurchsichtigen Gefäß sein Bier, wobei die weiße Schaumhaube die Milch vortäuschen muß.", "[4] „The Book of Daniel Drew“ by Bouck White."]],
+  ["aber das Hirn wird sich sehen lassen dürfen!", ["[5] Aus dem Roman „Burning Daylight“, S. 159 ff."]],
+]
+nazvy = {"Der Dichter in Dollarica" = "Widmung", "Einige für dies Werk benutzte und empfehlenswerte Bücher:" = "Einige für dies Werk benutzte und empfehlenswerte Bücher"}
+
+["wengeroff-memoiren-einer-grossmutter"]
+# pgmulti 45488 + 46307: pořadí svazků správné (Bd. 1: Geleitwort … Die Veränderung der Tracht; Bd. 2: Vorwort … Der Tod
+# meines Mannes). Úvodní/koncové texty PG (hlavičky, licence) stahovač už odstranil; zbývá: 2× „Inhaltsverzeichnis.“
+# (OBSAH_RE ho nechytí: chce „-verzeichniss“) → pryč.
+vyhodit_kapitoly = "^Inhaltsverzeichnis\\.$"
+# Konec Bd. 2: za posledním odstavcem („…daß er sein Volk Israel liebte.‹«“) reklama „Im gleichen Verlag erschien:“
+# s ukázkami recenzí Bd. 1 (78 odstavců; mj. Th. Zlocisti, † 1943 – ani autorsky volné) a tiráž tiskárny → pryč.
+# Nejde přes „konec“: ten by uřízl i následující kapitolu „Fußnoten:“ s poznámkami Bd. 2. Vzory jsou začátky
+# odstavců (krátké celé, ukotvené $); ověřeno: zasáhnou přesně těch 78 odstavců a nic jiného.
+# Konec Bd. 1: tiráž tiskárny a poznámka přepisovatele PG („Notizen des Bearbeiters“ + 2 odstavce) pryč.
+smazat_vzor = [
+  "^Druck: Beyer & Boehme, Berlin",
+  "^Notizen des Bearbeiters:$",
+  "^Die hebräischen Schriftzeichen auf S\\.22 und S\\.23 wurden",
+  "^Nicht konsistente Schreibweisen wurden so belassen",
+  "^(?:Im gleichen Verlag erschien:$|Memoiren einer Großmutter\\.$|Bilder aus der Kulturgeschichte der Jude|Von$|Pauline Wengeroff\\.$|Mit einem Geleitwort von Dr\\. Gustav Karpeles\\.$|Band 1\\.$)",
+  "^(?:Preis broschiert M\\. 3\\.—\\. Leinwandband M\\. 4\\.—$|Urteile der Presse:$|Berliner Tageblatt\\.$|Wenn man das Memoirenwerk eines russisch|Vossische Zeitung, Berlin\\.$|Ein merkwürdiges und, was noch mehr bede|Frankfurter Zeitung\\.$)",
+  "^(?:Die Verfasserin, deren Jugend in die dre|Die Zeit\\. Wien\\.$|»La Russie se recueille«, »Rußland samme|Wien\\.$|Oberrabbiner Dr\\. M\\. Güdemann\\.$|Pester Lloyd\\.$|»Ich bitte die Leser um Nachsicht\\. Ich b)",
+  "^(?:Tägliches Unterhaltungsblatt der Posener Neuesten Nachrichten\\.$|Den bisher ganz vereinzelten Memoirenwer|Unterhaltungsblatt des Fränkischen Kurier\\.$|Die jüdische Literatur besitzt nur sehr |Essener Volkszeitung\\.$|Es ist ein Buch, das uns in breiter, beh|Breslauer Zeitung\\.$)",
+  "^(?:Selten haben in kurzer Zeit so mächtige |Ost und West, Berlin\\.$|Ein Buch der Erinnerungen\\. Wir haben die|Nicht als Erlebnis: — als Traumgebilde v|Eine Großmutter erzählt von altem Leben |Ein sabbatlicher Spätnachmittag\\.\\.\\. Heiml|In einem Winkel sitzt Großmutter in ihre)",
+  "^(?:Großmutter erzählt von fernen Tagen; von|Großmutter erzählt: Ein süßes Behagen lä|Großmutter erzählt: Und Seufzer schleich|Es fehlt den Juden nicht der Sinn für ei|Das Wort war behende\\. Doch die Hand war |Das neuere jüdische Schrifttum ist arm a|»Großmutter erzählt\\.« Von ihrer Welt! Wi)",
+  "^(?:Man lebt da!\\.\\.\\.$|»Ein Jahr im Elternhause\\.« Wir wandern v|Was ist eigentlich das Ziel unseres Lebens\\? Der Festtag\\.$|Unser ganzes Leben ist nur ein Warten auf den kommenden Tag der Feier\\.$|Aber unser Warten ist voll Pein und Unge|Großmutter lächelt: Ihr Armen\\. Zunächst |Es singt in allen Festen die gleiche Mel)",
+  "^(?:Großmutter Wengeroff hat in ihren Memoir|In dieser in Gott und Judentum zentriert|Eine idyllische Ruhe und der Frieden ein|Das Leben ist so kurz — und des Betens u|»Gur nischt«, gab er lakonisch zur Antwort\\.$|»Wos is do im Kästchen auf der Erd'\\?« fragte die Mutter weiter\\.$|»Gur nischt«, meinte der erregte Naturforscher\\.$)",
+  "^(?:»Warum biste so früh do\\?«, forschte die Mutter\\.$|»Früh! S'es gur nischt früh!« antwortete der junge Mann,|Zu dem »Gewürm«, das den inneren Mensche|»Schwarze Röcke, seidne Strümpfe,\nWeiße,|Es sind nur die ersten Anfänge jener neu|Hütte und Herrensitz unterscheiden sich |Im Hause des Reichen zerbröckelte nicht )",
+  "^(?:Großmutter erzählt\\.\\.\\. Und eine Welt der |Nach all den Enttäuschungen, die die Ziv|Es war eine enge Welt\\. Aber sie war hoch|Die Menschen waren klein\\. Aber ihre Seel|Dr\\. Th\\. Zlocisti\\.$|Allgemeine Ztg\\. d\\. Judentums\\. Berlin\\.$|Ein versonnenes »Es war einmal« klingt m)",
+  "^(?:E\\. L\\.$|Jüdische Zeitung\\. Wien\\.$|Wenn man das Buch aufschlägt, so findet |Israelitische Monatsschrift, Breslau\\.$|Die Memoirenliteratur ist während der le|Israelitisches Familienblatt, Hamburg\\.$|Diese Memoiren gehören zu den liebenswür)",
+  "^(?:Druck von C\\. Schulze & Co\\., G\\. m\\. b\\. H\\., Gräfenhainichen\\.$)",
+]
+# Autorovy poznámky Bd. 1 [A]–[T] (písmena, zůstávají) stojí bez nadpisu na konci kapitoly „Die Veränderung der Tracht“
+# → vlastní kapitola. Značka [R] je v názvu kapitoly → přesunout do 1. věty kapitoly.
+vlozit_nadpis = [["Fußnoten:", "Anmerkungen zum ersten Band"]]
+nahradit = [["Die Jeschiwa-Bochurim bildeten gegen Ende", "Die Jeschiwa-Bochurim[R] bildeten gegen Ende"]]
+# Poznámky Bd. 2 [1]–[39] (kapitola „Fußnoten:“) přesune obecné pravidlo presun_poznamky ke kapitolám (ověřeno: 39×).
+
+["wengeroff-memoiren-einer-grossmutter".nazvy]
+# podkapitoly bez názvu hlavní kapitoly (podle Inhaltsverzeichnis Bd. 1), [R] z názvu pryč, „...“ pryč
+"II. Teil." = "Ein Jahr im Elternhause. – II. Teil."
+"II. Jeschiwa Bochurim.[R]" = "Der Beginn der Aufklärungsperiode. – II. Jeschiwa Bochurim."
+"In der Neustadt. – I. Es war ein schönes Bild ..." = "In der Neustadt. – I. Es war ein schönes Bild"
+"II. Ein Sabbath." = "In der Neustadt. – II. Ein Sabbath."
+"III. Evas Hochzeit." = "In der Neustadt. – III. Evas Hochzeit."
+# začátek druhého svazku
+"Vorwort." = "Vorwort zum zweiten Band."
+
+["boy-ed-die-lampe-der-psyche"]
+# de.wikisource (Die Gartenlaube 1895, Heft 40–52; 12 kapitol – úplné). Titulní kapitola „Die Lampe der Psyche.“
+# s jediným odstavcem „Roman von Ida Boy-Ed.“ pryč.
+vyhodit_kapitoly = "^Die Lampe der Psyche\\.$"
+nahradit = [
+  ["Jn der Verandaecke", "In der Verandaecke"],  # frakturní „Jn“ v 1. slově knihy (jinde v textu všude „In“)
+  ["Heinnreise", "Heimreise"],  # tisková/přepisová chyba (kap. 2)
+]
+
+["bernhard-die-perle"]
+# de.wikisource (Die Gartenlaube 1894, Heft 1–20; 20 kapitol – úplné). Titulní kapitola „Die Perle“
+# („Die Perle.“ / „Roman von Marie Bernhard.“) pryč.
+vyhodit_kapitoly = "^Die Perle$"
+
+["spyri-am-silser-und-am-gardasee"]
+# de.wikisource (Heimatlos, 17. Aufl. Gotha 1920; Erstdruck 1878): kniha má 21 kapitol, stahovač ale sloučil kap. 13–21
+# do „Zwölftes Kapitel.“ (342 odst.; nadpisy „Dreizehntes Kapitel.“ … stojí v textu jako odstavce) → rozdělit.
+# Titulní kapitola („Am Silser- und am Gardasee.“) pryč.
+vyhodit_kapitoly = "^Am Silser- und am Gardasee$"
+# Podtitul kapitoly je 1. odstavec („Im stillen Hause.“) → do názvu kapitoly („Erstes Kapitel. Im stillen Hause.“),
+# odstavec pryč (všech 21 podtitulů je v knize jako celý odstavec jen jednou).
+smazat_odstavce = ["Im stillen Hause.", "In der Schule.", "Des alten Schullehrers Geige.", "Der ferne, schöne See ohne Namen.", "Ein trauriges Haus, aber der See hat einen Namen.", "Ricos Mutter.", "Ein kostbares Vermächtnis und ein kostbares Vaterunser.", "Am Silser See.", "Ein rätselhaftes Ereignis.", "Ein wenig Licht.", "Eine lange Reise.", "Es geht noch weiter.", "Am fernen, schönen See.", "Neue Freundschaft und die alte nicht vergessen.", "Silvio wünscht mit Nachdruck.", "Ein Rat zur Freude für viele.", "Über die Berge zurück.", "Zwei frohe Reisende.", "Wolken am schönen Gardasee.", "In der Heimat.", "Sonnenschein am Gardasee."]
+# kurzíva Wikisource „_Encrico,_“ (2 podtržítka) → bez podtržítek
+nahradit = [["_Encrico,_", "Encrico,"]]
+vlozit_nadpis = [["Dreizehntes Kapitel.", "Dreizehntes Kapitel. Am fernen, schönen See."], ["Vierzehntes Kapitel.", "Vierzehntes Kapitel. Neue Freundschaft und die alte nicht vergessen."], ["Fünfzehntes Kapitel.", "Fünfzehntes Kapitel. Silvio wünscht mit Nachdruck."], ["Sechzehntes Kapitel.", "Sechzehntes Kapitel. Ein Rat zur Freude für viele."], ["Siebzehntes Kapitel.", "Siebzehntes Kapitel. Über die Berge zurück."], ["Achtzehntes Kapitel.", "Achtzehntes Kapitel. Zwei frohe Reisende."], ["Neunzehntes Kapitel.", "Neunzehntes Kapitel. Wolken am schönen Gardasee."], ["Zwanzigstes Kapitel.", "Zwanzigstes Kapitel. In der Heimat."], ["Einundzwanzigstes Kapitel.", "Einundzwanzigstes Kapitel. Sonnenschein am Gardasee."]]
+
+["spyri-am-silser-und-am-gardasee".nazvy]
+"Erstes Kapitel." = "Erstes Kapitel. Im stillen Hause."
+"Zweites Kapitel." = "Zweites Kapitel. In der Schule."
+"Drittes Kapitel." = "Drittes Kapitel. Des alten Schullehrers Geige."
+"Viertes Kapitel." = "Viertes Kapitel. Der ferne, schöne See ohne Namen."
+"Fünftes Kapitel." = "Fünftes Kapitel. Ein trauriges Haus, aber der See hat einen Namen."
+"Sechstes Kapitel." = "Sechstes Kapitel. Ricos Mutter."
+"Siebentes Kapitel." = "Siebentes Kapitel. Ein kostbares Vermächtnis und ein kostbares Vaterunser."
+"Achtes Kapitel." = "Achtes Kapitel. Am Silser See."
+"Neuntes Kapitel." = "Neuntes Kapitel. Ein rätselhaftes Ereignis."
+"Zehntes Kapitel." = "Zehntes Kapitel. Ein wenig Licht."
+"Elftes Kapitel." = "Elftes Kapitel. Eine lange Reise."
+"Zwölftes Kapitel." = "Zwölftes Kapitel. Es geht noch weiter."
+
+["adler-elohim"]
+# de.wikisource (Hellerauer Verlag 1914, 4 prózy podle INHALT: Elohim, Der Berg des U-Tao-Tse, Das unechte Buch der
+# Johanniden, Der Tor Platon). Zdroj je 1 kapitola (+ „Anmerkungen (Wikisource)“, kterou už odstranily patičky):
+# na začátku obsah, ruční poznámka Wikisource „(Anm. WS Handschriftlich): Erstausgabe…“ a titulní list
+# (náklad 800 výtisků, Alle Rechte…, HELLERAUER VERLAG) → pryč; text začíná 1. odstavcem prózy Elohim
+# (kapitola si ponechá název „Elohim“).
+zacatek = "Wo die Ölbäume in der Sonne stehn, saß Einer im Mantel"
+# Nadpisy dalších tří próz stojí ve verzálkách přes 2 odstavce („DER BERG DES“ + „U-TAO-TSE“) → vlastní kapitoly.
+smazat_odstavce = ["U-TAO-TSE", "DER JOHANNIDEN", "PLATON"]
+vlozit_nadpis = [["DER BERG DES", "Der Berg des U-Tao-Tse"], ["DAS UNECHTE BUCH", "Das unechte Buch der Johanniden"], ["DER TOR", "Der Tor Platon"]]

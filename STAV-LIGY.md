@@ -63,7 +63,7 @@ Rozsah podle síly trhu (poptávka = hodnocení, cenová hladina, kolik kánonu 
   kapitol, části „Jørundgård – I“, chráněná vydání bez stran se přeskočí `pristupne()`). Sult z Gutenbergu 30027
   (korekturovaný), Gutenberg čištění poznámky přepisovatele v `stahni.py`. Běží `prefetch_nbno.py` (keš ALTO,
   `logy/prefetch-nb.log`), pak `stahni.py --trh nb --jen-ok --force` (z keše). Brief pro aparát:
-  `analyza-trhu/nb/REDAKCE-BRIEF.md`; aparát Sult (Antigravity, 1. 12.) ponechán.
+  `analyza-trhu/REDAKCE-BRIEF.md`; aparát Sult (Antigravity, 1. 12.) ponechán.
   DALŠÍ KROK: po stažení kontrola zdrojů (slova vs. odhad, nadpisy), aparát 78 knih (subagenti po ~10),
   `katalog.py ceny --trh nb`, obálky (`obalky.py --trh nb --force`), EPUB, balíčky, audit, verify, upload.
 - 3. 12. dopoledne (Claude): parser `nbno.py` výrazně vylepšen (horní indexy, lokální posun čísel stran, archové značky,
@@ -77,7 +77,7 @@ Rozsah podle síly trhu (poptávka = hodnocení, cenová hladina, kolik kánonu 
   Welhaven, Obstfelder, Nordlands Trompet a veršované drama Wessel (verše z OCR bez řádků). Jiná vydání: Paa ski (1890 úplné),
   Arne (pozdější vydání, 1868 má prázdnou 1. stranu), En glad Gut (1868, ne americké školní), Albertine (1886),
   I Cancelliraadens Dage (1916), Fiskerjenten/Nordlands/Wessel (bez ALTO).
-  DALŠÍ KROK: aparát 68 knih (7 subagentů podle `analyza-trhu/nb/REDAKCE-BRIEF.md`), pak ceny, obálky, EPUB, balíčky, audit, verify, upload.
+  DALŠÍ KROK: aparát 68 knih (7 subagentů podle `analyza-trhu/REDAKCE-BRIEF.md`), pak ceny, obálky, EPUB, balíčky, audit, verify, upload.
 - 3. 12. odpoledne (Claude): aparát 68 knih napsán 7 subagenty (Undset/Hamsun/polární/klasici), validace 69/69 OK.
   Subagenti našli vady zdrojů → opraveno: Olav Audunssøn og hans Børn (byla jen 2. část; teď 1944 sv. 1 + 1949 sv. 2,
   186 tis. slov), De knyttede Næver (svazek obsahoval 3 Frichovy romány → jen kap. 0–8), živá záhlaví a archové značky
@@ -93,10 +93,10 @@ Rozsah podle síly trhu (poptávka = hodnocení, cenová hladina, kolik kánonu 
   ~150 kánon, E-artnow 0,99, Otb 1,99, Saga 4,99–19,99. Výběr 49 (Kalevala úplná 1849 jako výjimka z duplicit –
   jiujirka2 má jen zkrácenou 1862). Nástroje rozšířeny o fi/hu/ro/ca/sk, verše v EPUB (odstavec s \n = p.verse),
   `kalevala_zdroj.py`. gutenberg.org vrací 503 → zdroje přes zrcadlo `gutenberg.pglaf.org/cache/epub/`.
-  Brief `analyza-trhu/fi/REDAKCE-BRIEF.md`. DALŠÍ: stažení, kontrola, aparát (subagenti), ceny, obálky, EPUB, upload.
+  Brief `analyza-trhu/REDAKCE-BRIEF.md`. DALŠÍ: stažení, kontrola, aparát (subagenti), ceny, obálky, EPUB, upload.
 - 3. 12. noc (Claude): FI zdroje staženy (zrcadlo pglaf), opravy: dělení podle obsahu/vzoru (`rozdelit_obsah`,
   `rozdelit_vzor`), kódování ‰→ä (`kodovani_mac`), titulní listy PG fi automaticky, úvod A. Simelia (†1959, chráněný)
-  v Kevättä ja kesää vyřazen. Ceny FI 1,99–2,99 €. 5 subagentů píše aparát (brief `analyza-trhu/fi/REDAKCE-BRIEF.md`).
+  v Kevättä ja kesää vyřazen. Ceny FI 1,99–2,99 €. 5 subagentů píše aparát (brief `analyza-trhu/REDAKCE-BRIEF.md`).
 - HU: analýza + strategie (`analyza-trhu/hu/STRATEGIE.md`). Naše jiujirka2 (Libri Perennes, 44 HU) vyloučeno z
   konkurence přes Apple ID z reportu (`vyber.vlastni_apple_id`). Zdroje MEK (`mek.py`, `mekzip:` v stahni.py) + PG.
   58 OK. Stahování běží (`logy/stahni-hu.log`). Pozor: MEK zipy mají poznámky „[VISSZA]“ a čísla kapitol jako
@@ -104,7 +104,7 @@ Rozsah podle síly trhu (poptávka = hodnocení, cenová hladina, kolik kánonu 
 - 3. 12. (Claude): FI aparát 47/47 (5 subagentů), opravy podle jejich nálezů (roky v katalogu, kódování ƒ/÷,
   `nadpis_odstavce`, `precislovat`, názvy oddílů Tyttö ruusutarhassa, Helena, Onnelliset, Erämaan lapset).
   EPUB 47 PASS, balíčky 47, audit 0/0, Kalevala verše OK. Upload FI běží (`logy/upload-fi.out`).
-  HU brief `analyza-trhu/hu/REDAKCE-BRIEF.md`; stahování HU běží.
+  HU brief `analyza-trhu/REDAKCE-BRIEF.md`; stahování HU běží.
 - 3. 12. (Claude): FI nahráno **47/47 OK**. HU zdroje staženy (MEK/PG) a vyčištěny: výchozí HU pravidla v `opravy_zdroju.py`
   (poznámky moderních editorů [VISSZA] a značky [n] pryč – chráněné; obsah/opravy/Függelék pryč jen u kapitol < 2000 slov;
   dělení podle verzálek a čísel u MEK; titulní kapitoly „Autor – Název“). Odloženo: A Pendragon-legenda (MEK pod CC BY-SA 4.0
@@ -116,7 +116,7 @@ Rozsah podle síly trhu (poptávka = hodnocení, cenová hladina, kolik kánonu 
   `sloucit_nazvy`, titulní/poznámková kapitola s názvem knihy. EPUB 56 PASS, balíčky 55, audit 0/0. Upload HU běží.
   RO: `[trhy.ro]`, `analyza-trhu/ro/autori.txt` (33 autorů ≤1955; Sadoveanu/Arghezi/Bacovia/C. Petrescu chránění).
 - 3. 12. (Claude): HU nahráno **55/55 OK**. RO: analýza (125 děl, medián 9,99 lei, kánon z velké části chybí), strategie,
-  výběr 47 z ro.wikisource (`analyza-trhu/ro/wikisource.json`), brief `analyza-trhu/ro/REDAKCE-BRIEF.md`. Stahování běží.
+  výběr 47 z ro.wikisource (`analyza-trhu/ro/wikisource.json`), brief `analyza-trhu/REDAKCE-BRIEF.md`. Stahování běží.
 - 3. 12. (Claude): RO stažení #1: 44/47; nalezena chyba – Wikisource API vrací podstránky abecedně → kapitoly Mara,
   Ciocoii … byly přeházené. Oprava v `stahni.py` (_wikisource_parse řadí podle pořadí odkazů na hlavní stránce).
   Výchozí pravidla RO v `opravy_zdroju.py`: kapitoly „Note“ a značky [n] pryč, u dramat scény sloučeny do jednání

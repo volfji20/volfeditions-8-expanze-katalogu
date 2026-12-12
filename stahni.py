@@ -48,6 +48,7 @@ USER_AGENT = (
     "(+https://volfeditions.com; public-domain-downloader; Python-urllib)"
 )
 
+BR_MARK = "\u2063"  # <br> mimo poezii; v _flush_para se rozhodne, zda jde o verše
 VALID_LANGS = ("de", "pt", "da", "nl", "es", "sv", "nb", "fi", "hu", "ro", "ca", "sk", "et", "sl", "lt")
 DEFAULT_MIN_WORDS = 1500
 SHORT_MIN_WORDS = 150
@@ -153,10 +154,10 @@ BLOCK_TAGS = frozenset({
 })
 NOISE_CLASSES = frozenset({
     # Wikisource / MediaWiki
-    "textinfo", "redakcniPoznamky", "interwiki-extra", "PageNumber", "pagenum",
+    "textinfo", "redakcniPoznamky", "interwiki-extra", "PageNumber", "pagenum", "pageNum", "pageno", "pagenumber", "pn",
     "ws-pagenum", "ws-noexport", "noprint", "mw-editsection", "ws-header",
     "wst-header", "headertemplate", "footertemplate", "navbox", "mw-jump-link",
-    "printfooter", "catlinks", "mw-indicators", "reference", "mw-empty-elt",
+    "printfooter", "catlinks", "mw-indicators", "mw-cite-backlink", "mw-empty-elt",
     "toc", "navigation", "nav", "navbar", "breadcrumb", "breadcrumbs",
     "sidebar", "menu", "site-header", "site-footer", "cookie-banner",
     # Project Gutenberg HTML
@@ -320,6 +321,9 @@ def is_chapter_heading(block: str) -> bool:
         stripped = line.rstrip(".")
         if stripped == "I" and not line.endswith("."):
             return False
+        # „D. Terezinha…“, „M. Dupont…“: zkratka Dom/Don/Dona/Monsieur, ne číslo kapitoly (E 10. 12.)
+        if re.match(r"^[DMCL]\.\s+\S", line):
+            return False
         return True
     if ARABIC_HEADING_RE.match(line) and len(line) <= 60:
         # Must not look like a full sentence
@@ -408,6 +412,11 @@ class StructuredHTMLParser(HTMLParser):
         self.heading_buf: list[str] = []
         self.para_buf: list[str] = []
         self.events: list[tuple[str, str]] = []  # ("heading"|"para", text)
+        # E 11. 12.: poznámky MediaWiki (<sup class="reference"> → „[N]“, <ol class="references"><li> → „[N] text“)
+        self.ref_depth = 0
+        self.ref_buf: list[str] = []
+        self.refs_ol = 0
+        self.refs_li = 0
 
     def _is_noise(self, tag: str, attrs: list[tuple[str, str | None]]) -> bool:
         attr_map = {k.lower(): (v or "") for k, v in attrs}
@@ -423,13 +432,37 @@ class StructuredHTMLParser(HTMLParser):
             return True
         return False
 
+    def _iniciala(self, attrs: list[tuple[str, str | None]]) -> None:
+        """Iniciála jako obrázek (<img alt="W" …> na začátku odstavce): vložit písmeno z alt."""
+        alt = (dict(attrs).get("alt") or "").strip()
+        if len(alt) <= 2 and alt[:1].isalpha() and alt[:1].isupper() and not self.in_heading:
+            if not "".join(self.para_buf).strip():
+                self.para_buf.append(alt)
+
     def _flush_para(self) -> None:
         if not self.para_buf:
             return
         raw = "".join(self.para_buf)
         self.para_buf.clear()
         preserve = bool(self.in_pre or self.in_poem)
-        cleaned = clean_text_piece(raw, preserve_newlines=preserve)
+        cleaned = None
+        if BR_MARK in raw and not preserve:
+            # verše jen přes <br> v <p> (PG bez třídy „poem“): krátké řádky zachovat, jinak jako dřív
+            radky = [clean_text_piece(x) for x in raw.split(BR_MARK)]
+            radky = [x for x in radky if x]
+            if len(radky) >= 3 and sum(map(len, radky)) / len(radky) < 52 and max(map(len, radky)) < 80:
+                cleaned = "\n".join(radky)
+            else:
+                casti = re.split(BR_MARK + r"\s*" + BR_MARK + r"[\s" + BR_MARK + r"]*", raw)
+                if len(casti) > 1:  # odstavce oddělené <br><br> uvnitř jednoho <p>
+                    for c in casti:
+                        cc = clean_text_piece(c.replace(BR_MARK, " "))
+                        if cc and not re.fullmatch(r"[\s*\-–—=_~#•·]+", cc):
+                            self.events.append(("para", cc))
+                    return
+                raw = raw.replace(BR_MARK, "\n")
+        if cleaned is None:
+            cleaned = clean_text_piece(raw, preserve_newlines=preserve)
         if cleaned and not re.fullmatch(r"[\s*\-–—=_~#•·]+", cleaned):
             self.events.append(("para", cleaned))
 
@@ -450,7 +483,19 @@ class StructuredHTMLParser(HTMLParser):
             if self.in_heading:
                 self.heading_buf.append(" ")
             else:
-                self.para_buf.append("\n" if (self.in_pre or self.in_poem) else "\n")
+                self.para_buf.append("\n" if (self.in_pre or self.in_poem) else BR_MARK)
+        elif tag == "img":
+            self._iniciala(attrs)
+        elif tag == "hr":
+            self._predel(attrs)
+
+    def _predel(self, attrs: list[tuple[str, str | None]]) -> None:
+        """Předěl scén PG (<hr class="tb">) → odstavec „* * *“ (epub_builder ho sází jako předěl)."""
+        tridy = (dict(attrs).get("class") or "").split()
+        if "tb" in tridy and not self.in_heading:
+            self._flush_para()
+            if self.events and self.events[-1] != ("para", "* * *"):
+                self.events.append(("para", "* * *"))
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         tag = tag.lower()
@@ -459,11 +504,23 @@ class StructuredHTMLParser(HTMLParser):
                 if self.in_heading:
                     self.heading_buf.append(" ")
                 else:
-                    self.para_buf.append("\n")
+                    self.para_buf.append("\n" if (self.in_pre or self.in_poem) else BR_MARK)
+            if not self.skipped_depth and not self.hidden_depth and tag == "img":
+                self._iniciala(attrs)
+            if not self.skipped_depth and not self.hidden_depth and tag == "hr":
+                self._predel(attrs)
             return
 
         if self.skipped_depth:
             self.skipped_depth += 1
+            return
+        if self.ref_depth:
+            self.ref_depth += 1
+            return
+        _cls = set((dict(attrs).get("class") or "").lower().split())
+        if tag == "sup" and "reference" in _cls and not self.hidden_depth:
+            self.ref_depth = 1
+            self.ref_buf = []
             return
         if self._is_noise(tag, attrs):
             self.skipped_depth = 1
@@ -479,6 +536,16 @@ class StructuredHTMLParser(HTMLParser):
         if classes & {"poem", "verse", "stanza", "lg"}:
             self.in_poem += 1
 
+        if tag == "ol" and "references" in classes:
+            self._flush_para()
+            self.refs_ol += 1
+            self.refs_li = 0
+            return
+        if tag == "li" and self.refs_ol:
+            self._flush_para()
+            self.refs_li += 1
+            self.para_buf.append(f"[{self.refs_li}] ")
+            return
         if tag in HEADING_TAGS:
             self._flush_para()
             self.in_heading = tag
@@ -495,12 +562,26 @@ class StructuredHTMLParser(HTMLParser):
         if self.skipped_depth:
             self.skipped_depth -= 1
             return
+        if self.ref_depth:
+            self.ref_depth -= 1
+            if not self.ref_depth:
+                m = re.search(r"\d+", "".join(self.ref_buf))
+                znacka = f"[{m.group(0)}]" if m else ""
+                (self.heading_buf if self.in_heading else self.para_buf).append(znacka)
+            return
         if tag in HIDDEN_TAGS:
             self.hidden_depth = max(0, self.hidden_depth - 1)
             return
         if self.hidden_depth:
             return
 
+        if tag == "ol" and self.refs_ol:
+            self._flush_para()
+            self.refs_ol -= 1
+            return
+        if tag == "li" and self.refs_ol:
+            self._flush_para()
+            return
         if tag == self.in_heading:
             self._flush_heading()
             self.in_heading = None
@@ -513,6 +594,9 @@ class StructuredHTMLParser(HTMLParser):
 
     def handle_data(self, data: str) -> None:
         if self.skipped_depth or self.hidden_depth:
+            return
+        if self.ref_depth:
+            self.ref_buf.append(data)
             return
         if self.in_heading:
             self.heading_buf.append(data)
@@ -585,15 +669,24 @@ def html_to_chapters(
         found_heading = False
         for p in chapters[0].paragraphs:
             if is_chapter_heading(p):
-                found_heading = True
                 if cur_paras:
                     re_chapters.append(Chapter(title=cur_title, paragraphs=cur_paras))
                     cur_paras = []
-                cur_title = p
+                    cur_title = p
+                elif found_heading:
+                    # dva „nadpisy“ po sobě (výčet „I. …“, „II. …“): předchozí se nesmí ztratit (E 10. 12.)
+                    cur_title = f"{cur_title} – {p}"
+                else:
+                    cur_title = p
+                found_heading = True
             else:
                 cur_paras.append(p)
         if found_heading and cur_paras:
             re_chapters.append(Chapter(title=cur_title, paragraphs=cur_paras))
+            return re_chapters
+        if found_heading and re_chapters:
+            # „nadpis“ na samém konci stránky: text zůstane jako poslední odstavec (E 10. 12.)
+            re_chapters[-1].paragraphs.append(cur_title)
             return re_chapters
 
     return chapters
@@ -1249,6 +1342,151 @@ def fetch_direct_or_local(url: str, title: str, client: HttpClient) -> ParsedBoo
 # Router & Quality Gate
 # ---------------------------------------------------------------------------
 
+
+# ---------------------------------------------------------------------------
+# TEI XML (ADL kb-dk/public-adl-text-sources, SKS kb-dk/SKS_tei): url#workidNNN nebo url#head=<text nadpisu>
+TEI_NS = "{http://www.tei-c.org/ns/1.0}"
+XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
+_TEI_NOTES: list[str] | None = None  # sběr autorových poznámek během tei_to_chapters
+_TEI_NOTE_TEXT: dict[str, str] = {}  # xml:id poznámky → text
+TEI_SKIP = {"pb", "note", "rdg", "figure", "gap", "lb_", "fw", "sic", "expan", "orig", "del", "bibl_", "teiHeader"}
+
+
+def _tei_text(el) -> str:
+    """Text elementu bez editorských částí (poznámky, varianty, opravy: bere corr/lem/abbr)."""
+    out: list[str] = []
+
+    def walk(e) -> None:
+        tag = e.tag.replace(TEI_NS, "") if isinstance(e.tag, str) else ""
+        if tag == "ptr" and e.get("type") == "author" and _TEI_NOTES is not None:
+            # E 11. 12.: odkaz na autorovu poznámku (SKS <ptr type="author" target="#ps.1"/>) → [N], text na konec kapitoly
+            txt = _TEI_NOTE_TEXT.get((e.get("target") or "").lstrip("#"), "")
+            if txt:
+                _TEI_NOTES.append(txt)
+                out.append(f"[{len(_TEI_NOTES)}]")
+            if e.tail:
+                out.append(e.tail)
+            return
+        if tag in TEI_SKIP:
+            if e.tail:
+                out.append(e.tail)
+            return
+        if tag == "lb":
+            out.append(" ")
+        elif e.text:
+            out.append(e.text)
+        for c in e:
+            walk(c)
+        if e.tail:
+            out.append(e.tail)
+
+    if el.text:
+        out.append(el.text)
+    for c in el:
+        walk(c)
+    return re.sub(r"\s+", " ", "".join(out)).strip()
+
+
+def tei_to_chapters(xml_text: str, fragment: str, default_title: str) -> list[Chapter]:
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(xml_text.encode("utf-8") if isinstance(xml_text, str) else xml_text)
+    work = None
+    if fragment.startswith("workid"):
+        work = next((e for e in root.iter() if e.get(XML_ID) == fragment), None)
+    elif fragment.startswith("head="):
+        hledat = urllib.parse.unquote(fragment[5:]).lower()
+        for e in root.iter(TEI_NS + "div"):
+            h = e.find(TEI_NS + "head")
+            if h is not None and hledat in (_tei_text(h) or h.get("n") or "").lower():
+                work = e
+                break
+    if work is None:
+        work = root.find(".//" + TEI_NS + "body")
+    if work is None:
+        raise DownloadError(f"TEI: dílo {fragment!r} nenalezeno")
+    body = work.find(TEI_NS + "body") if work.tag == TEI_NS + "text" else work
+    chapters: list[Chapter] = []
+    cur = {"title": default_title, "paras": []}
+    pending: list[str] = []
+
+    global _TEI_NOTES
+    _TEI_NOTE_TEXT.clear()
+    for nt in root.iter(TEI_NS + "note"):
+        if nt.get("type") == "author" and nt.get(XML_ID):
+            _TEI_NOTE_TEXT[nt.get(XML_ID)] = _tei_text(nt)
+    _TEI_NOTES = []
+
+    def flush() -> None:
+        if cur["paras"]:
+            pozn = [f"[{i}] {t}" for i, t in enumerate(_TEI_NOTES or [], 1) if t]
+            chapters.append(Chapter(title=cur["title"], paragraphs=cur["paras"] + pozn))
+            if _TEI_NOTES is not None:
+                _TEI_NOTES.clear()
+        cur["paras"] = []
+
+    def walk(e, top: bool) -> None:
+        tag = e.tag.replace(TEI_NS, "") if isinstance(e.tag, str) else ""
+        if tag in TEI_SKIP or tag in ("front", "back"):
+            return
+        if tag == "div":
+            h = e.find(TEI_NS + "head")
+            if h is not None and not (top and e is body):
+                n0 = len(_TEI_NOTES or [])
+                ht = _tei_text(h)
+                if ht:
+                    if _TEI_NOTES and len(_TEI_NOTES) > n0:  # poznámka v nadpisu patří do nové kapitoly
+                        nove = _TEI_NOTES[n0:]
+                        del _TEI_NOTES[n0:]
+                        flush()
+                        _TEI_NOTES.extend(nove)
+                    else:
+                        flush()
+                    pending.append(ht)
+            for c in e:
+                if c is not h:
+                    walk(c, False)
+            return
+        if tag in ("p", "stage", "speaker", "salute", "signed", "dateline", "opener", "closer", "trailer", "quote", "item", "head"):
+            t = _tei_text(e)
+            if t:
+                if pending:
+                    cur["title"] = " – ".join(pending)
+                    pending.clear()
+                cur["paras"].append(t)
+            return
+        if tag == "lg":
+            radky = [_tei_text(l) for l in e.iter(TEI_NS + "l")]
+            radky = [r for r in radky if r]
+            if radky:
+                if pending:
+                    cur["title"] = " – ".join(pending)
+                    pending.clear()
+                cur["paras"].append("\n".join(radky))
+            return
+        if tag == "l":
+            t = _tei_text(e)
+            if t:
+                cur["paras"].append(t)
+            return
+        for c in e:
+            walk(c, False)
+
+    try:
+        walk(body, True)
+        flush()
+    finally:
+        _TEI_NOTES = None
+    if not chapters:
+        raise DownloadError("TEI: žádný text")
+    return chapters
+
+
+def fetch_tei(url: str, title: str, client: HttpClient) -> ParsedBook:
+    base, _, fragment = url.partition("#")
+    raw, final = client.get_text(base)
+    return ParsedBook(source_url=url, chapters=tei_to_chapters(raw, fragment, title), source_kind="tei")
+
+
 def detect_source(url: str, explicit_type: str = "") -> str:
     if explicit_type:
         t = explicit_type.strip().lower()
@@ -1256,6 +1494,8 @@ def detect_source(url: str, explicit_type: str = "") -> str:
             return t
     if url.startswith("wsmulti:"):
         return "wsmulti"
+    if "public-adl-text-sources" in url or "SKS_tei" in url or url.split("#")[0].endswith(".xml") and "githubusercontent" in url:
+        return "tei"
     host = urllib.parse.urlsplit(url).netloc.lower()
     if "gutenberg.org" in host or "pglaf.org" in host:
         return "gutenberg"
@@ -1414,6 +1654,8 @@ def download_book(entry: dict[str, Any], client: HttpClient) -> dict[str, Any]:
                 attempt = fetch_mekzip(url, title, client)
             elif src == "wsmulti":
                 attempt = fetch_wsmulti(url, title, client)
+            elif src == "tei":
+                attempt = fetch_tei(url, title, client)
             elif src == "pgmulti":
                 parts = [fetch_gutenberg(f"https://gutenberg.pglaf.org/cache/epub/{i}/pg{i}-images.html", title, client)
                          for i in url.split(":", 1)[1].split("+")]

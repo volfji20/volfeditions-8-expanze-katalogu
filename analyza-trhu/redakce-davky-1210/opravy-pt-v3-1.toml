@@ -1,0 +1,409 @@
+# Návrhy oprav zdrojů pt, dávka pt-v3-1 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/pt/opravy.toml (čte opravy_zdroju.py).
+# Pozor: nahradit_vzor slučuje bílé znaky ve všech odstavcích (rozbil by verše), proto se zde používá jen přesné „nahradit“.
+# Ověřeno simulací cisti_knihu nad data/cache/zdroje-surove/<slug>.json (postup jako main(), nic neuloženo).
+# neto-a-mandinga: bez sekce – aparát nepsán (spoluautoři „Sátiro Clemente“ a „D. Salústio“ neidentifikováni), viz zpráva.
+
+["rio-a-profissao-de-jacques-pedreira"]
+# zdroj čistý (Wikisource, 13 kapitol, začátek i konec v pořádku); jen chyby přepisu (jména postav, OCR)
+nahradit = [
+  ["Foi quando Godoftedo bradou", "Foi quando Godofredo bradou"],  # jméno postavy (OCR)
+  ["esbordoou Godorredo?", "esbordoou Godofredo?"],
+  ["interrompeu Argemita -", "interrompeu Argemira -"],  # D. Argemira de Melo e Sousa
+  ["namoros e ftirts.", "namoros e flirts."],
+  ["isto e, muito torráozinh0 de açúcar", "isto é, muito torrãozinho de açúcar"],
+  ["Apó5 a toilette", "Após a toilette"],
+  ["reunião do comíté organizador", "reunião do comitê organizador"],  # jinde v textu „comitê“
+  ["lerá a huena-dicha", "lerá a buena-dicha"],
+  ["no CIub da Avenida", "no Club da Avenida"],  # 2× (velké I místo l)
+  ["Dispensário da Irma Adelaide", "Dispensário da Irmã Adelaide"],
+  ["não sabendo quem era Lavoisiert", "não sabendo quem era Lavoisier"],
+  ["Le trop plem du bonheur", "Le trop plein du bonheur"],  # francouzský citát
+  ["face-à~main", "face-à-main"],
+  ["— Oh! uma magraine...", "— Oh! uma migraine..."],
+  ["nem ao Mapple pedia", "nem ao Maple pedia"],  # londýnský nábytkář Maple & Co
+]
+
+["bilac-atraves-do-brasil"]
+# CHYBÍ CELÁ KAPITOLA XXX „DOENÇA“ (Wikisource ji nemá ani v obsahu; ve zdroji po XXIX hned XXXI, kde je Alfredo už nemocný).
+# Text kapitoly doplněn z vydání Biblioteca Básica Brasileira (Fundação Darcy Ribeiro 2012, fundar.org.br, PDF „atraves-do-brasil.pdf“, s. 103–105);
+# bere se jen text Bilaca a Bomfima (volný), ne předmluva vydání; pravopis přizpůsoben zdroji (idéia, tranqüilizou, cousas).
+# Před vydáním doporučeno ověřit proti skenu 10. vyd. 1923 (Wikisource/Commons).
+# Dále: chybějící věty v kap. V, VI, LX, LXXIX (porovnáno s týmž vydáním), smetí Wikisource a popisky fotografií, OCR, čísla kapitol.
+nahradit = [
+  # předmluva autorů: zbytky OCR a vypadlá slova (podle vydání Fundar)
+  ["assumptos, {{h';ptos, para que o professor possa dar todas as lj. ções,", "assumptos, para que o professor possa dar todas as lições,"],
+  ["em grandes lances de . Suscitar", "em grandes lances de affecto. Suscitar"],
+  ["um tom dramatico – pertar o interesse", "um tom dramatico — para despertar o interesse"],
+  ["nada mais fácil do que, palavras", "nada mais fácil do que palavras"],
+  ["forma,e outras", "forma, e outras"],
+  ["penetrou. esta lição", "penetrou. Esta lição"],
+  ["explicação. essa explicação", "explicação. Essa explicação"],
+  ["E preciso principiar", "É preciso principiar"],
+  ["na primeira página” era a primeira vez", "na primeira página: “Era a primeira vez"],
+  ["estas paginas Atravez do Brazil — corresponde", "estas paginas — Atravez do Brazil — corresponde"],
+  ["o livro unico segundo o molde", "o livro unico — segundo o molde"],
+  # kap. I–III: OCR, malá písmena po tečce
+  ["muito amigos., muito unidos", "muito amigos, muito unidos"],
+  ["uma só vontade. não temos", "uma só vontade. Não temos"],
+  ["Se seu morresse", "Se eu morresse"],
+  ["e estava ente estranhos", "e estava entre estranhos"],
+  ["vender o relógio, s sempre", "vender o relógio, e sempre"],
+  ["da manhã. para economizar", "da manhã. Para economizar"],
+  ["com o sono. às vezes", "com o sono. Às vezes"],
+  ["Ansiosos pelo dia. tinham vendido", "Ansiosos pelo dia. Tinham vendido"],
+  ["as ruas. passaram as primeiras", "as ruas. Passaram as primeiras"],
+  ["subindo uma rampa. uma volta", "subindo uma rampa. Uma volta"],
+  ["argueiro,e, quando", "argueiro, e, quando"],
+  ["entre pedra, bordorinhando", "entre pedras, borborinhando"],
+  ["instincti’vamente", "instinctivamente"],
+  ["Como havia de fazer, com dinheiro, tão longa viagem?", "Como havia de fazer, com tão pouco dinheiro, tão longa viagem?"],
+  ["d’aquelles lutão pouco gares", "d’aquelles lugares"],  # „tão pouco“ vlepené do slova „lugares“
+  [" Esta página contém uma imagem. É necessário extraí-la e inserir o novo arquivo no lugar deste aviso.", ""],  # pokyn Wikisource
+  ["Sabia. apenas", "Sabia apenas"],
+  ["quando chegassem a Garanhuns)...", "quando chegassem a Garanhuns?..."],  # OCR „)“ místo „?“
+  # vypadlé části vět (kap. V, VI, XI, XXXIII)
+  ["vendo o pássaro cair fulminado, os índios", "vendo o pássaro cair fulminado, e atribuindo tudo isso ao poder sobre-humano, os índios"],
+  ["para pescar, empregavam umas redes", "para pescar, empregavam suas frechas certeiras ou usavam umas redes"],
+  ["nas duas margens do São Francisco", "nas duas margens do rio São Francisco"],
+  ["deu com um trilho que partia para cima", "deu com um outro trilho que partia para cima"],
+  # OCR a překlepy v dalších kapitolách
+  ["Benvindo , que", "Benvindo, que"],
+  ["Nós vimos de Água Branca", "Nós viemos de Água Branca"],
+  ["capitão , que", "capitão, que"],
+  ["A crioula cantava dançava", "A crioula cantava e dançava"],
+  ["Tibubeantes", "Titubeantes"],
+  ["quilômetros acida da foz", "quilômetros acima da foz"],
+  ["rancho, acende um molho", "rancho, acendeu um molho"],
+  ["Ele estacou, com uma fera, espantando pela minha ousadia,. Olhou-me", "Ele estacou, como uma fera, espantando pela minha ousadia. Olhou-me"],
+  ["— apoio Carlos", "— apoiou Carlos"],
+  ["Ouvindo-me, viu com perversidade", "Ouvindo-me, riu com perversidade"],
+  ["Alfredo ergueu-se , e", "Alfredo ergueu-se, e"],
+  ["Por trás da casa, entendia-se", "Por trás da casa, estendia-se"],
+  ["na casa do serrado.", "na casa do serrador."],
+  ["esteva uma velha ensangüentada", "estava uma velha toalha ensangüentada"],
+  ["Os dois que vinham aproximavam-se", "Os dos que vinham aproximavam-se"],
+  ["não pode parar, com o impulso", "não pôde parar, com o impulso"],
+  ["Era um cruz de pau", "Era uma cruz de pau"],
+  ["estão todos tao tristes", "estão todos tão tristes"],
+  ["de dento de um são todo de couro", "de dentro de um saco todo de couro"],
+  ["oito ou dez. está sempre", "oito ou dez. Está sempre"],
+  ["cujo relvado o sol brumia", "cujo relvado o sol brunia"],
+  ["traziam mais dois, pelo arreata", "traziam mais dois, pela arreata"],
+  ["arranjou-lhe um barbichado", "arranjou-lhe um barbicacho"],
+  ["e ia depois de batê-las", "e ia depois batê-las"],
+  ["encontrou logo naquele que buscava", "encontrou logo aquele que buscava"],
+  ["n. ....,", "n.º ...,"],  # znak ze soukromé oblasti Unicode
+  ["havemos de chagar até a Baía", "havemos de chegar até a Baía"],
+  ["a ponto de parecer penas um sopro", "a ponto de parecer apenas um sopro"],
+  ["e devemo-lhe muita gratidão", "e devemos-lhe muita gratidão"],
+  ["as duas filhas, um de quatorze anos", "as duas filhas, uma de quatorze anos"],
+  ["para Alfredo, que s deliciava", "para Alfredo, que se deliciava"],
+  ["por decisão de Carlos , ficou", "por decisão de Carlos, ficou"],
+  ["de Maria Nazaré, e Georgina", "de Maria Nazaré, de Georgina"],
+  ["ao cabo de tantas aventurar", "ao cabo de tantas aventuras"],
+  ["seda azul achalamotada", "seda azul achamalotada"],
+  ["Desfez-se o grupou dos", "Desfez-se o grupo dos"],
+  ["desaparecera coma pessoa do pai", "desaparecera com a pessoa do pai"],
+  # kap. LIX: popisky fotografií vlepené do textu (smetí), překlepy, vypadlé „no dia 1º de janeiro“
+  ["coberto de fogo... Panorama do Rio de Janeiro Quando o navio", "coberto de fogo... Quando o navio"],
+  ["meridionaes. A Avenida Beira-Mar, em Botafogo, no Rio de Janeiro. — É verdade!", "meridionaes. — É verdade!"],
+  ["No escuro, os os vultos", "No escuro, os vultos"],
+  ["esperavam’com enthusiasmo", "esperavam com enthusiasmo"],
+  ["estavam acorclados, na tolda", "estavam acordados, na tolda"],
+  ["“Rio de Janeiro” foi dada, porque os primeiros", "“Rio de Janeiro” foi dada porque, no dia 1º de janeiro, os primeiros"],
+  ["fortaleza de Vilegaignon", "fortaleza de Villegaignon"],
+  ["Dr. Caldas, que embarcava na Vitória", "Dr. Caldas, que embarcara na Vitória"],
+  ["passearam pela Tijuco", "passearam pela Tijuca"],
+  ["diante do “Bendego”", "diante do “Bendegó”"],
+  ["da Avenida Beiramar, toda", "da Avenida Beira-Mar, toda"],
+  ["boqueirões imenso.", "boqueirões imensos."],
+  ["— São imenso.", "— São imensos."],
+  ["florinhas cesseis", "florinhas sésseis"],
+  ["também despolpados —", "também despolpadores —"],
+  ["Prestei toda a tenção ao caminho", "Prestei toda a atenção ao caminho"],
+  ["e as cidades do interior desenvolveu-se", "e as cidades do interior desenvolveram-se"],
+  ["não tenho “fumaças” nobreza", "não tenho “fumaças” de nobreza"],
+  ["o monumento de Ipiranga", "o monumento do Ipiranga"],
+  ["que se afastava, deixavam dominar", "que se afastava, deixavam-se dominar"],
+  ["recomendado a um senhor de la.", "recomendado a um senhor de lá."],
+  ["onde os navio se apinhavam", "onde os navios se apinhavam"],
+  ["perto da cidade de Paraíba.", "perto da cidade de Parnaíba."],  # přístav Amarração (Piauí) je u Parnaíby
+  ["Pesar do quando sofri", "Pesar do quanto sofri"],
+  ["distintas; é é por elas", "distintas; é por elas"],
+  ["recolhendo o leito, de tronco", "recolhendo o leite, de tronco"],
+  ["formar-se um groso rolo", "formar-se um grosso rolo"],
+  ["de uma das margens não se vista a outra", "de uma das margens não se avista a outra"],
+  ["o Santo passava à vista de Breves", "o Santos passava à vista de Breves"],  # parník „Santos“
+  ["árvores imensas, mas altas do que", "árvores imensas, mais altas do que"],
+  ["animais terrestrês", "animais terrestres"],
+  ["seguia as sua rota, sem incidentes. Passou por Obidos", "seguia a sua rota, sem incidentes. Passou por Óbidos"],
+  ["que os rapazes tinham fugido, indo procurá-los", "que os rapazes tinham fugido, indo procurá-lo"],  # hledat otce
+  ["Juvêncio vai comigo”", "Juvêncio vai comigo.”"],
+]
+vlozit_odstavce = [
+  # kap. XXX „Doença“ (celá chybí); §§XXX§§ = značka pro vlozit_nadpis níže
+  ["murmúrio suave a que se casava o canto dos pássaros.", [
+    "§§XXX§§ A velha lavadeira era casada. Já o marido a esperava em casa. Assim que entraram, ela explicou a presença dos dois rapazes:",
+    "— Estes mocinhos são de Juazeiro, e vão para o arraial do Riachinho.",
+    "O homem, que era de Juazeiro, entrou a pedir notícias de vários moradores de lá... Carlos, vendo que ia ser apanhado em flagrante mentira, foi obrigado a contar toda a sua história. O homem ficou comovidíssimo com a triste narração.",
+    "— E vosmecês arriscaram-se a fazer essa viagem tão longa?",
+    "— Ora! — acudiu Alfredo — por que não? Eu até era capaz de vir sozinho!",
+    "— Deixa-te de bazófias! — disse Carlos, sorrindo — queres mostrar-te valente, e ainda hoje choraste, de medo, quando te tiraram um bicho-do-pé!",
+    "— Porque doía muito! se você soubesse quanto doeu! e ainda está doendo!",
+    "De fato, nessa mesma manhã, Alfredo queixara-se de uma comichão do artelho; Juvêncio vira que o pequeno tinha um bicho no pé, e procurara fazer com todo o cuidado a extração.",
+    "Depois do jantar, os pequenos acomodaram-se. Já noite alta, Carlos percebeu que o irmão se agitava, choramingava, gemia. Apreensivo, levantou-se e foi apalpar o corpo do pequeno, achando-o muito quente. Alfredo sentia dores vivas no pé. A ferida inflamara-se, o pé inchara e avermelhara-se.",
+    "Carlos, sem saber como havia de aliviar o irmão, esperou que amanhecesse, e passou o resto da noite entre sustos e reflexões tristes. Como resolver essa dificuldade? Alfredo, naquele estado, ardendo em febre, não poderia continuar a viagem... com que recursos contaria ele, Carlos, para salvar o irmão, naquele lugar quase deserto, sem médico, sem farmácia? Ainda se o Juvêncio ali estivesse... Porque, enfim, o Juvêncio era expedito, experiente, decidido, e achava sempre uma solução para todos os casos difíceis... Justamente, uma das cousas que mais preocupavam o espírito de Carlos era o encontro marcado com o Juvêncio no Riachinho. Que pensaria e que faria ele, quando não visse chegarem os companheiros?",
+    "Amanheceu. Entrou logo, no aposento em que Carlos e Alfredo tinham passado a noite, a velha lavadeira:",
+    "— Que é isto? o seu irmãozinho está doente? — perguntou ela, a Carlos, sobressaltada.",
+    "Examinou a ferida, e tranqüilizou-o:",
+    "— Foi porque não souberam tirar o bicho... Mas isso não é grave.",
+    "Lavou a ferida com aguardente canforada, colocou sobre ela uma cataplasma de tapioca também canforada.",
+    "Bento — o dono da casa — veio também ver o menino, mostrou-se extremamente penalizado, e disse:",
+    "— Não há gravidade, felizmente. Mas, agora, o remédio que há é ficarem aqui um dia ou dois.",
+    "Carlos quase lhe pediu que fosse ao tal arraial avisar o Juvêncio, e dizer-lhe o motivo da demora. Mas não se animou a fazer o pedido, porque o homem disse logo que tinha de enfardar uma grande quantidade de algodão, já vendido.",
+    "Com a aplicação dos remédios, Alfredo melhorou consideravelmente. As dores diminuíram logo, e a febre cedeu. O menino bebeu uma cuia de leite, e adormeceu.",
+    "Carlos, acompanhado pela rapariga, Maria das Dores, passou o dia ao lado dele, mais sossegado, mas ainda preocupado com as conseqüências da melhora. Era provável que Juvêncio voltasse, para saber o que era feito deles... Era provável, mas não era certo. E se não voltasse? E se continuasse a viagem sozinho, uma vez que não tinha o dever de se preocupar com a sorte de companheiros a quem mal conhecia? Esta idéia mortificou o espírito de Carlos: o Juvêncio era um companheiro tão bom, tão inteligente, tão conhecedor dos caminhos! Além disso, aquela convivência de poucos dias criara no coração de Carlos uma grande amizade por aquele excelente rapaz, tão bravo, tão carinhoso e tão serviçal...",
+    "No meio dessas cogitações, surpreendeu-o a voz da velha, que o chamava:",
+    "— Venha almoçar! Seu irmãozinho está sossegado, e você já deve sentir fome...",
+  ]],
+  # kap. LX: vypadlá replika a odpověď (jinak Alfredovo „vamos a São Paulo“ nedává smysl)
+  ["mas vai por São Paulo...", [
+    "— E então? — interrogou Carlos.",
+    "— Ele vai a São Paulo, dorme lá, e no outro dia desce para Santos, onde toma o paquete para o Sul; e vocês, ou seguem daqui no paquete, e em Santos encontram-se com ele, ou vão a São Paulo...",
+  ]],
+  # kap. LXXIX: vypadlá otázka strýce a druhé „— Não...“
+  ["Viram-no, morto?", [
+    "— Não...",
+    "— Disse-lhes alguém que o viu morrer? Disse-lhes alguém o nome dele, os seus sinais? Deu-lhes alguém a prova positiva, cabal, do falecimento?",
+  ]],
+]
+smazat_odstavce = ["A VIAGEM DE JUVÊNCIO"]  # zbytek názvu kap. LXXV (celý název viz nazvy)
+vlozit_nadpis = [["§§XXX§§ ", "XXX. DOENÇA"]]
+
+["bilac-atraves-do-brasil".nazvy]  # chybějící tečky a diakritika, chybná čísla kapitol (LVIII, LXVIII), useknutý název LXXV
+"ADVERTENCIA E EXPLICAÇÃO" = "ADVERTÊNCIA E EXPLICAÇÃO"
+"I MÁ NOTICIA" = "I. MÁ NOTÍCIA"
+"XI. ORFÃOS..." = "XI. ÓRFÃOS..."
+"XV O SERTÃO" = "XV. O SERTÃO"
+"XIX. FIM DA HISTORIA DE JUVENCIO" = "XIX. FIM DA HISTÓRIA DE JUVÊNCIO"
+"LVII. A TEMPESTADE" = "LVIII. A TEMPESTADE"
+"LIX O GIGANTE DE PEDRA" = "LIX. O GIGANTE DE PEDRA"
+"LXVII. O PREPARO DO CAFÉ" = "LXVIII. O PREPARO DO CAFÉ"
+"LXXV – LXXV" = "LXXV. PROSSEGUE A VIAGEM DE JUVÊNCIO"
+
+["dolores-a-luta"]
+# zdroj úplný a čistý (12 kapitol); jen překlepy a OCR
+nahradit = [
+  ["os seus risos 50noros", "os seus risos sonoros"],
+  ["prestuberculosos,que", "prestuberculosos, que"],
+  ["sem .uma palavra", "sem uma palavra"],
+  ["trazer sempre palitos o bolso", "trazer sempre palitos no bolso"],
+  ["e dirigiu se, repelindo", "e dirigiu-se, repelindo"],
+  ["ser-vidas por uma açougueira", "servidas por uma açougueira"],
+  ["encarregam se das mães", "encarregam-se das mães"],
+  ["Fazendo-se convencionalmemnte amável", "Fazendo-se convencionalmente amável"],
+  ["pausado, mas sevei, e", "pausado, mas severo, e"],  # odhad (OCR), ověřit
+  ["lufadas tias de vento", "lufadas frias de vento"],
+  ["todas as fatícias energias", "todas as fictícias energias"],  # odhad (OCR), ověřit
+  ["estacou, deseperada", "estacou, desesperada"],
+  ["D. Maragarida exclamou", "D. Margarida exclamou"],
+  ["il faut nourrir Je feu", "il faut nourrir le feu"],
+  ["arranjava mesmo nada... E uma doida!", "arranjava mesmo nada... É uma doida!"],
+]
+
+["silva-brasileiras-celebres"]
+# běžné záhlaví „BRASILEIRAS CELEBRES“ uprostřed věty předmluvy (odstavec rozdělen) a zdvojený název na začátku kapitol;
+# poznámky autora („Notas“ na konci kapitol, „1 Text“, značky „slovo1“) převedeny na [N] jako u PG (obecné pravidlo je nechytilo, chybí šipky ↑)
+smazat_odstavce = ["BRASILEIRAS", "CELEBRES", "BRASILEIRAS CELEBRES", "INTRODUCÇÃO HISTORICA"]
+smazat_vzor = ["^segundo as expressões de um autor sul-americano está destinada"]  # druhá půlka věty, připojena níže k předchozímu odstavci
+nahradit = [
+  ["tanto maior é a sua glória. É que a mulher,", "tanto maior é a sua glória. É que a mulher, segundo as expressões de um autor sul-americano está destinada a realizar o typo da perfectibilidade indefinida da especie humana; a ser o ardente apóstolo do Evangelho, que será o codigo unico que regerá os povos sem necessidade de constituições, quando essa criatura sublime do Eterno haja recobrado a dignidade de seu ser por uma instrução esmerada."],
+  ["igrejaa2 de", "igreja a 2 de"],  # OCR (datum, ne poznámka)
+  # chybná jména v záhlavích kapitol (text kapitol má správně Jacinta de São José, Ângela do Amaral, Grácia Hermelinda; záhlaví epilogu Palacios, Delessert)
+  ["JOSEFA DE SÃO JOSÉ — A BEATA", "JACINTA DE SÃO JOSÉ — A BEATA"],
+  ["ÂNGELA DO AMAVAL", "ÂNGELA DO AMARAL"],
+  ["DONA GRATA HERMELINDA", "DONA GRÁCIA HERMELINDA"],
+  ["(Dr. Valdez y Pallacios, 1846)", "(Dr. Valdez y Palacios, 1846)"],
+  ["(Eugène Delassert. 1890)", "(Eugène Delessert. 1890)"],  # jen jméno; rok 1890 v knize z 1862 je chybný, správný neověřen (sken) – ponechán
+  ["Gusmão!Éa mulher santa!", "Gusmão! É a mulher santa!"],  # slepená slova
+  # poznámky: značky v textu „slovo12“ → „slovo[12]“, začátky poznámek „12 Text“ → „[12] Text“
+  ["universo!” 1", "universo!”[1]"],
+  ["por belos. 1", "por belos.[1]"],
+  ["carajás. 2", "carajás.[2]"],
+  ["Teresa1e os", "Teresa[1] e os"],
+  ["dizia,2de possuir", "dizia,[2] de possuir"],
+  ["existência;13e o", "existência;[13] e o"],
+  ["1 É tão pouco c", "[1] É tão pouco c"],
+  ["nho de fiar.3", "nho de fiar.[3]"],
+  ["na da Cunha,4 ne", "na da Cunha,[4] ne"],
+  ["vida militar5 e ", "vida militar[5] e "],
+  ["a província.6 Er", "a província.[6] Er"],
+  ["ossa língua.7", "ossa língua.[7]"],
+  ["de seu nome,8 av", "de seu nome,[8] av"],
+  ["eis trovões.9 As", "eis trovões.[9] As"],
+  ["ase o mesmo.10 O ", "ase o mesmo.[10] O "],
+  ["civilização.11", "civilização.[11]"],
+  ["es ordenar”.12", "es ordenar”.[12]"],
+  ["eu respeito.14", "eu respeito.[14]"],
+  ["civilização.15 Nã", "civilização.[15] Nã"],
+  ["fe da nação.16", "fe da nação.[16]"],
+  ["uito estimo.17", "uito estimo.[17]"],
+  ["eira da Cruz18 e ", "eira da Cruz[18] e "],
+  ["arão sempre.19 Oi", "arão sempre.[19] Oi"],
+  ["iro de 1831.20", "iro de 1831.[20]"],
+  ["es no lugar.21", "es no lugar.[21]"],
+  ["es entradas;22 Da", "es entradas;[22] Da"],
+  ["e seu leito.23 Tr", "e seu leito.[23] Tr"],
+  ["to estimava;24 re", "to estimava;[24] re"],
+  [" dos lábios.25", " dos lábios.[25]"],
+  ["us serviços!26", "us serviços![26]"],
+  ["1 Cunha Matos, ", "[1] Cunha Matos, "],
+  ["2 Cunha Matos, ", "[2] Cunha Matos, "],
+  ["3 Tenho present", "[3] Tenho present"],
+  ["4 Consta de seu", "[4] Consta de seu"],
+  ["5 Era paisano q", "[5] Era paisano q"],
+  ["6 Merecendo mui", "[6] Merecendo mui"],
+  ["7 Aug. Saint-Hi", "[7] Aug. Saint-Hi"],
+  ["8} Chamavam-se ", "[8] Chamavam-se "],
+  ["9 O marechal Mi", "[9] O marechal Mi"],
+  ["10 Atestação de", "[10] Atestação de"],
+  ["11 Consta de se", "[11] Consta de se"],
+  ["12 Na viagem já", "[12] Na viagem já"],
+  ["13 Atestação do", "[13] Atestação do"],
+  ["14 Ofício do pr", "[14] Ofício do pr"],
+  ["15 Ofício do pr", "[15] Ofício do pr"],
+  ["16 Em 15 de mai", "[16] Em 15 de mai"],
+  ["17 Acha-se anex", "[17] Acha-se anex"],
+  ["18 Portaria de ", "[18] Portaria de "],
+  ["19 Requerimento", "[19] Requerimento"],
+  ["20 Atestação do", "[20] Atestação do"],
+  ["21 Ofício do 1º", "[21] Ofício do 1º"],
+  ["22 Compunha-se ", "[22] Compunha-se "],
+  ["23 Por despacho", "[23] Por despacho"],
+  ["24 Consta da at", "[24] Consta da at"],
+  ["25 Faleceu entr", "[25] Faleceu entr"],
+  ["26 O marechal C", "[26] O marechal C"],
+  ["atalépticos.2", "atalépticos.[2]"],
+  ["e de lógica,3 na", "e de lógica,[3] na"],
+  ["1 A Espanha, tã", "[1] A Espanha, tã"],
+  ["2 O doutor Gomi", "[2] O doutor Gomi"],
+  ["3 Intitula-se: ", "[3] Intitula-se: "],
+  ["guay-Trouin.1", "guay-Trouin.[1]"],
+  ["s florestas,3 e ", "s florestas,[3] e "],
+  [" dos Seletos4 re", " dos Seletos[4] re"],
+  ["nde general.5 E,", "nde general.[5] E,"],
+  ["da natureza:6", "da natureza:[6]"],
+  [" da América.7", " da América.[7]"],
+  ["e compaixão,8 nã", "e compaixão,[8] nã"],
+  ["a o seu fim.9", "a o seu fim.[9]"],
+  ["as originais10 ci", "as originais[10] ci"],
+  ["na da Cunha.11", "na da Cunha.[11]"],
+  ["vada da luz:12", "vada da luz:[12]"],
+  ["1 Assim assever", "[1] Assim assever"],
+  ["2 Um dos membro", "[2] Um dos membro"],
+  ["3 Os jesuítas f", "[3] Os jesuítas f"],
+  ["4 O secretário ", "[4] O secretário "],
+  ["5 O ato acadêmi", "[5] O ato acadêmi"],
+  ["6 Para que se j", "[6] Para que se j"],
+  ["7 Júbilos da Am", "[7] Júbilos da Am"],
+  ["8 O editor dos ", "[8] O editor dos "],
+  ["9 No mês de mar", "[9] No mês de mar"],
+  ["10 A autora da ", "[10] A autora da "],
+  ["11 A informação", "[11] A informação"],
+  ["12 Antônio Feli", "[12] Antônio Feli"],
+  ["a de Seixas,1 co", "a de Seixas,[1] co"],
+  ["e Alvarenga,2 ab", "e Alvarenga,[2] ab"],
+  ["es naturais.3", "es naturais.[3]"],
+  ["tenra idade,4 a ", "tenra idade,[4] a "],
+  ["ignificante.5", "ignificante.[5]"],
+  [" uma função,6\nRe", " uma função,[6]\nRe"],
+  ["da Princesa;7 ma", "da Princesa;[7] ma"],
+  ["1 Nasceu em 8 d", "[1] Nasceu em 8 d"],
+  ["2 Inácio José d", "[2] Inácio José d"],
+  ["3 Dos documento", "[3] Dos documento"],
+  ["4 Em 2 de março", "[4] Em 2 de março"],
+  ["5 José Joaquim ", "[5] José Joaquim "],
+  ["6 Alude aqui se", "[6] Alude aqui se"],
+  ["7 Consta dos re", "[7] Consta dos re"],
+  ["patrióticas.1 Na", "patrióticas.[1] Na"],
+  [" mortíferas.2", " mortíferas.[2]"],
+  ["o da Bahia.”3", "o da Bahia.”[3]"],
+  [" highlander.4", " highlander.[4]"],
+  ["1 Que entusiasm", "[1] Que entusiasm"],
+  ["2 Ladislau dos ", "[2] Ladislau dos "],
+  ["3 Querendo conc", "[3] Querendo conc"],
+  ["4 Recebi hoje (", "[4] Recebi hoje ("],
+]
+
+["badaro-fantina"]
+# kap. „D- Luzia mandou as mucamas apanhar fructas.“ = odstavec z konce kap. XVII chybně jako nadpis → zpět do textu a sloučit s XVII;
+# poslední kapitola „XXXV 2“ (po XL) = správně XLI; četné chyby OCR (Wikisource bez korektury). Mezery před ; ! ? jsou sazba originálu (1881), ponechány.
+vlozit_odstavce = [["os seguiam de perto.", ["D. Luzia mandou as mucamas apanhar fructas."]]]
+sloucit = [18]
+nahradit = [
+  ["dous fanaes, que podaremos", "dous fanaes, que poderemos"],
+  ["de encontro a uni escolho", "de encontro a um escolho"],
+  ["para poder lazer della", "para poder fazer della"],
+  ["respondia corri palavrões", "respondia com palavrões"],
+  ["muito.Não se achava", "muito. Não se achava"],
+  ["tartamudeou alevantande-se", "tartamudeou alevantando-se"],
+  ["E' ueste tempo", "E' neste tempo"],
+  [" cora ", " com "],  # 7× OCR
+  ["seis anuos", "seis annos"],
+  ["tinha unia bôa fazenda", "tinha uma bôa fazenda"],
+  ["bem longeo seu socio", "bem longe o seu socio"],
+  ["nestas cendições", "nestas condições"],
+  ["que lhe ticavam", "que lhe ficavam"],
+  ["E oquelle culé", "E aquelle culé"],
+  ["significação equivoea", "significação equivoca"],
+  ["interrompeu o dore colloquio", "interrompeu o doce colloquio"],
+  ["beijo tão inflammatotio", "beijo tão inflammatorio"],
+  ["sangue-dedragos", "sangue-de-dragos"],
+  ["fora do estribu", "fora do estribo"],
+  ["parede.Na hora", "parede. Na hora"],
+  ["acabar o Frederido chegou", "acabar o Frederico chegou"],
+  ["janella, taivez o sereno", "janella, talvez o sereno"],
+  ["Acordo suado, afílicto", "Acordo suado, afflicto"],
+  ["mordendo-lhe asformas", "mordendo-lhe as formas"],
+  [" ura ", " um "],  # 3× OCR
+  ["certa inturaecencia", "certa intumecencia"],
+  ["alcantis coneupiscentes", "alcantis concupiscentes"],
+  ["de um maneebo d'azeite", "de um mancebo d'azeite"],
+  ["mais três mulalinhas", "mais três mulatinhas"],
+  ["— Esrão agora", "— Estão agora"],
+  ["lagrimas, nmas grandes", "lagrimas, umas grandes"],
+  ["Aquelia de folhas", "Aquella de folhas"],
+  ["Frederico pasmavase", "Frederico pasmava-se"],
+  ["ganhou ciucoenta mil réis", "ganhou cincoenta mil réis"],
+  ["escararauçou o resto", "escaramuçou o resto"],
+  ["ouviamse outros gritos", "ouviam-se outros gritos"],
+  ["que un'm canto do terreiro", "que n'um canto do terreiro"],
+  ["de quartoze annos", "de quatorze annos"],
+  ["Emquanlo D. Luzia", "Emquanto D. Luzia"],
+  ["soberanos pontfiices", "soberanos pontifices"],
+  ["nisso cifravamse", "nisso cifravam-se"],
+  ["cabeça affirmativameate", "cabeça affirmativamente"],
+  ["Já fei com a claridade", "Já foi com a claridade"],
+  ["horisonte lugrubre", "horisonte lugubre"],
+  ["sem inccidentes", "sem incidentes"],
+  ["dando catunés", "dando cafunés"],
+  ["A bôa Boza", "A bôa Roza"],
+  ["estivesse affllcta", "estivesse afflicta"],
+  ["passasse, ouveria", "passasse, ouviria"],
+  ["dormia era leito separado", "dormia em leito separado"],
+  ["ao lado das muftas iguarias", "ao lado das muitas iguarias"],
+  ["com sofregridão espantosa", "com sofreguidão espantosa"],
+  ["imprimiulhe na face", "imprimiu-lhe na face"],
+  ["escutavam, e atinai o diagnostico", "escutavam, e afinal o diagnostico"],
+  ["Gozando da supermacia", "Gozando da supremacia"],
+  ["Por momentos dirse-hia", "Por momentos dir-se-hia"],
+  ["queria.Era Mephisthofeles", "queria. Era Mephisthofeles"],
+  ["cadeia de OuroPreto", "cadeia de Ouro Preto"],
+  ["dois grandes sen timentos", "dois grandes sentimentos"],
+  ["aspecto de umu machina, Não", "aspecto de uma machina. Não"],
+  ["leito,inda ponde quebrar", "leito, inda pôde quebrar"],
+  ["cabedaes, rumininava", "cabedaes, ruminava"],
+]
+
+["badaro-fantina".nazvy]
+"XXXV 2" = "XLI"  # epilog po kap. XL; ve zdroji chybné číslo

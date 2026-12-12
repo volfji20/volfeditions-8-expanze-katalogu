@@ -64,6 +64,11 @@ jeden() {
   if [[ "$rezim" == upload ]] && grep -q "^${vid}	OK" "$souhrn"; then
     return
   fi
+  # Knihy ve frontě GitHub Actions (gh-upload) se lokálně nenahrávají (12. 12. 2026).
+  if [[ "$rezim" == upload ]] && grep -q "	${vid}	" ../4.5-automatize-nahravani-knih/fronta-expanze-lp.tsv 2>/dev/null; then
+    echo "PRESKOCENO  $vid (ve frontě gh-upload, nahrává GitHub Actions)"
+    return
+  fi
   if "$T" -m "$rezim" -f "$b" -u "$uzivatel" -p "$heslo" -itc_provider "$PROVIDER" -v informational >"$L/$rezim/$vid.log" 2>&1; then
     s=OK
   else

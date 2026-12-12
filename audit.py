@@ -8,7 +8,7 @@ Checks every ready book (status == OK, downloaded, has redakce) across:
   4. Editorial apparatus schema, >= 900 words, zero forbidden terms in store_description
   5. Cover 1600x2400 RGB JPEG exists
   6. EPUB 3.0 exists and PASS (0 errors, 0 warnings) in data/epubcheck.tsv
-  7. .itmsp metadata.xml has <publisher>Libri Perennes</publisher> and tier >= min_tier
+  7. .itmsp metadata.xml has <publisher> = trhy.toml imprint (Volf Libri Perennes) and tier >= min_tier
 """
 import json
 import re
@@ -64,6 +64,14 @@ def count_editorial_words(ed: dict) -> int:
             if isinstance(o, dict):
                 chunks.append(str(o.get("definition") or ""))
     return len(" ".join(chunks).split())
+
+
+UPLOAD_TSV = SYS / "logy" / "upload.tsv"
+NAHRANE = {
+    r.split("\t")[0]
+    for r in (UPLOAD_TSV.read_text(encoding="utf-8").splitlines() if UPLOAD_TSV.is_file() else [])
+    if "\tOK\t" in r + "\t"
+}
 
 
 def main() -> int:
@@ -136,7 +144,11 @@ def main() -> int:
             issues.append(f"{vid} ({slug}): missing .itmsp metadata {meta_p}")
         else:
             xml = meta_p.read_text(encoding="utf-8")
-            if "<publisher>Libri Perennes</publisher>" not in xml:
+            # Od 12. 12. 2026 imprint "Volf Libri Perennes" (trhy.toml); balíčky knih
+            # nahraných dřív mohou mít ještě "Libri Perennes".
+            imprint = TRHY["ucet"]["imprint"]
+            povoleni = {imprint, "Libri Perennes"} if vid in NAHRANE else {imprint}
+            if not any(f"<publisher>{x}</publisher>" in xml for x in povoleni):
                 issues.append(f"{vid} ({slug}): wrong publisher in metadata.xml")
             m_t = re.search(r"<wholesale_price_tier>(\d+)</wholesale_price_tier>", xml)
             if m_t and int(m_t.group(1)) < min_tier:

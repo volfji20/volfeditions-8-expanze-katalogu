@@ -1,0 +1,111 @@
+# Návrhy ručních oprav zdrojů nl, dávka nl-v3-2 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/nl/opravy.toml.
+# Ověřeno simulací opravy_zdroju.cisti_knihu nad data/cache/zdroje-surove/ (nic neuloženo).
+
+["maeterlinck-het-leven-der-bijen"]  # překlad G. M. van der Wissel-Herderschee († 1929); členění = originál (7 knih: 8+31+24+18+12+3+19 = 115 oddílů), slučovat ne
+# konec kap. VII/XIX: „Inhoud“ + obsah (jeden odstavec se seznamem čísel oddílů) z PG
+smazat_vzor = [
+  "^Inhoud$",
+  "^EERSTE BOEK\\.—OP DEN DREMPEL VAN DEN BIJENKORF\\.\\s",
+  # VII/III, poznámka [1]: rozsypaná tabulka klasifikace (10 odstavců po jedné buňce) → sloučena do věty poznámky níže
+  "^(Klasse|Insecten|Orde|Vliesvleugelige \\(Hymenoptera\\)|Familie|Apiden|Geslacht|Apis|Soort|Honingbij \\(Mellifica\\)\\.)$",
+]
+nahradit = [["de wetenschappelijke classificatie:", "de wetenschappelijke classificatie: Klasse: Insecten; Orde: Vliesvleugelige (Hymenoptera); Familie: Apiden; Geslacht: Apis; Soort: Honingbij (Mellifica)."]]
+
+["maeterlinck-het-leven-der-bijen".nazvy]  # sjednocení čísel oddílů (chybějící tečka, překlep „IVf.“ v VII. knize)
+"VIII" = "VIII."
+"X" = "X."
+"XI" = "XI."
+"IVf." = "IV."
+
+["dekker-het-boek-van-siman-den-javaan"]  # vlastní dílo (autor † 1950); PG 45017: tabulky a výpočet rozsypané po buňkách, popisky tabulek jako kapitoly
+# reklama nakladatele Wink (Lemche, Offers der zonde) na konci
+vyhodit_kapitoly = "^Uitgave van P\\. M\\. WINK"
+# značky poznámek přilepené ke slovům („desa2“, „Loh!126“) → „[2]“; seznam poznámek „1 kaoengstrootje…“ → „[1] kaoengstrootje…“; překlep „O,54“
+nahradit_vzor = [["(?<=[A-Za-zÀ-ÿ”!?.,;:)…])(?<!\\d[.,])(?<!O,)(\\d{1,3})(?!\\d)", "[\\1]"], ["^(\\d{1,3}) (?=\\S)", "[\\1] "], ["\\bop O,54\\b", "op 0,54"]]
+# titulní list; rozsypané buňky tří tabulek (AANSLAG, 2× STAMPPROEF) a výpočtu „Billijke Grondslag“ (1 buňka = 1 odstavec)
+smazat_vzor = [
+  "^HET BOEK VAN SIMAN DEN JAVAAN\\.?$", "^GEDRUKT BIJ GEBR\\. MOOIJ TE ERMELO\\.$", "^EEN ROMAN VAN RIJST, DIVIDEND EN MENSCHELIJKHEID$",
+  "^DOOR E\\. F\\. E\\. DOUWES DEKKER Redacteur aan het Bataviaansch Nieuwsblad\\.$", "^AMERSFOORT—P\\. M\\. WINK—1908\\.$",
+  "^(?=.*\\d)[\\d¼½¾⅓,.–/ ]+$",
+  "^(DISTRICTEN|TOTAAL|Totaal|Mislukte sawa’s|Totaal bewerkte sawa’s|Aantal|Tjoeké aanslag|bouws|roeden|Sikarang|Herea|Alas Bamboe|Goenoeng Lawang|Hoeveelheid padi|SOORT|Verkregen rijst|Dedek \\(zemelen\\)|Merang \\(stroo\\)|grof|fijn|totaal|picol\\.?|kattie|p\\.|k\\.|Ossok|Idjoean|Glewang|(Glewang|Idjoean) \\(mindere kwaliteit\\)|Gemiddeld|,,|rijst\\.|Rest|te zamen)$",
+  "^(Goedgeslaagde|Minder goed geslaagde|Slecht geslaagde) sawa’s (boven|van) .{0,30} per roede$",
+]
+# výpočet „Billijke Grondslag“: čísla z rozsypaných buněk zpět do vět
+nahradit = [
+  ["verstamping tegen 54 %", "verstamping tegen 54 %: 0.43 picol rijst."],
+  ["Hiervan af stamploon à ⅙", "Hiervan af stamploon à ⅙: 0.07 picol rijst. Rest: 0.36 picol rijst."],
+  ["vertegenwoordigt derhalve de waarde van", "vertegenwoordigt derhalve de waarde van 0.03 picol rijst. Rest: 0.33 picol rijst."],
+  ["als van 17 tot ± 4,", "als van 17 tot ± 4, te zamen 0.21 picol."],
+  ["te krijgen is ongeveer", "te krijgen is ongeveer 0.07 picol. Totaal: 0.28 picol."],
+]
+# tabulky jako čitelný text na původním místě (hodnoty z PG HTML, sloupce podle hlavičky); značka pro kapitolu poznámek
+vlozit_odstavce = [
+  ["„Hoe weet je dat, Mas?” viel Siman hem in de rede.", [
+    "AANSLAG der Tjoeké-heffing op het Particuliere Land Alas Bamboe in 19..",
+    "(Per district: aantal sawa’s in bouws en roeden en de tjoeké-aanslag in picols en katties, voor goedgeslaagde sawa’s (boven 6¼ kattie per roede), minder goed geslaagde (van 6¼—4½ k. per roede) en slecht geslaagde (minder dan 4½ k. per roede); daarna het totaal, de mislukte sawa’s en het totaal bewerkte sawa’s.)",
+    "Sikarang: goedgeslaagd 1607 bouws 211 roeden, aanslag 4018 picols 55 katties; minder goed 1484 b. 414 r., aanslag 2191 p. 10 k.; slecht 3954 b. 331 r., aanslag 4443 p. 13 k.; totaal 7046 b. 456 r., aanslag 10652 p. 78 k.; mislukt 1153 b. 228 r.; totaal bewerkt 8200 b. 178 r.",
+    "Herea: goedgeslaagd 1162 b. 64 r., aanslag 2905 p. 32 k.; minder goed 980 b. 148 r., aanslag 1479 p. 90 k.; slecht 1679 b. 75 r., aanslag 1927 p. 32 k.; totaal 3821 b. 287 r., aanslag 6312 p. 54 k.; mislukt 703 b. 71 r.; totaal bewerkt 4524 b. 358 r.",
+    "Alas Bamboe: goedgeslaagd 893 b. 62 r., aanslag 2232 p. 80 k.; minder goed 785 b. 76 r., aanslag 1744 p. 99 k.; slecht 4522 b. 362 r., aanslag 4376 p. 75 k.; totaal 6201 b., aanslag 8354 p. 54 k.; mislukt 1000 b. 491 r.; totaal bewerkt 7201 b. 491 r.",
+    "Goenoeng Lawang: goedgeslaagd 1038 b. 248 r., aanslag 2596 p. 24 k.; minder goed 239 b. 325 r., aanslag 524 p. 17 k.; slecht 1511 b. 440 r., aanslag 1445 p. 06 k.; totaal 2790 b. 13 r., aanslag 4565 p. 47 k.; mislukt 235 b. 416 r.; totaal bewerkt 3025 b. 459 r.",
+    "Te zamen: goedgeslaagd 4701 b. 85 r., aanslag 11752 p. 91 k.; minder goed 3489 b. 463 r., aanslag 5940 p. 16 k.; slecht 11668 b. 208 r., aanslag 12192 p. 26 k.; totaal 19859 b. 256 r., aanslag 29885 p. 33 k.; mislukt 3093 b. 206 r.; totaal bewerkt 22952 b. 456 r.",
+  ]],
+  ["Het bevatte het hier naast afgedrukte staatje.", [
+    "STAMPPROEF van padi van Alas Bamboe.",
+    "(Per picol padi, in katties: verkregen rijst grof, fijn en totaal; dedek (zemelen); merang (stroo); totaal.)",
+    "1 picol Glewang (mindere kwaliteit): rijst grof 30, fijn 26, totaal 56; dedek 29½; merang 12; totaal 97½.",
+    "1 picol Idjoean (mindere kwaliteit): rijst grof 28, fijn 31½, totaal 59½; dedek 29; merang 09½; totaal 98.",
+    "Gemiddeld: rijst grof 29, fijn 28¾, totaal 57¾; dedek 29¼; merang 10¾; totaal 97¾.",
+    "STAMPPROEF van padi van Sikarang.",
+    "1 picol Ossok: rijst grof 36, fijn 26½, totaal 62½; dedek 28; merang 07½; totaal 98.",
+    "1 picol Ossok (idem): rijst grof 35½, fijn 27, totaal 62½; dedek 27; merang 08; totaal 97½.",
+    "1 picol Idjoean: rijst grof 42½, fijn 18, totaal 60½; dedek 28½; merang 09; totaal 98.",
+    "1 picol Idjoean (idem): rijst grof 34, fijn 27, totaal 61; dedek 29; merang 08; totaal 98.",
+    "1 picol Glewang: rijst grof 41, fijn 19, totaal 60; dedek 28½; merang 09; totaal 97½.",
+    "1 picol Glewang (idem): rijst grof 42, fijn 17, totaal 59; dedek 29; merang 09½; totaal 97½.",
+    "Gemiddeld: rijst grof 38½, fijn 22 5/12, totaal 60 11/12; dedek 28⅓; merang 08½; totaal 97¾.",
+  ]],
+  ["EINDE.", ["§§NOTEN§§"]],
+]
+# kapitoly „AANSLAG…“ a 2× „STAMPPROEF…“ jsou jen popisky tabulek → zpět do souvislého textu románu (originál nemá kapitoly, jen „* * *“)
+sloucit = [2, 3, 4]
+vlozit_nadpis = [["§§NOTEN§§", "Woordverklaringen"]]
+
+["dekker-het-boek-van-siman-den-javaan".nazvy]
+"Het boek van Siman den Javaan" = "Vooraf"  # po smazání titulního listu zbývá autorova poznámka
+"HET BOEK VAN SIMAN DEN JAVAAN." = "Het boek van Siman den Javaan"
+# Pozn.: „Woordverklaringen“ = vysvětlivky vydání 1908, podle autorovy poznámky nepsal autor (anonymní, vyšlo 1908 → volné 70 let
+# od vydání). Pokud se má pravidlo „neznámá osoba → pryč“ uplatnit striktně, místo nahradit_vzor/vlozit_* výše použít:
+#   nahradit_vzor = [["(?<=[A-Za-zÀ-ÿ”!?.,;:)…])(?<!\\d[.,])(?<!O,)\\d{1,3}(?!\\d)", ""], ["\\bop O,54\\b", "op 0,54"]]
+#   konec = "EINDE."   a smazat poslední odstavec autorovy poznámky „De vertaling der Javaansch-Maleische woorden…“
+
+["java-van-slaaf-tot-vorst"]  # vlastní dílo (Melati van Java † 1927), 1887
+vyhodit_kapitoly = "^Afkortingen$"  # tabulka zkratek přepisovatele PG (DBNL-styl colofon)
+# poznámky autorky na konci kapitol: značky přilepené ke slovům („gambir1“, „Kalappa?”3“) → „[1]“; poznámky „1 Betelplant… ↑“ → „[1] Betelplant…“
+nahradit_vzor = [["(?<=[A-Za-zÀ-ÿ”!?.,;:)…])(?<!\\d[.,])(\\d{1,3})(?!\\d)", "[\\1]"], ["^(\\d{1,3}) (?=.*↑$)", "[\\1] "], [" ?↑$", ""]]
+smazat_vzor = ["^EINDE VAN HET EERSTE DEEL\\.$"]  # konec 1. svazku tištěného vydání (za III. gedeelte), v e-knize uprostřed textu
+
+["brouwer-akbar"]  # vlastní dílo (autor † 1873), 1872; INLEIDING je autorova („Den Haag, October 1872. v. L. B.“)
+# názvy kapitol stojí jako 1. odstavec („Een kluizenaar“) → do názvu kapitoly, odstavec pryč
+smazat_vzor = ["^(Een kluizenaar|Iravati|Agra|Akbar|Een nieuwe kennis en een oude|Selim|Stille zamenkomsten|Een verzoeker|De keizerweging|Verrassingen|Tauhid I Ilahi|Aanslagen|Afscheid|De ontdekking|Beterschap|Feizi's vloek|Bij het praalgraf)$"]
+
+["brouwer-akbar".nazvy]
+"EERSTE HOOFDSTUK." = "EERSTE HOOFDSTUK. – Een kluizenaar"
+"TWEEDE HOOFDSTUK." = "TWEEDE HOOFDSTUK. – Iravati"
+"DERDE HOOFDSTUK." = "DERDE HOOFDSTUK. – Agra"
+"VIERDE HOOFDSTUK." = "VIERDE HOOFDSTUK. – Akbar"
+"VIJFDE HOOFDSTUK." = "VIJFDE HOOFDSTUK. – Een nieuwe kennis en een oude"
+"ZESDE HOOFDSTUK." = "ZESDE HOOFDSTUK. – Selim"
+"ZEVENDE HOOFDSTUK." = "ZEVENDE HOOFDSTUK. – Stille zamenkomsten"
+"ACHTSTE HOOFDSTUK." = "ACHTSTE HOOFDSTUK. – Een verzoeker"
+"NEGENDE HOOFDSTUK." = "NEGENDE HOOFDSTUK. – De keizerweging"
+"TIENDE HOOFDSTUK." = "TIENDE HOOFDSTUK. – Verrassingen"
+"ELFDE HOOFDSTUK." = "ELFDE HOOFDSTUK. – Tauhid I Ilahi"
+"TWAALFDE HOOFDSTUK." = "TWAALFDE HOOFDSTUK. – Aanslagen"
+"DERTIENDE HOOFDSTUK." = "DERTIENDE HOOFDSTUK. – Afscheid"
+"VEERTIENDE HOOFDSTUK." = "VEERTIENDE HOOFDSTUK. – De ontdekking"
+"VIJFTIENDE HOOFDSTUK." = "VIJFTIENDE HOOFDSTUK. – Beterschap"
+"ZESTIENDE HOOFDSTUK." = "ZESTIENDE HOOFDSTUK. – Feizi's vloek"
+"ZEVENTIENDE HOOFDSTUK." = "ZEVENTIENDE HOOFDSTUK. – Bij het praalgraf"
+
+# robbers-de-roman-van-bernard-bandt: bez ručních oprav. Automatika už odstranila „Opmerkingen van de bewerker“ (PG);
+# text I–XVIII je úplný, končí „Amsterdam, 1895—’97.“ (zdroj = 5. druk 1915, chybí jen věnování „Aan mijn vriend Mr. L. J. Plemp van Duiveland.“).

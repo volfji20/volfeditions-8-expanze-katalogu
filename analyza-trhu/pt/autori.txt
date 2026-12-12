@@ -1,0 +1,63 @@
+# Autores de língua portuguesa (original português), morte ≤ 1955; complemento do cânone em katalog.py (Agente E, 10. 12. 2026)
+Monteiro Lobato|1882|1948
+Gonçalves Dias|1823|1864
+Casimiro de Abreu|1839|1860
+Augusto dos Anjos|1884|1914
+Artur Azevedo|1855|1908
+Júlia Lopes de Almeida|1862|1934
+Adolfo Caminha|1867|1897
+Martins Pena|1815|1848
+Mário de Sá-Carneiro|1890|1916
+Camilo Pessanha|1867|1926
+António Nobre|1867|1900
+Trindade Coelho|1861|1908
+Abel Botelho|1855|1917
+Gomes Leal|1848|1921
+João de Deus|1830|1896
+Oliveira Martins|1845|1894
+Wenceslau de Moraes|1854|1929
+Manuel Teixeira Gomes|1860|1941
+Mário de Andrade|1893|1945
+Oswald de Andrade|1890|1954
+António de Alcântara Machado|1901|1935
+João do Rio|1881|1921
+João Simões Lopes Neto|1865|1916
+Gil Vicente|1465|1536
+António Vieira|1608|1697
+Manuel Maria Barbosa du Bocage|1765|1805
+Tomás António Gonzaga|1744|1810
+Rui Barbosa|1849|1923
+Joaquim Nabuco|1849|1910
+Júlio Ribeiro|1845|1890
+Alberto Pimentel|1849|1925
+Pinheiro Chagas|1842|1895
+Arnaldo Gama|1828|1869
+Rebelo da Silva|1822|1871
+Bulhão Pato|1828|1912
+
+# doplněno 10. 12. (E): autoři kandidátů vlny 2 mimo analýzu
+Manuel Pinheiro Chagas|1842|1895
+Maria Amália Vaz de Carvalho|1847|1921
+Rodrigo Paganino|1835|1863
+# vlna 3 (agent E, 11. 12. 2026)
+Olavo Bilac|1865|1918
+Carmen Dolores|1852|1910
+Joaquim Norberto de Sousa Silva|1820|1891
+Francisco Badaró|1860|1921
+Pardal Mallet|1864|1894
+Oliveira Lima|1867|1928
+Ana de Castro Osório|1872|1935
+Visconde de Taunay|1843|1899
+Apolinário Porto Alegre|1844|1904
+Franklin Távora|1842|1888
+Bruno Seabra|1837|1876
+Adolfo Coelho|1847|1919
+Luís Araújo Filho|1845|1918
+Teresa Margarida da Silva e Orta|1711|1793
+Godofredo Rangel|1884|1951
+# vlna 3 (agent E, 11. 12. 2026)
+Camilo Castelo Branco|1825|1890
+Zeferino Brandão|1842|1910
+Carolina Michaëlis de Vasconcelos|1851|1925
+Conde de Sabugosa|1854|1923
+Maximiliano de Azevedo|1850|1911

@@ -481,6 +481,100 @@ body.mode-plate .subtitle {{
   margin-top: 28px;
 }}
 
+/* ================= KRESBA: standardní obálka Libri Perennes s perokresbou (10. 12. 2026) ================= */
+body.mode-kresba .canvas {{
+  inset: 116px 140px 118px 140px;
+  justify-content: flex-start;
+}}
+body.mode-kresba .top-band {{
+  width: 100%;
+  height: 190px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}}
+body.mode-kresba .author-rule {{
+  width: 150px;
+  height: 1.5px;
+  background: {accent};
+  opacity: 0.6;
+}}
+body.mode-kresba .author {{
+  font-family: 'EBGaramond', Georgia, serif;
+  font-size: 50px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+  text-transform: uppercase;
+  color: {accent};
+  line-height: 1.2;
+  text-wrap: balance;
+  margin: 22px 0;
+  max-width: 100%;
+}}
+body.mode-kresba .art {{
+  width: 1040px;
+  height: 1040px;
+  flex: none;
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: {ivory};
+  opacity: 0.94;
+}}
+body.mode-kresba .art svg {{
+  width: 100%;
+  height: 100%;
+  display: block;
+}}
+body.mode-kresba .divider {{
+  width: 300px;
+  flex: none;
+  margin-top: 40px;
+}}
+body.mode-kresba .divider svg {{ width: 100%; height: auto; display: block; }}
+body.mode-kresba .title-zone {{
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 10px 8px;
+}}
+body.mode-kresba .title {{
+  font-family: 'PlayfairDisplay', Georgia, serif;
+  font-size: 132px;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.005em;
+  color: {ivory};
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}}
+body.mode-kresba .subtitle {{
+  font-family: 'EBGaramond', Georgia, serif;
+  font-size: 34px;
+  line-height: 1.3;
+  letter-spacing: 0.025em;
+  color: {muted};
+  max-width: 1120px;
+  text-wrap: balance;
+  margin-bottom: 18px;
+}}
+body.mode-kresba .imprint {{
+  font-size: 36px;
+}}
+body.mode-kresba .imprint-wrap {{
+  gap: 14px;
+  padding-bottom: 4px;
+}}
+
 /* ================= BOTTOM IMPRINT ================= */
 .bottom-band {{
   width: 100%;
@@ -538,14 +632,15 @@ body.mode-plate .imprint-wrap {{
   <script>
   document.fonts.ready.then(() => {{
     const isPlate = document.body.classList.contains('mode-plate');
+    const isKresba = document.body.classList.contains('mode-kresba');
     const box = document.getElementById('fit-box');
     const titleEl = document.getElementById('title');
     const authorEl = document.getElementById('author');
 
-    let tSize = isPlate ? 116 : 164;
-    let aSize = isPlate ? 44 : 56;
-    const minT = isPlate ? 42 : 54;
-    const minA = isPlate ? 28 : 34;
+    let tSize = isKresba ? 132 : (isPlate ? 116 : 164);
+    let aSize = isKresba ? 50 : (isPlate ? 44 : 56);
+    const minT = isKresba ? 60 : (isPlate ? 42 : 54);
+    const minA = isKresba ? 30 : (isPlate ? 28 : 34);
 
     const fits = () => (
       box.scrollHeight <= box.clientHeight &&
@@ -741,6 +836,24 @@ def find_illustration(slug: str, ilustrace_dir: Path = ILUSTRACE_DIR) -> Path | 
     return None
 
 
+KRESBY_DIR = ZDE / "kresby-lp"  # schválené perokresby <slug>.png (pdobalka, kontrola v session)
+
+
+def find_kresba(slug: str, kresby_dir: Path = KRESBY_DIR) -> Path | None:
+    p = kresby_dir / f"{slug}.png"
+    return p if p.exists() else None
+
+
+def kresba_svg(path: Path) -> str:
+    """Vektorizace kresby z 3-obalka (cache vedle PNG); SVG kreslí currentColor, barvu dá CSS."""
+    obalka = ZDE.parent / "3-obalka"
+    if str(obalka) not in sys.path:
+        sys.path.insert(0, str(obalka))
+    from pdobalka.art import vectorize_cached
+    svg, _ = vectorize_cached(path)
+    return svg
+
+
 def pick_palette(trh: str, vendor_id: str) -> dict[str, str]:
     """Deterministically select a Nordic cloth palette for (trh, vendor_id)."""
     market_palettes = PALETTES.get(trh, PALETTES["da"])
@@ -759,6 +872,7 @@ def build_html(
     playfair_path: Path,
     garamond_path: Path,
     illustration_path: Path | None = None,
+    art_svg: str | None = None,
 ) -> str:
     """Render cover HTML for either Typographic Nordic Edition or Illustrated Plate Mode."""
     esc_author = html.escape(author)
@@ -766,7 +880,29 @@ def build_html(
     esc_subtitle = html.escape(subtitle)
     esc_imprint = html.escape(imprint)
 
-    if illustration_path is not None:
+    if art_svg:
+        mode_class = "mode-kresba"
+        divider_svg = NORDIC_DIVIDER_SVG.format(accent=palette["accent"])
+        body_markup = (
+            '<header class="top-band">'
+            '<div class="author-rule"></div>'
+            f'<div class="author" id="author">{esc_author}</div>'
+            '<div class="author-rule"></div>'
+            "</header>"
+            f'<div class="art">{art_svg}</div>'
+            f'<div class="divider">{divider_svg}</div>'
+            '<section class="title-zone" id="fit-box">'
+            f'<h1 class="title" id="title">{esc_title}</h1>'
+            "</section>"
+            '<footer class="bottom-band">'
+            + (f'<p class="subtitle">{esc_subtitle}</p>' if esc_subtitle else "")
+            + '<div class="imprint-wrap">'
+            '<div class="imprint-line"></div>'
+            f'<div class="imprint">{esc_imprint}</div>'
+            "</div>"
+            "</footer>"
+        )
+    elif illustration_path is not None:
         mode_class = "mode-plate"
         body_markup = (
             '<header class="top-band" id="fit-box">'
@@ -876,7 +1012,7 @@ def generate_covers(
                 if not slug:
                     continue
                 target = output_dir / f"{slug}.jpg"
-                ilustrace = find_illustration(slug, ilustrace_dir)
+                ilustrace = find_kresba(slug) or find_illustration(slug, ilustrace_dir)
 
                 newer_art = (
                     ilustrace is not None
@@ -903,6 +1039,7 @@ def generate_covers(
                     playfair_path=playfair_path,
                     garamond_path=garamond_path,
                     illustration_path=ilustrace,
+                    art_svg=kresba_svg(ilustrace) if ilustrace is not None and ilustrace.parent == KRESBY_DIR else None,
                 )
                 tmp_html.write_text(html_doc, encoding="utf-8")
                 page.goto(tmp_html.as_uri())

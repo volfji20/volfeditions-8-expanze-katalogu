@@ -1,0 +1,755 @@
+# ES vlna 2: kurátorovaný výběr podle STRATEGIE.md (agent E, 10. 12. 2026)
+# Trh Apple Books España (EUR, dno T2 0,99 EUR). Všichni autoři (i překladatel) zemřeli nejpozději 1945
+# (Španělsko: autoři zemřelí před 7. 12. 1987 → ochrana 80 let po smrti).
+# Konkurence ověřena hledáním podle NÁZVU v obchodě ES (iTunes Search): nejvýš 4 vydání, žádné zdarma,
+# nejlevnější placené ≥ 0,99 EUR. vylouceni.py dilo --trh es: všechna PONECHAT.
+# Slova: PG = počet slov txt mezi značkami START/END (zaokrouhleno dolů); Wikisource = wordcount podstránek.
+
+# ---------- A: kánon / známá díla s mezerou v nabídce ----------
+
+[[dilo]]
+autor = "José Zorrilla"
+nazev = "Recuerdos del tiempo viejo"
+rok = 1880
+zanr = "memoir"
+skupina = "A"
+slova = 195000
+zdroj = "https://es.wikisource.org/wiki/Recuerdos_del_tiempo_viejo"
+# ES: 2 vydání (5,49 a 7,99). Wikisource: všechny 3 svazky (105 podstránek). PG 53294 má jen část, proto Wikisource.
+
+[[dilo]]
+autor = "Santiago Ramón y Cajal"
+narozen = 1852
+zemrel = 1934
+nazev = "Recuerdos de mi vida: Mi infancia y juventud"
+rok = 1901
+zanr = "memoir"
+skupina = "A"
+slova = 82000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/58331/pg58331-images.html"
+# ES: 3 vydání celého díla nebo svazků (3,99–5,49). Tomo 1 = samostatně čitelný díl (dětství a mládí). Obsahuje vyobrazení.
+
+[[dilo]]
+autor = "Santiago Ramón y Cajal"
+narozen = 1852
+zemrel = 1934
+nazev = "Reglas y consejos sobre investigación científica (Los tónicos de la voluntad)"
+rok = 1897
+zanr = "essay"
+skupina = "A"
+slova = 54000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/66373/pg66373-images.html"
+# ES: 3 vydání, od 4,99. PG podle 6. vyd. 1923 (pravopis modernizován přepisovatelem PG).
+
+[[dilo]]
+autor = "María de Zayas y Sotomayor"
+narozen = 1590
+zemrel = 1661
+nazev = "Novelas ejemplares y amorosas"
+rok = 1637
+zanr = "noveller"
+skupina = "A"
+slova = 235000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/64465/pg64465-images.html"
+# ES: 3 vydání (0,99; 2,99; 5,49). PG: obě části (Novelas amorosas y ejemplares + Desengaños amorosos), vyd. Baudry 1847.
+
+[[dilo]]
+autor = "Miguel de Unamuno"
+nazev = "Andanzas y visiones españolas"
+rok = 1922
+zanr = "essay"
+skupina = "A"
+slova = 75000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/78052/pg78052-images.html"
+# ES: 3 vydání (5,49–9,99). Unamuno †1936 → volný ve Španělsku od 2017.
+
+[[dilo]]
+autor = "Ángel Ganivet"
+nazev = "La conquista del reino de Maya por el último conquistador español Pío Cid"
+rok = 1897
+zanr = "roman"
+skupina = "A"
+slova = 90000
+zdroj = "https://es.wikisource.org/wiki/La_conquista_del_reino_de_Maya_por_el_último_conquistador_español_Pío_Cid"
+# ES: 1 vydání (7,99).
+
+# ---------- B: známá díla / autoři s poptávkou ----------
+
+[[dilo]]
+autor = "Manuel Chaves Nogales"
+narozen = 1897
+zemrel = 1944
+nazev = "Narraciones maravillosas y biografías ejemplares de algunos grandes hombres humildes y desconocidos"
+rok = 1924
+zanr = "noveller"
+skupina = "B"
+slova = 50000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/79074/pg79074-images.html"
+# ES: 1 vydání (1,99). Chaves Nogales †1944 → volný ve Španělsku od 1. 1. 2025; v ES dnes velmi čtený autor.
+
+[[dilo]]
+autor = "Vicente Blasco Ibáñez"
+nazev = "El caballero de la Virgen"
+rok = 1929
+zanr = "roman"
+skupina = "B"
+slova = 72000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/79315/pg79315-images.html"
+# ES: 3 vydání (1,99; 5,49; 9,99). Většina Blascových románů má v ES 10–20 vydání.
+
+[[dilo]]
+autor = "Antonio Alcalá Galiano"
+narozen = 1789
+zemrel = 1865
+nazev = "Recuerdos de un anciano"
+rok = 1878
+zanr = "memoir"
+skupina = "B"
+slova = 170000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/77703/pg77703-images.html"
+# ES: 4 vydání, od 1,49.
+
+[[dilo]]
+autor = "José Echegaray"
+narozen = 1832
+zemrel = 1916
+nazev = "O locura o santidad"
+rok = 1877
+zanr = "drama"
+skupina = "B"
+slova = 22000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/76631/pg76631-images.html"
+# ES: 4 vydání, od 1,49. Nobelova cena 1904; drama v próze.
+
+[[dilo]]
+autor = "Carlos Arniches"
+narozen = 1866
+zemrel = 1943
+nazev = "Los caciques"
+rok = 1920
+zanr = "drama"
+skupina = "B"
+slova = 24000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/67638/pg67638-images.html"
+# ES: 4 vydání, od 0,99. Arniches †1943 → volný ve Španělsku od 1. 1. 2024.
+
+[[dilo]]
+autor = "Agustín Moreto"
+narozen = 1618
+zemrel = 1669
+nazev = "El lindo don Diego"
+rok = 1662
+zanr = "drama"
+skupina = "B"
+slova = 19000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/76276/pg76276-images.html"
+# ES: 4 vydání, od 2,99. Veršovaná komedie zlatého věku (výjimka z pravidla o rýmované poezii: kánon divadla).
+
+[[dilo]]
+autor = "Roberto J. Payró"
+narozen = 1867
+zemrel = 1928
+nazev = "Pago Chico"
+rok = 1908
+zanr = "noveller"
+skupina = "B"
+slova = 52000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/62785/pg62785-images.html"
+# ES: 4 vydání, od 0,99.
+
+[[dilo]]
+autor = "Roberto J. Payró"
+narozen = 1867
+zemrel = 1928
+nazev = "El casamiento de Laucha"
+rok = 1906
+zanr = "roman"
+skupina = "B"
+slova = 12000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/62952/pg62952-images.html"
+# ES: 4 vydání, od 0,99. Krátký román (pikareska), argentinský kánon.
+
+[[dilo]]
+autor = "Lucio Vicente López"
+narozen = 1848
+zemrel = 1894
+nazev = "La gran aldea"
+rok = 1884
+zanr = "roman"
+skupina = "B"
+slova = 49000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/31724/pg31724-images.html"
+# ES: 3 vydání, od 2,99.
+
+[[dilo]]
+autor = "Eugenio Cambaceres"
+narozen = 1843
+zemrel = 1888
+nazev = "Sin rumbo"
+rok = 1885
+zanr = "roman"
+skupina = "B"
+slova = 35000
+zdroj = "https://es.wikisource.org/wiki/Sin_rumbo"
+# ES: 2 vydání (2,99 a 4,99). Wikisource: 45 podstránek, odhad slov z velikosti stránek.
+
+[[dilo]]
+autor = "Leopoldo Lugones"
+nazev = "El imperio jesuítico"
+rok = 1904
+zanr = "essay"
+skupina = "B"
+slova = 64000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/64668/pg64668-images.html"
+# ES: 3 vydání, od 1,49. Lugones †1938.
+
+[[dilo]]
+autor = "Leopoldo Lugones"
+nazev = "El ángel de la sombra"
+rok = 1926
+zanr = "roman"
+skupina = "B"
+slova = 45000
+zdroj = "https://es.wikisource.org/wiki/El_Angel_de_la_Sombra"
+# ES: 3 vydání, od 0,99. Wikisource podle vyd. Gleizer 1926 (100 krátkých podstránek).
+
+[[dilo]]
+autor = "Felipe Trigo"
+nazev = "Jarrapellejos"
+rok = 1914
+zanr = "roman"
+skupina = "B"
+slova = 100000
+zdroj = "https://es.wikisource.org/wiki/Jarrapellejos"
+# ES: 3 vydání, od 0,99. POZOR: na Wikisource chybí podstránka „Capítulo XIII“ (I–XII, XIV–XVIII) → po stažení ověřit, zda kapitola v originále existuje; jinak vynechat.
+
+# ---------- C: doplněk ----------
+
+[[dilo]]
+autor = "Juana Manuela Gorriti"
+narozen = 1818
+zemrel = 1892
+nazev = "Oasis en la vida"
+rok = 1888
+zanr = "roman"
+skupina = "C"
+slova = 14000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/62564/pg62564-images.html"
+# ES: 4 vydání, od 1,49.
+
+[[dilo]]
+autor = "José Victorino Lastarria"
+narozen = 1817
+zemrel = 1888
+nazev = "Antaño i ogaño: novelas i cuentos de la vida hispano-americana"
+rok = 1885
+zanr = "noveller"
+skupina = "C"
+slova = 90000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/45945/pg45945-images.html"
+# ES: 2 vydání (2,49 a 5,49). Původní chilský pravopis („i“ místo „y“) zachovat.
+
+[[dilo]]
+autor = "Ramón Ortega y Frías"
+narozen = 1825
+zemrel = 1883
+nazev = "La gente cursi: novela de costumbres ridículas"
+rok = 1872
+zanr = "roman"
+skupina = "C"
+slova = 45000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/47768/pg47768-images.html"
+# ES: 3 vydání, od 0,99.
+
+[[dilo]]
+autor = "Angélica Palma"
+narozen = 1878
+zemrel = 1935
+nazev = "Crónicas de Marianela"
+rok = 1917
+zanr = "noveller"
+skupina = "C"
+slova = 50000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/34565/pg34565-images.html"
+# ES: 2 vydání (2,99 a 5,49). Autorka †1935.
+
+[[dilo]]
+autor = "Carlos Reyles"
+narozen = 1868
+zemrel = 1938
+nazev = "La muerte del cisne"
+rok = 1910
+zanr = "essay"
+skupina = "C"
+slova = 44000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/54522/pg54522-images.html"
+# ES: 3 vydání, od 2,99. Autor †1938.
+
+[[dilo]]
+autor = "José María Salaverría"
+narozen = 1873
+zemrel = 1940
+nazev = "Alma vasca"
+rok = 1920
+zanr = "essay"
+skupina = "C"
+slova = 25000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/61874/pg61874-images.html"
+# ES: 4 vydání, od 1,49. Autor †1940.
+
+[[dilo]]
+autor = "Javier de Viana"
+nazev = "Ranchos: costumbres del campo"
+rok = 1920
+zanr = "noveller"
+skupina = "C"
+slova = 30000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/53798/pg53798-images.html"
+# ES: 1 vydání (5,49). Autor †1926.
+
+[[dilo]]
+autor = "Luis G. Urbina"
+narozen = 1864
+zemrel = 1934
+nazev = "Estampas de viaje: España en los días de la guerra"
+rok = 1920
+zanr = "memoir"
+skupina = "C"
+slova = 38000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/63587/pg63587-images.html"
+# ES: 2 vydání (4,99 a 5,49). Autor †1934.
+
+[[dilo]]
+autor = "Ramón A. Laval"
+narozen = 1862
+zemrel = 1929
+nazev = "Cuentos populares en Chile"
+rok = 1923
+zanr = "eventyr"
+skupina = "C"
+slova = 90000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/63424/pg63424-images.html"
+# ES: 2 vydání (4,99 a 5,49). Sběratel †1929; folklorní sbírka s jeho úvodem a poznámkami.
+
+[[dilo]]
+autor = "Manuel A. Alonso"
+narozen = 1822
+zemrel = 1889
+nazev = "El Gíbaro: cuadro de costumbres de la isla de Puerto-Rico"
+rok = 1849
+zanr = "noveller"
+skupina = "C"
+slova = 36000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/71131/pg71131-images.html"
+# ES: 2 vydání (2,49 a 5,49). Klasika portorické literatury; obrazy v próze proložené lidovými verši.
+
+[[dilo]]
+autor = "Rufino Blanco-Fombona"
+narozen = 1874
+zemrel = 1944
+nazev = "Cuentos de poeta"
+rok = 1900
+zanr = "noveller"
+skupina = "C"
+slova = 23000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/60376/pg60376-images.html"
+# ES: 2 vydání (3,99 a 5,49). Autor †1944 → volný ve Španělsku od 1. 1. 2025.
+
+[[dilo]]
+autor = "Grazia Deledda"
+narozen = 1871
+zemrel = 1936
+nazev = "Cenizas"
+rok = 1904
+zanr = "roman"
+skupina = "C"
+slova = 83000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/73965/pg73965-images.html"
+prekladatel = "Miguel Domenge Mir (†1936)"
+# ES: 2 vydání (5,49 a 5,99). Nobelova cena 1926; autorka †1936. Překlad Barcelona 1906; na konci PG nakladatelská reklama („Nostalgia…“) vyhodit.
+
+[[dilo]]
+autor = "Luis Mariano de Larra"
+narozen = 1830
+zemrel = 1901
+nazev = "¡Si yo fuera rico!"
+rok = 1892
+zanr = "roman"
+skupina = "C"
+slova = 70000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/59244/pg59244-images.html"
+# ES: 3 vydání, od 0,99. Autor †1901 (syn M. J. de Larry).
+
+[[dilo]]
+autor = "Guillermo Díaz-Caneja"
+narozen = 1876
+zemrel = 1933
+nazev = "Escuela de humorismo: novelas, cuentos"
+rok = 1913
+zanr = "noveller"
+skupina = "C"
+slova = 43000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/44309/pg44309-images.html"
+# ES: 3 vydání, od 2,99. Autor †1933 (ověřit datum úmrtí před sazbou).
+
+# ---------- Vlna 3 (agent E, 11. 12. 2026) ----------
+# Stejná pravidla jako vlna 2: autor, překladatel i pisatel předmluvy †≤ 1945; konkurence podle NÁZVU (iTunes Search ES,
+# název i název + příjmení): nejvýš 4 vydání, žádné zdarma, nejlevnější placené ≥ 0,99 EUR; vylouceni.py dilo: PONECHAT.
+# Slova: PG = slova mezi značkami START/END; Wikisource = odhad z délky podstránek.
+
+[[dilo]]
+autor = "Rubén Darío"
+narozen = 1867
+zemrel = 1916
+nazev = "Parisiana"
+rok = 1907
+zanr = "essay"
+skupina = "B"
+slova = 51000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/53930/pg53930-images.html"
+# ES: 3 vydání (1,49; 1,99; 5,49). Kroniky z Paříže, Darío sám vydal 1907; PG = sv. V Obras completas (Mundo Latino), bez předmluvy.
+# Ilustrace Enrique Ochoa (†1978) NEJSOU volné → při sazbě vyhodit všechny obrázky. Darío v katalogu es zatím chybí.
+
+[[dilo]]
+autor = "Paul Groussac"
+narozen = 1848
+zemrel = 1929
+nazev = "Del Plata al Niágara"
+rok = 1897
+zanr = "memoir"
+skupina = "B"
+slova = 139000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/49376/pg49376-images.html"
+# ES: 1 vydání (5,49). Cestopis po Americe (Argentina → USA), klasika argentinské prózy; autor psal španělsky.
+
+[[dilo]]
+autor = "Martín García Mérou"
+narozen = 1862
+zemrel = 1905
+nazev = "Estudios americanos"
+rok = 1900
+zanr = "essay"
+skupina = "C"
+slova = 65000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/70064/pg70064-images.html"
+# ES: 1 vydání (5,49). Argentinský kritik; úvodní medailon Eugenio Díaz Romero (†1927).
+
+[[dilo]]
+autor = "Nilo María Fabra"
+narozen = 1843
+zemrel = 1903
+nazev = "Cuentos ilustrados"
+rok = 1895
+zanr = "noveller"
+skupina = "C"
+slova = 42000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/69873/pg69873-images.html"
+# ES: 1 vydání (5,49). Průkopník španělské sci-fi (povídky o budoucnosti, mj. „Del cielo a España“). Kresby více autorů,
+# Luis Masriera †1958 → obrázky při sazbě vyhodit.
+
+[[dilo]]
+autor = "José María Salaverría"
+narozen = 1873
+zemrel = 1940
+nazev = "El poema de la Pampa: «Martín Fierro» y el criollismo español"
+rok = 1918
+zanr = "essay"
+skupina = "C"
+slova = 36000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/63525/pg63525-images.html"
+# ES: 3 vydání (1,49–1,99). Esej o Martínu Fierrovi; v katalogu už Salaverría „Alma vasca“.
+
+[[dilo]]
+autor = "Manuel Chaves Rey"
+narozen = 1870
+zemrel = 1914
+nazev = "Páginas sevillanas"
+rok = 1894
+zanr = "essay"
+skupina = "C"
+slova = 65000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/40066/pg40066-images.html"
+# ES: 3 vydání (1,49; 1,99; 5,49). Sevillské dějiny, osobnosti, památky; carta-prólogo José Gestoso y Pérez (†1917).
+
+[[dilo]]
+autor = "Manuel Fernández y González"
+narozen = 1821
+zemrel = 1888
+nazev = "La Alhambra: leyendas árabes"
+rok = 1856
+zanr = "noveller"
+skupina = "C"
+slova = 190000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/49660/pg49660-images.html"
+# ES: 2 vydání (1,49; 1,99). Granadské legendy (Aben-Habuz, Casa del Gallo de viento…).
+
+[[dilo]]
+autor = "Ramón A. Laval"
+narozen = 1862
+zemrel = 1929
+nazev = "Cuentos chilenos de nunca acabar"
+rok = 1910
+zanr = "eventyr"
+skupina = "C"
+slova = 11000
+zdroj = "https://gutenberg.pglaf.org/cache/epub/69164/pg69164-images.html"
+# ES: 3 vydání (1,49–2,99). Lidové „nekonečné“ pohádky sebrané Lavalem (folklorní studie s texty); krátké → nejnižší cena.
+# Jiné dílo než „Cuentos populares en Chile“ (vlna 2).
+
+[[dilo]]
+autor = "Vicente Fidel López"
+narozen = 1815
+zemrel = 1903
+nazev = "La novia del hereje o la Inquisición de Lima"
+rok = 1854
+zanr = "roman"
+skupina = "B"
+slova = 144000
+zdroj = "https://es.wikisource.org/wiki/La_novia_del_hereje"
+# ES: 1 vydání (2,99). Zakladatelský argentinský historický román; Wikisource: prefacio, carta-prólogo (sám López,
+# Montevideo 1854) a 40 kapitol, všech 42 podstránek existuje (~144 000 slov).
+
+[[dilo]]
+autor = "Alejandro Magariños Cervantes"
+narozen = 1825
+zemrel = 1893
+nazev = "Caramurú"
+rok = 1848
+zanr = "roman"
+skupina = "C"
+slova = 48000
+zdroj = "https://es.wikisource.org/wiki/Caramurú"
+# ES: 3 vydání (2,99–3,49). Uruguayský romantický román; Wikisource: Advertencia + 19 kapitol, vše existuje (~48 700 slov).
+
+[[dilo]]
+autor = "Soledad Acosta de Samper"
+narozen = 1833
+zemrel = 1913
+nazev = "Teresa la limeña"
+rok = 1868
+zanr = "roman"
+skupina = "C"
+slova = 43000
+zdroj = "https://es.wikisource.org/wiki/Teresa_la_limeña"
+# ES: 1 samostatné vydání (2,99); celá sbírka „Novelas y cuadros de la vida sur-americana“ (1869), kde je novela obsažena,
+# má 3 vydání (0,99–2,99). Wikisource: 20 kapitol + epilog, vše existuje (~43 500 slov). Kolumbijská autorka, v katalogu chybí.
+
+[[dilo]]
+autor = "Godofredo Daireaux"
+narozen = 1849
+zemrel = 1916
+nazev = "Los dioses de la Pampa"
+rok = 1902
+zanr = "noveller"
+skupina = "C"
+slova = 17000
+zdroj = "https://es.wikisource.org/wiki/Los_dioses_de_la_Pampa"
+# ES: 1 vydání (2,99). Argentinské prózy o pampě (Prólogo, La Diosa Pampa, Hermosura cimarrona, Quejidos musicales,
+# Familia de locos, Pastos y flores, Mojones, El Genio de los cañadones, La Querencia, La Sequía… celkem 35 textů);
+# Wikisource: 36 podstránek, vše existuje (~17 800 slov). Autor rodem Francouz, psal španělsky.
+
+[[dilo]]
+autor = "Manuel Prado"
+narozen = 1863
+zemrel = 1932
+nazev = "La guerra al malón"
+rok = 1907
+zanr = "memoir"
+skupina = "C"
+slova = 31000
+zdroj = "https://es.wikisource.org/wiki/La_guerra_al_malón"
+# ES: 0 vydání (hledáno podle názvu i „Manuel Prado“). Vzpomínky argentinského důstojníka na tažení proti indiánům (1870s);
+# Wikisource: „Al que leyere“ (autor) + 25 kapitol, vše existuje (~31 800 slov).
+
+[[dilo]]
+autor = "José Asunción Silva"
+narozen = 1865
+zemrel = 1896
+nazev = "De sobremesa"
+rok = 1925
+zanr = "roman"
+skupina = "B"
+slova = 66000
+zdroj = "https://es.wikisource.org/wiki/De_sobremesa"
+# ES: 1 vydání (2,99). Hlavní román kolumbijského modernismu (psán 1887–1896, vyšel posmrtně 1925, bez cizí předmluvy).
+# Wikisource: celý text na jedné stránce (~66 000 slov), závěr se vrací k úvodní scéně u lampy → úplné.
+
+[[dilo]]
+autor = "Miguel Riofrío"
+narozen = 1822
+zemrel = 1879
+nazev = "La emancipada"
+rok = 1863
+zanr = "roman"
+skupina = "C"
+slova = 12000
+zdroj = "https://es.wikisource.org/wiki/La_emancipada"
+# ES: 2 vydání (4,99; 9,99). První ekvádorský román; Wikisource: 7 kapitol + autorův závěrečný „Apéndice“, vše existuje
+# (~12 400 slov) → krátké, nejnižší cena.
+
+[[dilo]]
+autor = "José María Vargas Vila"
+narozen = 1860
+zemrel = 1933
+nazev = "Las rosas de la tarde"
+rok = 1900
+zanr = "roman"
+skupina = "B"
+slova = 50000
+zdroj = "https://es.wikisource.org/wiki/Las_rosas_de_la_tarde"
+# ES: 2 vydání (2,99; 8,99); další nalezené tituly jsou výbory jiných děl. Kolumbijský autor, v katalogu chybí.
+# Wikisource: autorův prefacio + 23 kapitol, vše existuje (~50 700 slov).
+
+[[dilo]]
+autor = "José María Vargas Vila"
+narozen = 1860
+zemrel = 1933
+nazev = "Los césares de la decadencia"
+rok = 1907
+zanr = "essay"
+skupina = "C"
+slova = 34000
+zdroj = "https://es.wikisource.org/wiki/Los_césares_de_la_decadencia"
+# ES: 1 vydání (8,99). Pamflet-portréty diktátorů Kolumbie a Venezuely (Núñez, Caro, Reyes, Guzmán Blanco, Cipriano Castro…);
+# autorův „Prefacio para la edición definitiva“. Wikisource: 16 podstránek, vše existuje (~34 000 slov).
+
+[[dilo]]
+autor = "Felipe Trigo"
+narozen = 1864
+zemrel = 1916
+nazev = "Del frío al fuego (Ellas a bordo)"
+rok = 1906
+zanr = "roman"
+skupina = "C"
+slova = 71000
+zdroj = "https://es.wikisource.org/wiki/Del_frío_al_fuego"
+# ES: 1 vydání (2,99). Wikisource: autorovo věnování („Prólogo“, podepsán Trigo) + 26 kapitol, vše existuje (~71 400 slov).
+# V katalogu Trigo jen „Jarrapellejos“ (odloženo).
+
+[[dilo]]
+autor = "Felipe Trigo"
+narozen = 1864
+zemrel = 1916
+nazev = "En la carrera"
+rok = 1909
+zanr = "roman"
+skupina = "C"
+slova = 105000
+zdroj = "https://es.wikisource.org/wiki/En_la_carrera"
+# ES: 1 vydání (2,99). Román o studentských letech v Madridu (3 části, 21 kapitol); Wikisource: vše existuje (~105 500 slov).
+
+[[dilo]]
+autor = "Felipe Trigo"
+narozen = 1864
+zemrel = 1916
+nazev = "Los abismos"
+rok = 1913
+zanr = "roman"
+skupina = "C"
+slova = 65000
+zdroj = "https://es.wikisource.org/wiki/Los_abismos"
+# ES: 1 vydání (2,99). Wikisource: 3 části, 23 kapitol, vše existuje (~65 300 slov).
+
+[[dilo]]
+autor = "José Pastor de la Roca"
+narozen = 1824
+zemrel = 1875
+nazev = "La corona de fuego o los subterráneos de las torres de Altamira"
+rok = 1863
+zanr = "roman"
+skupina = "C"
+slova = 145000
+zdroj = "https://es.wikisource.org/wiki/La_corona_de_fuego_o_los_subterráneos_de_las_torres_de_Altamira"
+# ES: 0 vydání. Romantický historický román z Galicie (Altamira, Santiago); data autora podle Autor: stránky Wikisource
+# (1824–1875; i kdyby nepřesná, dílo z 1863 je jistě volné). Wikisource: 62 podstránek, vše existuje (~145 000 slov).
+
+[[dilo]]
+autor = "Joaquín Dicenta"
+narozen = 1862
+zemrel = 1917
+nazev = "Galerna"
+rok = 1908
+zanr = "roman"
+skupina = "C"
+slova = 11000
+zdroj = "https://es.wikisource.org/wiki/Galerna"
+# ES: 2 vydání (0,99 „Anotada“; 2,99). Krátký román; Wikisource: 10 kapitol, vše existuje (~11 000 slov) → nejnižší cena.
+# Dicentův „Juan José“ zamítnut ve vlně 2 (mnoho vydání).
+
+[[dilo]]
+autor = "Joaquín Dicenta"
+narozen = 1862
+zemrel = 1917
+nazev = "Página rota"
+rok = 1915
+zanr = "roman"
+skupina = "C"
+slova = 11000
+zdroj = "https://es.wikisource.org/wiki/Página_rota"
+# ES: 2 vydání (0,99 „Anotado“; 2,99). Krátký román; Wikisource: 12 kapitol, vše existuje (~11 200 slov) → nejnižší cena.
+
+[[dilo]]
+autor = "Silverio Lanza"
+narozen = 1856
+zemrel = 1912
+nazev = "Los gusanos"
+rok = 1909
+zanr = "roman"
+skupina = "C"
+slova = 11000
+zdroj = "https://es.wikisource.org/wiki/Los_gusanos"
+# ES: 2 vydání (0,99 „Anotado“; 2,99). Satirický román (vlastním jménem Juan Bautista Amorós), 4 části;
+# Wikisource: vše existuje (~11 800 slov) → nejnižší cena.
+
+[[dilo]]
+autor = "José de Espronceda"
+narozen = 1808
+zemrel = 1842
+nazev = "Sancho Saldaña o el castellano de Cuéllar"
+rok = 1834
+zanr = "roman"
+skupina = "B"
+slova = 183000
+zdroj = "https://es.wikisource.org/wiki/Sancho_Saldaña"
+# ES: 3 vydání (2,49; 2,99; 19,99). Jediný román Espronceda, kánon španělského romantismu; Wikisource: 49 kapitol,
+# vše existuje (~183 700 slov). Espronceda v katalogu chybí.
+
+[[dilo]]
+autor = "Juan Montalvo"
+narozen = 1832
+zemrel = 1889
+nazev = "Capítulos que se le olvidaron a Cervantes"
+rok = 1895
+zanr = "roman"
+skupina = "B"
+slova = 143000
+zdroj = "wsmulti:es:El buscapié|Capítulos que se le olvidaron a Cervantes"
+# ES: 2 vydání (2,99; 2,99). Ekvádorský klasik, „Ensayo de imitación de un libro inimitable“ (posmrtně 1895).
+# Wikisource: román 60 kapitol, vše existuje (~106 300 slov) + autorova předmluva „El buscapié“ (~37 000 slov) na
+# samostatné stránce → proto wsmulti (předmluva, pak román). Montalvo v katalogu chybí.
+
+[[dilo]]
+autor = "José Antonio Wilde"
+narozen = 1813
+zemrel = 1887
+nazev = "Buenos Aires desde setenta años atrás"
+rok = 1881
+zanr = "memoir"
+skupina = "B"
+slova = 68000
+zdroj = "https://es.wikisource.org/wiki/Buenos_Aires_desde_setenta_años_atrás"
+# ES: 2 vydání (2,99; 5,49). Klasická kronika každodenního života Buenos Aires 1810–1880; Wikisource podle vyd. 1908:
+# autorův úvod („Una palabra de introducción“, píše o „nuestros Recuerdos“) + 47 kapitol, vše existuje (~68 500 slov).
+
+[[dilo]]
+autor = "José Carlos Mariátegui"
+narozen = 1894
+zemrel = 1930
+nazev = "7 ensayos de interpretación de la realidad peruana"
+rok = 1928
+zanr = "essay"
+skupina = "A"
+slova = 100000
+zdroj = "https://es.wikisource.org/wiki/7_ensayos_de_interpretación_de_la_realidad_peruana"
+# ES: 3 vydání (3,49; 3,49; 3,99) + souborná „Obras“/antologie. Kánon latinskoamerického eseje, školní četba v Peru;
+# Wikisource podle 1. vyd. (Minerva, Lima 1928): Advertencia + 7 esejů, vše existuje (~102 000 slov). Autor †1930 → volný.

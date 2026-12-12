@@ -1,0 +1,268 @@
+# Návrhy oprav zdrojů pt, dávka pt-v3-5 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/pt/opravy.toml (čte opravy_zdroju.py).
+# Ověřeno simulací (pryc_cisla_stran, pryc_paticky, cisti_knihu, zdvojené názvy, poznamky_pg, presun_poznamky; postup jako main())
+# nad data/cache/zdroje-surove/<slug>.json, nic neuloženo do zdroje/. nahradit_vzor se nepoužívá (slučuje bílé znaky).
+# Pozor: náhrady „↑ …“ → „[N] …“ počítají se současným stažením (pt.wikisource, značky <sup> zahozené); po novém stažení
+# (stahni.py už převádí reference na [N]) by „nahradit“ skončilo chybou „nenalezeno“ – pak tyto řádky smazat.
+# lobato-o-escandalo-do-petroleo: bez sekce – NEPSÁNO. „Depoimento de Hilario Freire“ (kap. 13–55, ~30 600 z ~57 000 slov)
+#   je text advokáta Hilária Freira (1883–1962, Wikidata Q131470819); Wikisource ho vede jen jako „documento oficial“.
+#   Nesplňuje limit († ≤ 1955) → podstatná část knihy není volná. Navíc „Appendice – A Geofisica no Brasil“ podepsán „(a) PIEPMEYER & CIA.“ (firma, autor neznámý).
+
+["lobato-mundo-da-lua"]
+# 146 kapitol je správně: kniha = 145 číslovaných krátkých záznamů z „deníku Helia Bruma“ (Wikisource podstránky /1–/145)
+# + „Italia“ (s. 84–85 vydání 1923, v obsahu chybí). Není to rozpad textu: každý záznam začíná vlastním nadpisem a slovem ve verzálkách.
+# Názvy kapitol: čísla podstránek („1 – 1“) → vlastní nadpis záznamu; nadpis jako 1. odstavec pak smaže nadpis_z_prvniho_pryc.
+nadpis_z_prvniho_pryc = true
+# „Italia“ stažena na konec knihy; podle stránkování patří mezi „Indecisão“ (s. 83) a „A miseria“ (s. 85).
+# Vloží se za poslední odstavec „Indecisão“ (opraveny 2 tiskové/OCR chyby: „vivacissimas. bizarras“, „que que soffreu“),
+# původní kapitola pryč, odstavec „Italia“ → nadpis nové kapitoly.
+vlozit_odstavce = [["Sou um dia de chovisqueiro miudo, dubio, frouxo...", ["Italia", "FORTINI, typo do artista nato que o solo da Italia produz com a espontaneidade do nosso em grelar carurús. Pintor e musico. Fez prodigios ao bandolim — coisas napolitanas, vivacissimas, bizarras e depois uma fieira de marchas heroicas. Ao ouvil-o me veio uma idéa. O amor do italiano pelas marchas, sua irradiação ao executal-as, não será derivativo do herdado e hoje inexercitado pendor romano pela guerra? Marciaes na musica, já que o não podem ser na vida?", "Fortini é nosso hospede, e passo as noites a ouvir-lhes as historias. Foi intimo de Puccini, em menino, e com elle fugiu da escola, varias vezes, em Lucca, para banhos no rio. Contou o caso do maestro com um tal Geminiani, a quem começou ensinando canto e acabou raptando a mulher. Cantorias, cantatas...", "E referiu a coincidencia do desastre automobilistico que soffreu Puccini, trambolhão formidavel, justamente na hora em que Geminiani morria."]]]
+vyhodit = ["Italia"]
+nadpis_odstavce = ["Italia"]
+nahradit = [
+  ["Paizagem. CHEGUEI á janella", "CHEGUEI á janella"],  # nadpis záznamu 18 slepený s textem (název kapitoly přes nazvy)
+  ["O velho e a “estrela”", "O velho e a “estrella”"],  # nadpis záznamu 29: v textu i obsahu „estrella“
+  ["Justica e logica.", "Justiça e logica."],  # nadpis záznamu 61 (obsah: „Justiça e logica“)
+  ["seja boje. Adeus!", "seja hoje. Adeus!"],  # OCR h→b
+  ["Anda tonto com q “pername”", "Anda tonto com o “pername”"],
+  ["Conversava-mos á janella", "Conversavamos á janella"],
+  ["— Sobe sempre..", "— Sobe sempre..."],
+  ["— 89 ..", "— 89..."],
+  ["Abro- o e leio", "Abro-o e leio"],
+  ["perece-me homem vivido", "parece-me homem vivido"],
+  ["mettido em Sant'Anna..", "mettido em Sant'Anna..."],
+  ["caso da gravata emmudeceume...", "caso da gravata emmudeceu-me..."],
+  ["idiosyncrasia christă", "idiosyncrasia christã"],  # ă (rumunské) místo ã
+  ["traço de famidia", "traço de familia"],
+  ["o necrologista darlhe-á", "o necrologista dar-lhe-á"],
+  # tečka místo čárky (OCR)
+  ["Dores d'alma. tedio. aborrecimento:", "Dores d'alma, tedio, aborrecimento:"],
+  ["com a alma leve. é que", "com a alma leve, é que"],
+  ["a cantilena monotona. nos labios", "a cantilena monotona nos labios"],
+]
+
+["lobato-mundo-da-lua".nazvy]
+"1 – 1" = "Justificação"
+"2 – 2" = "Creanças"
+"3 – 3" = "Originalidade"
+"4 – 4" = "Moeda"
+"5 – 5" = "Balzac"
+"6 – 6" = "Molière na roça"
+"7 – 7" = "Recordando..."
+"8 – 8" = "O beijo das moças"
+"9 – 9" = "Um contador"
+"10 – 10" = "As creanças"
+"11 – 11" = "Os \"inimigos\""
+"12 – 12" = "Camões"
+"13 – 13" = "Cidades mortas"
+"14 – 14" = "Da ironia"
+"15 – 15" = "Documento humano"
+"16 – 16" = "Leituras"
+"17 – 17" = "Ao luar"
+"18 – 18" = "Paizagem"
+"19 – 19" = "Brancuras"
+"20 – 20" = "O povo"
+"21 – 21" = "Visão lateral"
+"22 – 22" = "Idade media"
+"23 – 23" = "Linhas tortas"
+"24 – 24" = "Solidão"
+"25 – 25" = "Novidade"
+"26 – 26" = "Sensação"
+"27 – 27" = "Do direito"
+"28 – 28" = "As locuções populares"
+"29 – 29" = "O velho e a “estrella”"
+"30 – 30" = "Doloroso"
+"31 – 31" = "Sempre doloroso"
+"32 – 32" = "O juiz classico"
+"33 – 33" = "Livros"
+"34 – 34" = "Ambientes"
+"35 – 35" = "Cabecinha de boneca"
+"36 – 36" = "O manual de civilidade"
+"37 – 37" = "Nautica infantil"
+"38 – 38" = "“Avis-rara”"
+"39 – 39" = "Crime e Sonho"
+"40 – 40" = "Quadros da vida"
+"41 – 41" = "Loterias"
+"42 – 42" = "Varão de Plutarcho"
+"43 – 43" = "O grande theatro"
+"44 – 44" = "Visão de Nietzsche"
+"45 – 45" = "A velhinha"
+"46 – 46" = "Incesto"
+"47 – 47" = "Em 2527"
+"48 – 48" = "Engraçados"
+"49 – 49" = "Velocidade"
+"50 – 50" = "A tolice"
+"51 – 51" = "De Nietzsche"
+"52 – 52" = "Onomatopéa leonina"
+"53 – 53" = "Vestido novo"
+"54 – 54" = "Crear"
+"55 – 55" = "Ellas"
+"56 – 56" = "O amor e o silencio"
+"57 – 57" = "Citar"
+"58 – 58" = "Physiologia barata"
+"59 – 59" = "Comedias tragicas"
+"60 – 60" = "A crueldade da natureza"
+"61 – 61" = "Justiça e logica"
+"62 – 62" = "Ouro-força"
+"63 – 63" = "Philosophias..."
+"64 – 64" = "Zola"
+"65 – 65" = "Seja claro"
+"66 – 66" = "Optimismo"
+"67 – 67" = "Morrer"
+"68 – 68" = "As garças"
+"69 – 69" = "Cucas"
+"70 – 70" = "A Convicção"
+"71 – 71" = "Antanho"
+"72 – 72" = "A gravata"
+"73 – 73" = "Incomprehensão"
+"74 – 74" = "Falar... Ouvir..."
+"75 – 75" = "\"Sancta simplicitas\""
+"76 – 76" = "Mulheres"
+"77 – 77" = "Raposa velha"
+"78 – 78" = "A crosta"
+"79 – 79" = "Ares propicios"
+"80 – 80" = "Flor que emmurchece"
+"81 – 81" = "Traduzir"
+"82 – 82" = "Momo"
+"83 – 83" = "A formosura"
+"84 – 84" = "Vidinha estreita"
+"85 – 85" = "\"Tedium Vitæ\""
+"86 – 86" = "Indecisão"
+"87 – 87" = "A miseria"
+"88 – 88" = "O romance"
+"89 – 89" = "Borboletas"
+"90 – 90" = "A idade feliz"
+"91 – 91" = "As moscas da vidraça"
+"92 – 92" = "Mentir"
+"93 – 93" = "No hospital"
+"94 – 94" = "Fraqueza"
+"95 – 95" = "O alvorecer"
+"96 – 96" = "Despotismo"
+"97 – 97" = "Os gurys"
+"98 – 98" = "Homem, Mulher"
+"99 – 99" = "Cacoetes"
+"100 – 100" = "Os sóes"
+"101 – 101" = "Curiosidade"
+"102 – 102" = "O pittoresco"
+"103 – 103" = "A pequena rata"
+"104 – 104" = "O nababo"
+"105 – 105" = "Vaselina"
+"106 – 106" = "Turismo"
+"107 – 107" = "Um \"prestante\" cidadão"
+"108 – 108" = "Sol e Pombos"
+"109 – 109" = "A arte de viver"
+"110 – 110" = "O forte e o fraco"
+"111 – 111" = "Oradores"
+"112 – 112" = "Idéas de velho"
+"113 – 113" = "Eça"
+"114 – 114" = "\"Dom Paez\""
+"115 – 115" = "Lugubre"
+"116 – 116" = "Dois polos"
+"117 – 117" = "Arte"
+"118 – 118" = "Fé e scepticismo"
+"119 – 119" = "Cortar"
+"120 – 120" = "Fraqueza congenita"
+"121 – 121" = "Thema para um pintor"
+"122 – 122" = "As circumstancias"
+"123 – 123" = "Sarah"
+"124 – 124" = "Guardar a compostura"
+"125 – 125" = "A' beira do x"
+"126 – 126" = "Acaso?"
+"127 – 127" = "Descoberta da polvora"
+"128 – 128" = "Associações"
+"129 – 129" = "A musica"
+"130 – 130" = "Telepathia"
+"131 – 131" = "A unidade"
+"132 – 132" = "As petas"
+"133 – 133" = "Idéasitas"
+"134 – 134" = "Graphologia"
+"135 – 135" = "Feminilidades"
+"136 – 136" = "A vida"
+"137 – 137" = "Os fortes"
+"138 – 138" = "A velhinha"
+"139 – 139" = "Jupiter tonante"
+"140 – 140" = "As mulheres"
+"141 – 141" = "Palestras femininas"
+"142 – 142" = "Malsão"
+"143 – 143" = "Dumas, pae"
+"144 – 144" = "A Avareza"
+"145 – 145" = "\"Errare\"..."
+
+["lobato-mister-slang-e-o-brasil"]
+# „Capítulo 1“ = jen titulní list („Mr. Slang e o Brasil / COLLOQUIOS COM O INGLEZ DA TIJUCA“), 11 slov
+vyhodit_kapitoly = "^Capítulo 1$"
+smazat_odstavce = ["ADVERTENCIA"]  # zdvojený nadpis jako 1. odstavec
+nahradit = [
+  # poznámka autora k „O Jornal“: značka zahozena stažením (pozice podle pt.wikisource, Capítulo 1)
+  ["mental como este. “Wisdom” é riqueza.", "mental como este[1]. “Wisdom” é riqueza."],
+  ["↑ “O Jornal”, onde em Janeiro", "[1] “O Jornal”, onde em Janeiro"],
+  # OCR a interpunkce
+  ["nas ihas Salomão", "nas ilhas Salomão"],
+  ["movimento de rotação a terra.", "movimento de rotação da terra."],
+  ["°|°", "%"],  # OCR znaku procent (5 odstavců, 7 výskytů)
+  ["irritam 0 commum", "irritam o commum"],
+  ["nova partida e. antes de sair", "nova partida e, antes de sair"],
+  ["Little Arthur' History", "Little Arthur's History"],
+  ["o meu calculo .O heróe", "o meu calculo. O heróe"],
+  ["acompanhar um \"ita' que entrava", "acompanhar um \"ita\" que entrava"],
+  ["tudo é possivel ,Mr. Slang", "tudo é possivel, Mr. Slang"],
+  ["Diz bem. Mr. Slang. No Brasil", "Diz bem, Mr. Slang. No Brasil"],
+  ["José Bonifaeio", "José Bonifacio"],
+  ["piloto Insigne e fervoroso propulsor la aviação", "piloto insigne e fervoroso propulsor da aviação"],
+  ["sem ergner os olhos", "sem erguer os olhos"],
+  ["torneira como aquel-la", "torneira como aquella"],  # zbytek dělení slova
+  ["deslindal-o tão luminosamnte", "deslindal-o tão luminosamente"],
+  ["vae esclarecer-nos .", "vae esclarecer-nos."],
+  ["os thronos e as curues supremas", "os thronos e as curules supremas"],  # cadeiras curules
+  # tečka místo čárky (OCR)
+  ["sem saber como. nem porque", "sem saber como, nem porque"],
+  ["periodo cyclonico. visto que", "periodo cyclonico, visto que"],
+  ["explicou Mr. Slang. vale apenas", "explicou Mr. Slang, vale apenas"],
+  ["que nos permittiu. a nós inglezes", "que nos permittiu, a nós inglezes"],
+  ["para o maior. apenas. Inchaço", "para o maior, apenas. Inchaço"],
+  ["ha duas industrias. uma de serviço", "ha duas industrias, uma de serviço"],
+  ["que o debilita. que o mata", "que o debilita, que o mata"],
+  ["na Russia. em todos os paizes", "na Russia, em todos os paizes"],
+  ["no mundo inteiro. salvo na Ironton", "no mundo inteiro, salvo na Ironton"],
+  ["Ha trabalho. apenas.", "Ha trabalho, apenas."],
+  ["brasileña\", apenas. explicou", "brasileña\", apenas, explicou"],
+  ["bando immenso de parasitas. aqui e em toda", "bando immenso de parasitas, aqui e em toda"],
+  ["era innocente. dizia um", "era innocente, dizia um"],
+  ["do paiz. uns quinze milhões", "do paiz, uns quinze milhões"],
+  ["aquillo. Mr. Slang. até no momento", "aquillo. Mr. Slang, até no momento"],
+]
+
+["lobato-mister-slang-e-o-brasil".nazvy]
+"I DA BALBURDIA DE IDÉAS" = "I – DA BALBURDIA DE IDÉAS"  # chybí pomlčka
+"II – DE OUTRAS OPINIÕES DO MANOEL" = "III – DE OUTRAS OPINIÕES DO MANOEL"  # zdvojené „II“ (Wikisource), jde o kap. III
+
+["sabugosa-neves-de-antanho"]
+# titulní list (jméno autora, název, obsah svazku, nakladatel Portugalia) pryč
+vyhodit_kapitoly = "^NEVES DE ANTANHO$"
+# značka poznámky [2] v názvu kapitoly → do souhrnu (SUMMARIO) za název společnosti; poznámka se pak přesune k ní
+nahradit = [["O livro do futuro—Sociedade de Bibliophilos Barbosa Machado.", "O livro do futuro—Sociedade de Bibliophilos Barbosa Machado.[2]"]]
+
+["sabugosa-neves-de-antanho".nazvy]
+"AMOR AOS LIVROS[2]" = "AMOR AOS LIVROS"
+
+["azevedo-historias-das-ilhas"]
+# iniciály (drop caps) jako samostatné odstavce „F“, „E“ … na začátku 12 povídek
+smazat_vzor = ["^[A-Z]$"]
+
+["azevedo-historias-das-ilhas".nazvy]
+# první povídka „O Casamento do Veterano“ (s. 1–60) má ve zdroji jen čísla oddílů I–IX; název podle titulu v PG a obsahu
+"I" = "O Casamento do Veterano – I"
+"II" = "O Casamento do Veterano – II"
+"III" = "O Casamento do Veterano – III"
+"IV" = "O Casamento do Veterano – IV"
+"V" = "O Casamento do Veterano – V"
+"VI" = "O Casamento do Veterano – VI"
+"VII" = "O Casamento do Veterano – VII"
+"VIII" = "O Casamento do Veterano – VIII"
+"IX" = "O Casamento do Veterano – IX"
+# sjednocení velkých písmen (PG „Do“, „De“ uprostřed názvu)
+"Os Filhos Do Frade" = "Os Filhos do Frade"
+"A Licença Do Domingo" = "A Licença do Domingo"
+"O Jantar Do General" = "O Jantar do General"
+"O Aprendiz De Barbeiro" = "O Aprendiz de Barbeiro"
+"O Pae Do Jacintho" = "O Pae do Jacintho"
+"As feiticeiras" = "As Feiticeiras"

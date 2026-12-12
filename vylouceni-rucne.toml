@@ -1,0 +1,67 @@
+# Ruční rozhodnutí ke shodám z `vylouceni.py kontrola` (verdikt RUCNE). Klíč = vendor_id z data/katalog.json.
+# verdikt = "vyloucit" (do expanze nebrat) | "ponechat" (není to totéž dílo jako na účtu / v plánu)
+# Každé rozhodnutí má důvod; kdo a kdy (Claude, agent E, datum).
+
+[LP_ES_0094]
+verdikt = "ponechat"
+duvod = "La madre naturaleza je samostatné pokračování; na jiujirka2 je jen Los pazos de Ulloa (E, 10. 12. 2026)"
+
+[LP_NL_0117]
+verdikt = "ponechat"
+duvod = "Zola Lourdes není v plánu nl (plán: Nana, Germinal, Assommoir, Bonheur, Thérèse Raquin) (E, 10. 12.)"
+
+[LP_NL_0118]
+verdikt = "vyloucit"
+duvod = "Ibsen Dramatische werken = sborník her; nl plán má Vildanden (De wilde eend), překryv nejde vyloučit (E, 10. 12.)"
+
+[LP_NL_0119]
+verdikt = "ponechat"
+duvod = "Verne Het Stoomhuis (La Maison à vapeur) v plánu nl není (E, 10. 12.)"
+
+[LP_NL_0120]
+verdikt = "ponechat"
+duvod = "Shakespeare Kupec benátský v plánu nl není (převzetí: Two Gentlemen, Richard III, Merry Wives, Henry IV, Julius Caesar; pipeline: Cymbeline, Winter's Tale, Much Ado, Troilus, Timon) (E, 10. 12.)"
+
+[LP_PT_0154]
+verdikt = "ponechat"
+duvod = "Dostojevskij Um club da Má-Lingua v plánu pt není (plán: Běsi, Zápisky z podzemí, Výrostek, Krokodýl) (E, 10. 12.)"
+
+[LP_PT_0155]
+verdikt = "ponechat"
+duvod = "Chesterton Napoleon z Notting Hillu v plánu pt není (plán: Muž, který byl Čtvrtek) (E, 10. 12.)"
+
+[LP_PT_0175]
+verdikt = "ponechat"
+duvod = "Verne De la Terre à la Lune v plánu pt není (převzato je pokračování À Roda da Lua / Autour de la Lune) (E, 10. 12.)"
+
+[LP_PT_0176]
+verdikt = "ponechat"
+duvod = "Verne Robur le Conquérant v plánu pt není (E, 10. 12.)"
+
+[LP_DA_0041]
+verdikt = "vyloucit"
+duvod = "E 10. 12.: Forførerens Dagbog je součást Enten – Eller, které je na jiujirka celé (LP_DA_0010)"
+
+[LP_ES_0023]
+verdikt = "vyloucit"
+duvod = "E 10. 12.: antologie úryvků (Aguas fuertes, La Fe, Doctor Angélico… jsou na jiujirka, La aldea perdida v expanzi)"
+
+[LP_DE_0266]
+verdikt = "vyloucit"
+duvod = "E 10. 12.: Kontrovers-Predigt je celá ve zdroji LP_DE_0199 Der Mann im Mond (kontrola_prekryvu 2b)"
+
+[LP_NL_0172]
+verdikt = "ponechat"
+duvod = "E 11. 12.: Zola v plánu nl jen Nana, Germinal, Au Bonheur des Dames, L'Assommoir; Rome (Les Trois Villes II) jiné dílo"
+
+[LP_NL_0173]
+verdikt = "ponechat"
+duvod = "E 11. 12.: Zola v plánu nl jen Nana, Germinal, Au Bonheur des Dames, L'Assommoir; Paris (Les Trois Villes III) jiné dílo"
+
+[LP_DA_0172]
+verdikt = "ponechat"
+duvod = "E 11. 12.: Machiavelli v plánu da jen Mandragola; Fyrsten (Il Principe) jiné dílo"
+
+[LP_DE_0322]
+verdikt = "ponechat"
+duvod = "E 11. 12.: Hamsun v plánu de jen Segen der Erde (Markens grøde); Sklaven der Liebe (Kjærlighetens slaver, novely) jiné dílo; překlad Mathilde Mann †1925"

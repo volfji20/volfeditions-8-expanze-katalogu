@@ -1,0 +1,90 @@
+# Návrhy oprav zdrojů da, dávka da-v3-1 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/da/opravy.toml (čte opravy_zdroju.py).
+# Ověřeno simulací: surový zdroj z data/cache/zdroje-surove/ → pryc_cisla_stran + pryc_paticky + cisti_knihu (bez_smeti) → nic navíc.
+# Pozor: nahradit_vzor slučuje bílé znaky ve všech odstavcích (rozbil by verše v Jammers-Minde a u Scharlinga), proto jen přesné „nahradit“.
+# bang-liv-og-dod: bez oprav (3 povídky jako na Wikisource, věnování autora na začátku každé, konec úplný).
+
+["kierkegaard-philosophiske-smuler"]
+# titulní list pryč (otázka z titulního listu a motto „Bedre godt hængt end slet gift. / Shakspeare“ zůstávají v 1. kapitole);
+# Forord, Capitel I–V, Tillæg a Mellemspil jsou ve zdroji jen odstavce uvnitř „Propositio“ a „c) Discipelen“ (17 000 slov:
+# kap. I c) + II + III + Tillæg + IV + začátek Mellemspil) → nadpisy kapitol jako v originále; „Capitel I“ se připojí před „A“
+smazat_odstavce = ["Philosophiske Smuler", "eller", "En Smule Philosophi", "Af", "JOHANNES CLIMACUS", "Udgivet", "af", "S. Kierkegaard", "Kjøbenhavn", "Faaes hos Universitetsboghandler C.A. Reitzel", "Trykt i Bianco Lunos Bogtrykkeri", "1844"]
+nazvy = {"Philosophiske Smuler" = "Philosophiske Smuler eller En Smule Philosophi"}  # jinak by kapitolu s mottem smazalo pravidlo „titulní kapitola (název knihy)“
+nahradit = [["den Senere?a) Han", "den Senere? a) Han"]]  # slepený výčet a) b)
+nadpis_odstavce = ["Forord", "Capitel I Tanke-Projekt", "Capitel II Guden som Lærer og Frelser (Et digterisk Forsøg)", "Capitel III Det absolute Paradox (En metaphysisk Grille)", "Tillæg Forargelsen paa Paradoxet (Et akustisk Bedrag)", "Capitel IV Den samtidige Discipels Forhold", "Mellemspil Er det Forbigangne mere nødvendigt end det Tilkommende? eller: Er det Mulige ved at være blevet virkeligt derved blevet mere nødvendigt end det var?", "Capitel V Discipelen paa anden Haand"]
+
+["kierkegaard-kjerlighedens-gjerninger"]
+# celé dílo ve 2 kapitolách: titulní listy obou Følge + prázdné „Indhold“ pryč; Første Følge (Forord, Bøn, I–V) a Anden Følge
+# (Forord, I–X, Slutning) jako kapitoly. 2. kapitola zdroje „er Kjerlighed Samvittighedens Sag.“ je pokračování věty z III. B
+# („… at, christelig forstaaet, / er Kjerlighed Samvittighedens Sag.“, v SKS centrovaný řádek) → vrátit jako odstavec a sloučit.
+# Nadpis III. A má ve zdroji slepený biblický verš (v originále 2. řádek nadpisu) → verš jako 1. odstavec jako u ostatních úvah.
+smazat_odstavce = ["Kjerlighedens Gjerninger", "Nogle christelige Overveielser", "i Talers Form", "af", "S. KIERKEGAARD", "Kjøbenhavn", "Paa Universitetsboghandler C. A. Reitzels Forlag", "Trykt i Bianco Lunos Bogtrykkeri", "1847", "Indhold"]
+nahradit = [["III. A Rom. XIII, 10. Kjerlighed er Lovens Fylde", "III. A Kjerlighed er Lovens Fylde"]]
+vlozit_odstavce = [["III. A Kjerlighed er Lovens Fylde", ["Rom. XIII, 10. Kjerlighed er Lovens Fylde."]], ["Det er dette vi nu ville betragte, at, christelig forstaaet,", ["er Kjerlighed Samvittighedens Sag."]]]
+sloucit = [1]
+nadpis_odstavce = ["Første Følge", "Forord", "Bøn", "I Kjerlighedens skjulte Liv og dets Kjendelighed paa Frugterne", "II. A Du skal elske", "II. B Du skal elske Næsten", "II. C »Du« skal elske Næsten", "III. A Kjerlighed er Lovens Fylde", "III. B Kjerlighed er Samvittighedens Sag", "IV Vor Pligt at elske de Mennesker, vi see", "V Vor Pligt at blive i Kjerlighedens Gjeld til hverandre", "Anden Følge", "I Kjerlighed opbygger", "II Kjerlighed troer Alt – og bliver dog aldrig bedragen", "III Kjerlighed haaber Alt – og bliver dog aldrig til Skamme", "IV Kjerlighed søger ikke sit Eget", "V Kjerlighed skjuler Syndernes Mangfoldighed", "VI Kjerlighed bliver", "VII Barmhjertighed, en Kjerlighedens Gjerning, selv om den Intet kan give og Intet formaaer at gjøre", "VIII Forsonlighedens Seier i Kjerlighed, som vinder den Overvundne", "IX Den Kjerlighedens Gjerning at erindre en Afdød", "X Den Kjerlighedens Gjerning at anprise Kjerlighed", "Slutning"]
+
+["kierkegaard-indovelse-i-christendom"]
+# souhrnný titulní list a titulní listy Nr. I–III (uprostřed kapitol „Moralen“ a „§ 7“) pryč; z nich názvy oddílů Nr. I–III.
+# Motto „procul o procul / este profani.“ zůstává v kapitole Nr. I.
+smazat_odstavce = ["Indøvelse i Christendom", "Af", "af", "ANTI-CLIMACUS", "Nr. I. II. III.", "Udgivet", "S. Kierkegaard", "Kjøbenhavn", "Forlagt af Universitetsboghandler C. A. Reitzel", "Trykt hos Kgl. Hofbogtrykker Bianco Luno", "1850", "Indhold", "Nr. I", "Nr. II", "Nr. III", "»Kommer hid alle I som arbeide og ere", "besværede, jeg vil give Eder Hvile.«", "Til Opvækkelse og Inderliggjørelse", "»Salig Den, som ikke forarges paa mig.«", "Fra Høiheden vil han drage Alle til sig"]
+nazvy = {"Indøvelse i Christendom" = "Nr. I. »Kommer hid alle I som arbeide og ere besværede, jeg vil give Eder Hvile.« Til Opvækkelse og Inderliggjørelse"}
+# „(efter NT-1819)“ = poznámka editorů SKS (witDetail k emendaci), ne Kierkegaardův text → pryč; mezera před tečkou za veršem 7×
+nahradit = [["naar jeg (efter NT-1819)bliver", "naar jeg bliver"], ["drage Alle til mig .", "drage Alle til mig."]]
+# Nr. III (7 „christelige Udviklinger“, 39 000 slov) je celé v kapitole „Udgiverens Forord“ → kapitoly I–VII
+nadpis_odstavce = ["I", "II", "III", "IV", "V", "VI", "VII"]
+# název oddílu na místě titulního listu; prázdná kapitola se připojí před „Udgiverens Forord“
+vlozit_nadpis = [["En bibelsk Fremstilling og christelig Begrebs-Bestemmelse", "Nr. II. »Salig Den, som ikke forarges paa mig.« En bibelsk Fremstilling og christelig Begrebs-Bestemmelse"], ["Christelige Udviklinger", "Nr. III. Fra Høiheden vil han drage Alle til sig. Christelige Udviklinger"]]
+
+["ulfeldt-jammers-minde"]
+# kap. 0: titulní list vydání 1869, popisek portrétu a německá předmluva hraběte J. Waldsteina (o původu rukopisu, ne součást díla);
+# seznam písařských chyb rukopisu a errata vydání (odkazy na strany) pryč. Úvod S. Birket Smitha († 1919) a jeho poznámky zůstávají.
+vyhodit_kapitoly = "^Indholdsfortegnelse – JAMMERS-MINDE$|^Fortegnelse over Skrivfejl|^Rettelser til nærværende Udgave"
+# popisek ilustrace na konci úvodu; prázdné odstavce U+2063 mezi číslem sloky a slokou (24×)
+smazat_odstavce = ["Det gamle Kjøbenhavns Slot med Blaataarn, set fra Bagsiden.", "⁣"]
+nazvy = {"Indledning." = "Indledning ved Sophus Birket Smith (1869)", "FODNOTER" = "Noter"}
+# marginální letopočty (sidenotes PG) slepené se slovem („Aar1664..“) → v hranatých závorkách
+nahradit = [
+  ["glædeligt Aar1664..", "glædeligt Aar [1664]."], ["Marti Maanet1664. kom", "Marti Maanet [1664] kom"], ["Ded Aar1665. Pintz", "Ded Aar [1665] Pintz"],
+  ["En Dag1666. war", "En Dag [1666] war"], ["berette1666 den 12. April. effter", "berette [1666 den 12. April] effter"],
+  ["att ded1666 den 26. Iuni. war", "att ded [1666 den 26. Iuni] war"], ["Langfredag Middag1667. war", "Langfredag Middag [1667] war"],
+  ["Samme Aar1670. sidst", "Samme Aar [1670] sidst"], ["hand engang1673. min", "hand engang [1673] min"], ["Dette Aar1674. den", "Dette Aar [1674] den"],
+  ["Samme Aar1675. den", "Samme Aar [1675] den"], ["Samme Aar1678., den", "Samme Aar [1678], den"], ["Den 7. April1679. undkom", "Den 7. April [1679] undkom"],
+  ["sidste Dag1681.. Da", "sidste Dag [1681]. Da"], ["den 15. Martii1681. om", "den 15. Martii [1681] om"], ["paa nye1683. en", "paa nye [1683] en"],
+  ["dette Aar1684. war", "dette Aar [1684] war"], ["dette Aar1684. fuldente", "dette Aar [1684] fuldente"], ["men der1685. hun", "men der [1685] hun"],
+  ["den 2. Iuni1685., huorhelst", "den 2. Iuni [1685], huorhelst"], ["Haffde1682. een", "Haffde [1682] een"],
+]
+
+["scharling-ved-nytaarstid-i-noddebo-praestegaard"]
+# zbytky značení oprav přepisovatele PG „{původní}opravené{-}“ (8×) → jen opravený text
+nahradit = [
+  ["det{.}?{-}“", "det?“"], ["Moder{?“}“?{-}“", "Moder“?“"], ["Peter{?“}“?{-}“", "Peter“?“"], ["fortsætter?{„}“{-}", "fortsætter?“"],
+  ["Daler.{„}“{-}", "Daler.“"], ["{tre fire}tre-fire{-}", "tre-fire"], ["Ære{,}.{-}", "Ære."], ["Juris{,}.{-}", "Juris."],
+  # román (80 000 slov) je jedna kapitola; originál je členěn jen hvězdičkami do 17 oddílů → kapitoly I–XVII (značka §§AFSNIT§§)
+  ["Det var dog et ganske mageløst Veir! Himlen", "§§AFSNIT§§ Det var dog et ganske mageløst Veir! Himlen"],
+  ["Jeg gik da over til de andre Dagdrivere, det", "§§AFSNIT§§ Jeg gik da over til de andre Dagdrivere, det"],
+  ["Dæmringstimen var kommen, den stille,", "§§AFSNIT§§ Dæmringstimen var kommen, den stille,"],
+  ["Ved Aftensbordet indtoge vi de samme Pladser", "§§AFSNIT§§ Ved Aftensbordet indtoge vi de samme Pladser"],
+  ["„Befaler Deres Durchlauchtighed et Regnbad", "§§AFSNIT§§ „Befaler Deres Durchlauchtighed et Regnbad"],
+  ["Jeg omtalte før, at jeg ved Synet af den", "§§AFSNIT§§ Jeg omtalte før, at jeg ved Synet af den"],
+  ["Jeg havde ikke sovet ret længe, før jeg", "§§AFSNIT§§ Jeg havde ikke sovet ret længe, før jeg"],
+  ["Muligvis kunde En og Anden forarge sig over", "§§AFSNIT§§ Muligvis kunde En og Anden forarge sig over"],
+  ["Da jeg vaagnede næste Morgen, var min første", "§§AFSNIT§§ Da jeg vaagnede næste Morgen, var min første"],
+  ["Om Eftermiddagen maatte Corpus Juris da", "§§AFSNIT§§ Om Eftermiddagen maatte Corpus Juris da"],
+  ["Da vi kom tilbage og vilde gaae ind i", "§§AFSNIT§§ Da vi kom tilbage og vilde gaae ind i"],
+  ["„Ovre paa Samsø boede engang en vild", "§§AFSNIT§§ „Ovre paa Samsø boede engang en vild"],
+  ["Klokken var vistnok henved To, inden jeg", "§§AFSNIT§§ Klokken var vistnok henved To, inden jeg"],
+  ["Noget efter gik Præsten over paa sit Værelse", "§§AFSNIT§§ Noget efter gik Præsten over paa sit Værelse"],
+  ["— — O Du lede Uhyre, Du sorte Trold, som med", "§§AFSNIT§§ — — O Du lede Uhyre, Du sorte Trold, som med"],
+  ["Og saa har jeg altsaa fortalt om mit første", "§§AFSNIT§§ Og saa har jeg altsaa fortalt om mit første"],
+]
+# hvězdičky mezi oddíly pryč (smazat_vzor běží před nahradit), jen ta mezi Gamleho „ouverturou“ a 1. oddílem se vrací
+smazat_vzor = ["^\\* \\* \\*$"]
+vlozit_odstavce = [["end Ægyptens høieste Pyramide.", ["* * *"]]]
+nazvy = {"Ved Nytaarstid i Nøddebo Præstegaard." = "I", "Fodnoter" = "Noter"}  # „Noter“ = autorovy odkazy na citované básníky [1]–[6]
+vlozit_nadpis = [["§§AFSNIT§§ ", "II"], ["§§AFSNIT§§ ", "III"], ["§§AFSNIT§§ ", "IV"], ["§§AFSNIT§§ ", "V"], ["§§AFSNIT§§ ", "VI"], ["§§AFSNIT§§ ", "VII"],
+  ["§§AFSNIT§§ ", "VIII"], ["§§AFSNIT§§ ", "IX"], ["§§AFSNIT§§ ", "X"], ["§§AFSNIT§§ ", "XI"], ["§§AFSNIT§§ ", "XII"], ["§§AFSNIT§§ ", "XIII"],
+  ["§§AFSNIT§§ ", "XIV"], ["§§AFSNIT§§ ", "XV"], ["§§AFSNIT§§ ", "XVI"], ["§§AFSNIT§§ ", "XVII"]]
+
+["rasmussen-under-nordenvindens-svobe"]
+# názvy obou dílů mají přilepené „INDHOLD“ (obsah PG odstraněn, název zůstal)
+nazvy = {"VESTGRØNLÆNDERE – INDHOLD" = "VESTGRØNLÆNDERE", "ØSTGRØNLÆNDERE – INDHOLD" = "ØSTGRØNLÆNDERE"}

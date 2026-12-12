@@ -1,0 +1,13 @@
+{
+  "motif": "a ruined castle tower above terraced vineyards on a broad river",
+  "genre": "povídky",
+  "prompt": "Detailed black pen-and-ink illustration for the cover of a classic literature edition, in the spirit of golden age book illustration. Show only the subject named below, isolated on empty white. No background, room, landscape, plants, architecture or props unless they are named. The subject forms one compact shape with a strong, clear outer contour that reads instantly as a silhouette, with rich detail and texture only inside that contour. A named setting, such as waves or a road, is only a small base directly under the subject. Bold outer lines, lighter inner lines, open white areas and a few small black accents, without gray tones, gradients or dense hatching. Calm and dignified mood. The drawing fills most of the image, with only a narrow empty margin on a plain pure white background. No text, letters, numbers, signature, frame or border, no human faces. The illustration shows: a ruined castle tower above terraced vineyards on a broad river",
+  "confident": true,
+  "attempts": [],
+  "accepted": null,
+  "cover_from": null,
+  "file_counter": 0,
+  "error": "",
+  "cover_spec": "",
+  "warnings": []
+}

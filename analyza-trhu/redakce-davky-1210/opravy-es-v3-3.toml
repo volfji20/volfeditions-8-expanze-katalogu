@@ -1,0 +1,241 @@
+# Návrhy oprav zdrojů es, dávka es-v3-3 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/es/opravy.toml (čte opravy_zdroju.py).
+# Všechny vzory ověřeny simulací main() z opravy_zdroju.py nad data/cache/zdroje-surove/<slug>.json (každý najde přesně, co má;
+# u spojených odstavců ověřeno, že text bez mezer je shodný se zdrojem). Nic se neukládalo do zdroje/.
+# Všech 6 děl je ze Wikizdrojů, původně španělsky, bez cizích předmluv a poznámek (autoři † 1879–1933, limit es 1945 splněn).
+
+["prado-la-guerra-al-malon"]
+# Wikisource (1. vyd. 1907), úplné: „Al que leyere“ (autorova předmluva, Burzaco 1907) + kap. 1–25. Jen chyby OCR:
+# spojovník přepsaný na pomlčku ve složeninách a místních jménech (Choele—Choel ×9, Fico—Menocó ×4, zig—zag, tucu—tucu, bric—a—brac…)
+nahradit_vzor = [["(?<=[a-záéíóúñ])—(?=[a-zA-ZÁÉÍÓÚ])", "-"]]
+# „Choele— Choel“ (s mezerou); „l“ místo „1“ v letopočtech, „ó0“ = revoluce roku [18]90, „ano“ = año, „I“ čtené jako „l“, slovo rozdělené mezerou
+nahradit = [
+  ["El año l878", "El año 1878"],
+  ["diciembre de l877", "diciembre de 1877"],
+  ["principios de l878", "principios de 1878"],
+  ["noviembre de l874", "noviembre de 1874"],
+  ["Al expirar el ano l878", "Al expirar el año 1878"],
+  ["abril de l879", "abril de 1879"],
+  ["el año l876", "el año 1876"],
+  ["el l7 de mayo", "el 17 de mayo"],
+  ["A fines del ano 79", "A fines del año 79"],
+  ["que el ó0, después de la revolución", "que el 90, después de la revolución"],
+  ["antes del ó0 se anunciaron", "antes del 90 se anunciaron"],
+  ["desde el ó0 hasta el mismo 95", "desde el 90 hasta el mismo 95"],
+  ["cualquier cosa. lba de fondero", "cualquier cosa. Iba de fondero"],
+  ["lntérnese en la pampa", "Intérnese en la pampa"],
+  ["desde Bahía Blanca hasta ltaló", "desde Bahía Blanca hasta Italó"],
+  ["campamento de Choele— Choel", "campamento de Choele-Choel"],
+  ["encontraron toda vía en el espíritu", "encontraron todavía en el espíritu"],
+  ["López reconocicse en poder", "López reconociese en poder"],
+]
+
+["silva-de-sobremesa"]
+# Wikisource (podle vyd. 1925) = celý román v 1 kapitole. Originál nemá číslované kapitoly: rámec („sobremesa“) + deník Josého
+# Fernándeze členěný datovanými záznamy (místo, datum). Každý datovaný záznam → kapitola (34 záznamů); rámcový úvod zůstává pod
+# názvem díla, závěrečný rámec (3 odst. „José Fernández, al suspender la lectura…“) zůstává na konci posledního záznamu, jak je v originále.
+# Odstavce rozdělené zlomem strany uprostřed věty či slova („Como usted gus“ / „te, contesté…“) → spojit: nahradit konec 1. části
+# celou větou, 2. část smazat (smazat_odstavce). Verše (Rossetti, Fray Luis, „Juzgando por los síntomas…“) se nespojují.
+nahradit = [
+  ["pueden sugerirte la res puesta", "pueden sugerirte la respuesta"],
+  [", lectores de Ohnet,", ", lectores de Ohnet, adoradores de Gaboriau y de Montepin que consideráis como lo supremo del arte los cuadros en que sonríen las venus de pomada rosada pintadas por Bouguereau, que os pasmáis oyendo las musiquillas italianas de hace treinta años y las idiotas pornografías de los cafés conciertos y a quienes dejan fríos las dulces ingenuidades de los pintores prerrafaelistas, las sutilezas del arte japonés, las grandiosas sinfonías de Wagner, los dolorosos personajes que atraviesan la sombra gris de las novelas de Dostoiewsky, las extraterrestres creaciones de Poe; admiradores de lo mediocre y de lo fácil a quienes Max Nordau presentaría como prototipos del perfecto equilibrio, todos vosotros engullís la misma sopa de fideos cosmopolita, los mismos asados sospechosos, rociados con el mismo Medoc químico, absorbéis la misma compota de negras ciruelas pasas con que los amables propietarios de los hoteles suizos nutren vuestras hermosas personas en las temporadas de veraneo! ¡Leves os sean esos manjares indigestos y conviértanse en sangre de vuestra sangre y en hueso de vuestros huesos y ayude a peptonizarlos y a facilitar vuestras difíciles digestiones la acción de gracias que articulan los labios enjutos y la bendición que esparcen en el aire los dedos flacos del abate Pazavillini, sentado a la cabecera de la mesa, en que lucen ahora el queso de Camembert de coloración cadavérica, el Roquefort delicuescente y la decocción de chicoria amarga con que creyendo que absorbéis el café aromático, el licor de Voltaire y de Balzac, finalizáis vuestros pantagruélicos almuerzos!"],
+  ["i boca hacia ella com", "i boca hacia ella como un cántico:"],
+  ["a celestial, riquísim", "a celestial, riquísima morada."],
+  ["asarse con ella para", "asarse con ella para que desaparezca el fantasma que usted se ha forjado. Es un fantasma. Lo vio usted estando bajo la influencia del opio y de una profunda debilidad causada por la orgía de la víspera, la impresión que le causaron a usted sus miradas en el comedor y el capricho que tuvo ella de tirarle un ramo de rosas, han determinado en usted una autosugestión, que ha ido prolongándose gracias al violento cambio de régimen a que ha sometido usted su organismo y al aislamiento en que se ha encerrado. No ha habido impresiones externas que la combatan, y sigue desarrollándose, y como coincide con una frase que lo había impresionado a usted, por haberla dicho una persona de su familia al morir, ha ido revistiendo apariencias sobrenaturales..."],
+  ["Como usted gus", "Como usted guste, contesté sin saber a derechas qué decía y lleno de una curiosidad infantil que se mezclaba con cierta angustia extraña."],
+  ["s empresas podrá ust", "s empresas podrá usted vivir tranquilo educando a su familia y haciendo feliz a la señorita que se encontró en Ginebra. Pero de preferencia abandone su sueño de regreso a la patria y establézcase aquí. ¿Francamente, no cree usted más cómodo y más práctico vivir dirigiendo una fábrica en Inglaterra que ir a hacer ese papel de Próspero de Shakespeare con que usted sueña, en un país de calibanes?..."],
+  ["lloso André Cornélis", "lloso André Cornélis y me he aterrado al verla. Hela aquí:"],
+  ["ndo a la muerte ya q", "ndo a la muerte ya que la energía no me alcanza para acercarme a la sien la boca de acero que podría curarme del horrible, del tenebroso mal de vivir..."],
+  ["o se tratará de una e", "o se tratará de una enfermedad grave. ¿A qué le debo el placer de su consulta?..."],
+  ["a el profesor Charvet,", "a el profesor Charvet, que vendrá a las tres de la tarde, me entretengo en describir, poseído de mi eterna manía de convertir mis impresiones en obra literaria, los síntomas de la extraña dolencia."],
+  ["de cadáver descompue", "de cadáver descompuesto mi fisonomía horriblemente desfigurada y pálida, el perfil adelgazado por el sufrimiento de los días anteriores y la maraña de la descuidada barba. Me pareció que estaba preso entre dos muros de vidrio y que jamás podría salir de allí. El volante iba y venía: tic tac, tic tac, y cada oscilación marcaba un grado más de angustia, de terror y de desesperación en mi alma. Rígido el cuerpo, crispados los nervios, exacerbados los sentidos. El murmullo del río humano que corría a mis espaldas se cambió para mis oídos alucinados en un sollozo infinito que iba a perderse en aquellos nubarrones plomizos y grises que encapotaban el cielo. Tic tac, tic tac, tic tac: El volante iba y venía sobre el fondo oscuro de la ventana. A cada segundo que pasaba lo sobrenatural se acercaba más y más para aparecérseme en el fondo del abismo de sombra que se abriría tras de la muestra de alabastro al sonar la hora del año nuevo. La hora se acercaba. Tic tac, tic tac... Quise huir para no ver aquello, y las piernas no obedecieron al impulso de la voluntad. Un frío mortal me subió desde los pies hasta la nuca. En la pesadilla sin nombre en que se deshacía mi ser, vi avanzarse hasta mí el reloj de mármol negro, como un ser viviente, y aterrado caminé para atrás cuatro pasos. Los doce golpes sonaron en mis oídos lentamente, gravemente, cubriendo todos los rumores de la calle con un ruido ensordecedor, metálico y fino de campanas de oro. Confundidos los punteros en uno solo para marcar la hora trágica del horror supremo, el volante se detuvo, inmóvil, como obedeciendo a un mandato de lo invisible. Espesa niebla flotó ante mis ojos, una neuralgia violenta me atravesó la cabeza de sien a sien, como un rayo de dolor, y caí desplomado sobre el hielo."],
+  ["e hice de comunicarle", "e hice de comunicarle los resultados obtenidos en mis estudios de las antiguas religiones de Egipto, pero no me ha vuelto a contestar."],
+  ["ienden en la sabana,", "ienden en la sabana, y los rudos campesinos se arrodillarán al verte, creyendo que eres un ángel, cuando claves en sus cuerpos deformados por las rústicas faenas, la resplandeciente mirada de tus pupilas azules; habrá noches en que en el aire perfumado del cuarto, donde humea el té rubio en las tazas de China y alumbra el suntuoso mobiliario la luz de las lámparas, atenuada por pantallas de encaje, vibren las frases sublimes de una sonata de Beethoven, arrancada por tus pálidas manos al teclado sonoro y en que, desfalleciente de emoción contenida, te levantes del piano para contemplar desde el balcón de piedra la catarata iluminada por la Luna. ¡Apoyarás entonces la cabeza en mi hombro, me envolverán los rizos castaños de la destrenzada cabellera, volverás hacia los míos tus radiosos ojos azules, y la palidez sobrenatural de tu semblante, la mortal palidez exangüe de tus mejillas y de tu frente se sonrosará bajo los besos de mis labios!."],
+  ["de clavel, que se le", "de clavel, que se le cayó al suelo al levantarse, y le dije, respirando el olor y con voz dulce:"],
+  ["ometer locuras y que", "ometer locuras y que me ha hecho a mí presentarme en su casa y tener el honor de hablar con usted."],
+  ["ar que le circuyó el", "ar que le circuyó el brazo pálido, como una serpiente de luz, y comenzó a irradiar con el brillo de sus centenares de facetas."],
+  ["r en dónde vernos, un", "r en dónde vernos, un cottage rodeado de árboles y de flores, y seré feliz... Si me ofreces venir, no pido el divorcio; tolero lo de hoy a cambio de que estés tranquilo y me ames. Júrame que irás... ¡Bésame!"],
+  ["n en lluvia las arom", "n en lluvia las aromosas esencias y las rosas de Poestum, tirábais al suelo la áurea copa cincelada, llena de vino de Chypre, y la corona de rosas que os ceñía la frente y, despreciando la sensual delicia que os brindaba la cortesana desnuda a vuestro lado, corríais a buscar en la despreciada enseñanza de los rudos discípulos del Nazareno, en la práctica de la pobreza y de la humildad, una fe nueva y una esperanza sublime que os hiciera cambiar de vida, abrazaros a la cruz, desafiar las iras del Emperador y, transfigurados por el éxtasis, ir a esperar la hora de la muerte bajo las garras de los leones, sobre la arena ensangrentada del circo!"],
+  ["los filósofos que de", "los filósofos que destruyeron la ciencia, culto del yo, inventado por los literatos aburridos de la literatura; espiritismo que crees en las mesas que bailan y en los espíritus que dan golpecitos, grotescas religiones del fin del siglo XIX, asquerosas parodias, plagios de los antiguos cultos, dejad que un hijo del siglo, al agonizar éste, os envuelva en una sola carcajada de desprecio y os escupa a la cara!"],
+  ["en ver a Sarasate, q", "en ver a Sarasate, que se levantaba para comenzar a tocar el violín, al que le arrancaba misteriosos quejidos."],
+  ["o las orquídeas rosa", "o las orquídeas rosadas que le di la tarde en que la besé por primera vez!"],
+  ["a bajó grado y medio", "a bajó grado y medio de lo normal. Ahora su corazón funciona bien y la temperatura acusa ligera fiebre. Ha sido el mismo accidente de hace un año, pero mucho más grave. Está usted hoy, como entonces, como si hubiera tenido una hemorragia copiosa. ¡Tenemos que hacer sangre, amigo mío!..."],
+]
+smazat_odstavce = [
+  "adoradores de Gaboriau y de Montepin que consideráis como lo supremo del arte los cuadros en que sonríen las venus de pomada rosada pintadas por Bouguereau, que os pasmáis oyendo las musiquillas italianas de hace treinta años y las idiotas pornografías de los cafés conciertos y a quienes dejan fríos las dulces ingenuidades de los pintores prerrafaelistas, las sutilezas del arte japonés, las grandiosas sinfonías de Wagner, los dolorosos personajes que atraviesan la sombra gris de las novelas de Dostoiewsky, las extraterrestres creaciones de Poe; admiradores de lo mediocre y de lo fácil a quienes Max Nordau presentaría como prototipos del perfecto equilibrio, todos vosotros engullís la misma sopa de fideos cosmopolita, los mismos asados sospechosos, rociados con el mismo Medoc químico, absorbéis la misma compota de negras ciruelas pasas con que los amables propietarios de los hoteles suizos nutren vuestras hermosas personas en las temporadas de veraneo! ¡Leves os sean esos manjares indigestos y conviértanse en sangre de vuestra sangre y en hueso de vuestros huesos y ayude a peptonizarlos y a facilitar vuestras difíciles digestiones la acción de gracias que articulan los labios enjutos y la bendición que esparcen en el aire los dedos flacos del abate Pazavillini, sentado a la cabecera de la mesa, en que lucen ahora el queso de Camembert de coloración cadavérica, el Roquefort delicuescente y la decocción de chicoria amarga con que creyendo que absorbéis el café aromático, el licor de Voltaire y de Balzac, finalizáis vuestros pantagruélicos almuerzos!",
+  "o un cántico:",
+  "a morada.",
+  "que desaparezca el fantasma que usted se ha forjado. Es un fantasma. Lo vio usted estando bajo la influencia del opio y de una profunda debilidad causada por la orgía de la víspera, la impresión que le causaron a usted sus miradas en el comedor y el capricho que tuvo ella de tirarle un ramo de rosas, han determinado en usted una autosugestión, que ha ido prolongándose gracias al violento cambio de régimen a que ha sometido usted su organismo y al aislamiento en que se ha encerrado. No ha habido impresiones externas que la combatan, y sigue desarrollándose, y como coincide con una frase que lo había impresionado a usted, por haberla dicho una persona de su familia al morir, ha ido revistiendo apariencias sobrenaturales...",
+  "te, contesté sin saber a derechas qué decía y lleno de una curiosidad infantil que se mezclaba con cierta angustia extraña.",
+  "ed vivir tranquilo educando a su familia y haciendo feliz a la señorita que se encontró en Ginebra. Pero de preferencia abandone su sueño de regreso a la patria y establézcase aquí. ¿Francamente, no cree usted más cómodo y más práctico vivir dirigiendo una fábrica en Inglaterra que ir a hacer ese papel de Próspero de Shakespeare con que usted sueña, en un país de calibanes?...",
+  "y me he aterrado al verla. Hela aquí:",
+  "ue la energía no me alcanza para acercarme a la sien la boca de acero que podría curarme del horrible, del tenebroso mal de vivir...",
+  "nfermedad grave. ¿A qué le debo el placer de su consulta?...",
+  "que vendrá a las tres de la tarde, me entretengo en describir, poseído de mi eterna manía de convertir mis impresiones en obra literaria, los síntomas de la extraña dolencia.",
+  "sto mi fisonomía horriblemente desfigurada y pálida, el perfil adelgazado por el sufrimiento de los días anteriores y la maraña de la descuidada barba. Me pareció que estaba preso entre dos muros de vidrio y que jamás podría salir de allí. El volante iba y venía: tic tac, tic tac, y cada oscilación marcaba un grado más de angustia, de terror y de desesperación en mi alma. Rígido el cuerpo, crispados los nervios, exacerbados los sentidos. El murmullo del río humano que corría a mis espaldas se cambió para mis oídos alucinados en un sollozo infinito que iba a perderse en aquellos nubarrones plomizos y grises que encapotaban el cielo. Tic tac, tic tac, tic tac: El volante iba y venía sobre el fondo oscuro de la ventana. A cada segundo que pasaba lo sobrenatural se acercaba más y más para aparecérseme en el fondo del abismo de sombra que se abriría tras de la muestra de alabastro al sonar la hora del año nuevo. La hora se acercaba. Tic tac, tic tac... Quise huir para no ver aquello, y las piernas no obedecieron al impulso de la voluntad. Un frío mortal me subió desde los pies hasta la nuca. En la pesadilla sin nombre en que se deshacía mi ser, vi avanzarse hasta mí el reloj de mármol negro, como un ser viviente, y aterrado caminé para atrás cuatro pasos. Los doce golpes sonaron en mis oídos lentamente, gravemente, cubriendo todos los rumores de la calle con un ruido ensordecedor, metálico y fino de campanas de oro. Confundidos los punteros en uno solo para marcar la hora trágica del horror supremo, el volante se detuvo, inmóvil, como obedeciendo a un mandato de lo invisible. Espesa niebla flotó ante mis ojos, una neuralgia violenta me atravesó la cabeza de sien a sien, como un rayo de dolor, y caí desplomado sobre el hielo.",
+  "los resultados obtenidos en mis estudios de las antiguas religiones de Egipto, pero no me ha vuelto a contestar.",
+  "y los rudos campesinos se arrodillarán al verte, creyendo que eres un ángel, cuando claves en sus cuerpos deformados por las rústicas faenas, la resplandeciente mirada de tus pupilas azules; habrá noches en que en el aire perfumado del cuarto, donde humea el té rubio en las tazas de China y alumbra el suntuoso mobiliario la luz de las lámparas, atenuada por pantallas de encaje, vibren las frases sublimes de una sonata de Beethoven, arrancada por tus pálidas manos al teclado sonoro y en que, desfalleciente de emoción contenida, te levantes del piano para contemplar desde el balcón de piedra la catarata iluminada por la Luna. ¡Apoyarás entonces la cabeza en mi hombro, me envolverán los rizos castaños de la destrenzada cabellera, volverás hacia los míos tus radiosos ojos azules, y la palidez sobrenatural de tu semblante, la mortal palidez exangüe de tus mejillas y de tu frente se sonrosará bajo los besos de mis labios!.",
+  "cayó al suelo al levantarse, y le dije, respirando el olor y con voz dulce:",
+  "me ha hecho a mí presentarme en su casa y tener el honor de hablar con usted.",
+  "brazo pálido, como una serpiente de luz, y comenzó a irradiar con el brillo de sus centenares de facetas.",
+  "cottage rodeado de árboles y de flores, y seré feliz... Si me ofreces venir, no pido el divorcio; tolero lo de hoy a cambio de que estés tranquilo y me ames. Júrame que irás... ¡Bésame!",
+  "osas esencias y las rosas de Poestum, tirábais al suelo la áurea copa cincelada, llena de vino de Chypre, y la corona de rosas que os ceñía la frente y, despreciando la sensual delicia que os brindaba la cortesana desnuda a vuestro lado, corríais a buscar en la despreciada enseñanza de los rudos discípulos del Nazareno, en la práctica de la pobreza y de la humildad, una fe nueva y una esperanza sublime que os hiciera cambiar de vida, abrazaros a la cruz, desafiar las iras del Emperador y, transfigurados por el éxtasis, ir a esperar la hora de la muerte bajo las garras de los leones, sobre la arena ensangrentada del circo!",
+  "struyeron la ciencia, culto del yo, inventado por los literatos aburridos de la literatura; espiritismo que crees en las mesas que bailan y en los espíritus que dan golpecitos, grotescas religiones del fin del siglo XIX, asquerosas parodias, plagios de los antiguos cultos, dejad que un hijo del siglo, al agonizar éste, os envuelva en una sola carcajada de desprecio y os escupa a la cara!",
+  "ue se levantaba para comenzar a tocar el violín, al que le arrancaba misteriosos quejidos.",
+  "das que le di la tarde en que la besé por primera vez!",
+  "de lo normal. Ahora su corazón funciona bien y la temperatura acusa ligera fiebre. Ha sido el mismo accidente de hace un año, pero mucho más grave. Está usted hoy, com",
+  "o entonces, como si hubiera tenido una hemorragia copiosa. ¡Tenemos que hacer sangre, amigo mío!...",
+]
+vlozit_nadpis = [
+  ["París, 3 de junio de 189...", "París, 3 de junio de 189..."],
+  ["Junio 20", "Junio 20"],
+  ["Bâle, 23 de junio", "Bâle, 23 de junio"],
+  ["Whyl, 29 de junio", "Whyl, 29 de junio"],
+  ["Al día siguiente", "Al día siguiente"],
+  ["Whyl, 5 de julio", "Whyl, 5 de julio"],
+  ["10 de julio", "10 de julio"],
+  ["Interlaken, 25 de julio", "Interlaken, 25 de julio"],
+  ["Interlaken, 26 de julio", "Interlaken, 26 de julio"],
+  ["Interlaken, 5 de agosto, por la noche", "Interlaken, 5 de agosto, por la noche"],
+  ["Ginebra, 9 de agosto", "Ginebra, 9 de agosto"],
+  ["Ginebra, 11 de agosto", "Ginebra, 11 de agosto"],
+  ["Londres, 11 de octubre", "Londres, 11 de octubre"],
+  ["Londres, 10 de noviembre", "Londres, 10 de noviembre"],
+  ["Londres, 13 de noviembre", "Londres, 13 de noviembre"],
+  ["Londres, 20 de noviembre", "Londres, 20 de noviembre"],
+  ["Londres, 5 de diciembre", "Londres, 5 de diciembre"],
+  ["París, 26 de diciembre", "París, 26 de diciembre"],
+  ["17 de enero", "17 de enero"],
+  ["10 de marzo", "10 de marzo"],
+  ["10 de abril", "10 de abril"],
+  ["20 de marzo", "20 de marzo"],
+  ["12 de abril", "12 de abril"],
+  ["13 de abril", "13 de abril"],
+  ["14 de abril", "14 de abril"],
+  ["15 de abril", "15 de abril"],
+  ["19 de abril", "19 de abril"],
+  ["28 de abril", "28 de abril"],
+  ["1o. de septiembre", "1º de septiembre"],
+  ["18 de septiembre", "18 de septiembre"],
+  ["1º de octubre", "1º de octubre"],
+  ["15 de octubre", "15 de octubre"],
+  ["25 de octubre", "25 de octubre"],
+  ["16 de enero", "16 de enero"],
+]
+
+["riofrio-la-emancipada"]
+# Wikisource: román je ve dvou dílech (Primera parte = kap. 1–4, Segunda parte = kap. 5–7 + Apéndice), stažení díly ztratilo
+["riofrio-la-emancipada".nazvy]
+"Capítulo 1" = "Primera parte – Capítulo 1"
+"Capítulo 5" = "Segunda parte – Capítulo 5"
+
+["vila-las-rosas-de-la-tarde"]
+# Wikisource. „PREFACIO de la edición definitiva“ je na WS jen torzo (12 veršů, končí středníkem uprostřed textu) → pryč.
+vyhodit_kapitoly = "^PREFACIO$"
+# báseň-motto „¡Oh cuán bello es la calma…“ (na WS před nadpisem prologu, bez vlastního názvu) → začátek prologu
+sloucit = [1]
+# názvy kapitol románu = veršové motto každé části (jako v obsahu Wikizdrojů); motto jako 1. odstavec pak pryč (nadpis_z_prvniho_pryc)
+nadpis_z_prvniho_pryc = true
+# OCR „v“ místo „y“, „corno“ místo „como“; místo a datum prologu v uvozovkách; dvě místa datace na konci slitá do jednoho řádku
+nahradit = [
+  ["Pensamiento v del Estilo", "Pensamiento y del Estilo"],
+  ["sonó en su corazón, corno el rumor", "sonó en su corazón, como el rumor"],
+  ["'Roma: en 1900'", "Roma: en 1900"],
+  ["Sorrento, en el Estío de 1900 Roma, en el invierno de 1901", "Sorrento, en el Estío de 1900\nRoma, en el invierno de 1901"],
+]
+["vila-las-rosas-de-la-tarde".nazvy_poradi]
+# indexy po vyhození PREFACIO: 0 = báseň-motto před prologem (s prologem se sloučí), 2 = věnování „Sueño de amor autumnal“ (bez nadpisu)
+"0" = "Prólogo de la edición romana"
+"2" = "Sueño de amor autumnal"
+"3" = "El valle pensativo dormido en la penumbra..."
+"4" = "El sueño de la Vida brillante en su fulgor"
+"5" = "Las rosas matinales más blancas que la nieve"
+"6" = "Las almas virginales soñando en el Amor"
+"7" = "Los gritos del Deseo, lebrel encadenado..."
+"8" = "Visiones pavorosas y grito de ambición..."
+"9" = "Corolas venenosas y pájaros salvajes"
+"10" = "Los cantos de la alondra, las garras del alción"
+"11" = "Tristezas silenciosas, como aves taciturnas..."
+"12" = "Crepúsculos de Otoño, celajes de arrebol"
+"13" = "Angustias dolorosas y nunca confesadas..."
+"14" = "Carmíneos horizontes de sangre y destrucción"
+"15" = "La noche de la Muerte, Imperio ilimitado"
+"16" = "El alba de la Vida, radiante de esplendor"
+"17" = "Las tardes y las almas hundiéndose en las sombras"
+"18" = "Las almas doloridas volando hacia su Dios"
+"19" = "Y voces de naufragio, y cosas que se mueren..."
+"20" = "Tristezas vesperales, nostálgicas de luz"
+"21" = "Los corazones tristes en el sagrado huerto..."
+"22" = "Las almas solitarias clavadas en su cruz"
+"23" = "¡La muerte bienhechora! La libertad. FIAT LUX"
+
+["vila-los-cesares-de-la-decadencia"]
+# Wikisource (ed. definitiva, Sopena; prefacio 1920 = autor). „V.V.“ = podpis Página preliminar, stahovač z něj udělal kapitolu s tiráží
+# (Edición definitiva / Barcelona / Ramón Sopena, editor / Provenza 93 a 97) → kapitola pryč, podpis zpět za text.
+vyhodit_kapitoly = "^V\\.V\\.$"
+# překlepy OCR; značky autorových poznámek „(1)“ → „[n]“ (číslováno v rámci kapitoly)
+nahradit = [
+  ["ha -pasado ya el meridiano", "ha pasado ya el meridiano"],
+  ["preciso odiar, -porque no se puede", "preciso odiar, porque no se puede"],
+  ["por miedo de enternecerse, qs mejor", "por miedo de enternecerse, es mejor"],
+  ["que le ayudadan a representar", "que le ayudaban a representar"],
+  ["en nombre de las IdeasLiberales", "en nombre de las Ideas Liberales"],
+  ["así se vieron .aquellos incendios", "así se vieron aquellos incendios"],
+  ["evocarlos de nuevo, y. llamarlos", "evocarlos de nuevo, y, llamarlos"],
+  ["hombres de este libro (1);", "hombres de este libro[1];"],
+  ["grandeza de su Crimen (2);", "grandeza de su Crimen[2];"],
+  ["donde no vencido (1),", "donde no vencido[3],"],
+  ["su sanguinaria Incapacidad (1);", "su sanguinaria Incapacidad[4];"],
+  ["a Londres, a Madrid (1),", "a Londres, a Madrid[5],"],
+  ["y. lo hicieron (1).", "y, lo hicieron[1]."],
+  ["de los grandes asesinos (1), dijo", "de los grandes asesinos[1], dijo"],
+  ["sucedió a NÚÑEZ (1).", "sucedió a NÚÑEZ[1]."],
+  ["entregado a la enseñanza (1),", "entregado a la enseñanza[1],"],
+  ["crueldad, pueda inventar (1);", "crueldad, pueda inventar[2];"],
+  ["francesa del Canal (1)...", "francesa del Canal[3]..."],
+  ["en Mosquera (1),", "en Mosquera[1],"],
+  ["el nombre del Mesías (1),", "el nombre del Mesías[2],"],
+  ["sus proezas homicidas (2);", "sus proezas homicidas[3];"],
+  ["gran suceso de hilaridad (1);", "gran suceso de hilaridad[4];"],
+  ["vendidos en Washington (1);", "vendidos en Washington[5];"],
+  ["la magnitud de un Acontecimiento (1);", "la magnitud de un Acontecimiento[6];"],
+  ["una hembra de chacal (1)...", "una hembra de chacal[7]..."],
+  ["Historia del Siglo pasado en Venezuela (1)...", "Historia del Siglo pasado en Venezuela[1]..."],
+  ["dijo Crespo, poniéndose de pie (1);", "dijo Crespo, poniéndose de pie[1];"],
+  ["que fue: Pérez Bonalde!... (1)", "que fue: Pérez Bonalde!...[1]"],
+]
+# Autorovy poznámky pod čarou (21) jsou na Wikizdrojích v HTML komentáři <!-- --> → stahovač je ztratil, v textu zůstaly jen značky.
+# Doplněny z wikitextu podstránek /002–/015 na konec kapitol (před „FIN“), OCR v nich opraveno (Pláicido, perlil, Laestulticia,
+# bajoel, „¡Ha aquí“, „han -ido“, „lie la“, „Coccoholo“; „histíjrica… Menmri.is. (ip| Escritor“ → „histórica… Memorias del Escritor“ – „del“ odhad).
+vlozit_odstavce = [
+  ["la sonora servilidad de los esclavos.", ["V.V."]],
+  [" nuestro Verbo, decapite la Iniquidad...", ["[1] Hablo en cuanto a Venezuela de aquellos que viven aún, o están en el Poder. En cuanto a Colombia, toda la Fauna de la Tiranía, me es personalmente desconocida.", "[2] Me refiero a Guzmán Blanco, Páez y, algunos de los grandes desaparecidos, que en cuanto a los actuales, toda forma de grandeza les ha sido vedada. Su miserable ruindad excluye todo intento de Piedad.", "[3] En los países que yo denuncio aquí.", "[4] Como se ve, este Prefacio, había sido escrito para la obra completa, que además de los Estudios Históricos, contenidos aquí, tiene los referentes al Cesarismo: «En México»; «En Guatemala»; «En el Ecuador»; «En Honduras» y en otros países de nuestra América. Necesidades de la edición no han permitido la publicación de ellos, en un solo volumen y quedan en prensas, para otro libro, de inmediata publicación.", "[5] Hay que hacer una justicia a la prensa española. Ninguno de los grandes rotativos de ella, se ha puesto jamás al servicio sistemático de una Dictadura de América. Los que ejercen allí ese oficio, no son españoles."]],
+  ["Escribámoslo.", ["[1] Como al ponerse la librea, esos hombres, no quieren confesar la apostasía de la Idea. Y, viviendo del pan conservador, no quieren aceptar su nombre, he de llamarlos «liberales», ya que se empeñan en llevar el nombre de un partido, el cual fueron incapaces de salvar, pero no han sido incapaces de vender. Ellos, no son el Liberalismo, son simplemente: su Vergüenza. Aun hay liberales dignos de respeto. Yo, no los nombraré, porque mostrarlos a la admiración de la Virtud, es denunciarlos al odio de la Tiranía. Permanecer de pie, en ciertas épocas de abyección, es ocupar un lugar demasiado grande en los acontecimientos, para no atraer sobre sí, las persecuciones y la Muerte. En esas horas aciagas, en que es preciso ocultar el Honor como un vicio, nombrar la Virtud es delatarla... No os dejéis asordar por el tumulto de los esclavos... Aun hay hombres en el Silencio. El Silencio es a veces la última fortaleza del Honor."]],
+  [". Pero, aun hay Tiranía: esa es su Obra.", ["[1] Palabras textuales de Núñez."]],
+  ["¡HORRESCO REFERENS!...", ["[1] No hablo aquí de CARLOS HOLGUÍN, Tirano insubstancial e insignificante, tan inútil para la Libertad, como para la Tiranía, porque a pesar de su alta corpulencia física, no tuvo bastante talla moral para llegar hasta este libro. Entra en la Cronología, no entra en la Historia. Tirano de salón, elegante y verboso, que pasó por el vicio, sin entrar nunca en la vulgaridad. Tipo acabado del CLUBMAN, tan elegante de porte como de dicción; unía las más malas acciones a las más buenas maneras, con una INSOUCIANCE de gran señor. Se le podría llamar, el Morny, de la Regeneración. Móvil y generoso, ocultando bajo las petulancias de su corazón, las debilidades de su cerebro. Naturalmente agresivo en la oposición, fue eminentemente pasivo en el Poder. El exceso de su triunfo lo anuló. Se apresuró a gozar el Poder, más bien que a ejercerlo. Tomó la vida como una fiesta, y, el Poder, como una camelia blanca, que puso en el ojal de su FRAC. No habiendo aprendido a ser Tirano, murió como Otálora, de miedo de la Justicia, porque no alcanzó a corromperse bastante para despreciarla. Murió en una algarada popular, temblando ante el pueblo, que había despreciado siempre."]],
+  ["y, el tigre, entra en escena ..", ["[1] Es de ver la extraña similitud que existe, entre este Maestro de escuela asesino y voraz, y, aquel otro, que en Cuba, entregó la Independencia Nacional, después de asesinar en Quintín Banderas, su último defensor. Marroquín y Estrada Palma, son: «los gemelos de la Traición». Ambos nulos, ambos ruines, ambos fatales. Ambos vendieron su patria, después de haber asesinado la Libertad. Ambos, deshonran la Historia, después de haber deshonrado la Pedagogía. Son las grullas cómplices, que enseñaron al Invasor, el sendero de la Patria. Y, la entregaron...", "[2] En esto no hay ninguna exageración. Las torturas de que fue víctima el anciano Presidente, hicieron el asombro y la conmiseración de los pocos colombianos, que tenían aún algo de honor, y, eran aún capaces de sentir algún horror.", "[3] Los documentos que prueban este Pacto infame, han sido ya publicados y, conocidos son hasta la saciedad. Eso me evita, ocuparme de ellos, cuya prolijidad rompería la armonía y concisión de este boceto histórico..."]],
+  ["iel, sorprendido en el momento del robo;", ["[1] Mosquera, atacado en la calle, por los hijos de Plácido Morales, los mandó entregar a su familia, sin castigarlos. Reyes, hizo fusilar cuatro campesinos ebrios que lo insultaron, y, temblando de miedo, llena de cadalsos la República, esperando matar en alguno el brazo justiciero, que su conciencia, le muestra en todas partes. Incapaz del Remordimiento, ese hombre, es el prisionero de su Terror.", "[2] Esa historia del «Mesías» de los Chancos, es bien conocida en Colombia, para que yo me ocupe de relatarla aquí.", "[3] Hay una extraña y visible similitud, entre Reyes y Rafael Carrera, el Tirano guatemalteco, al frente de sus hordas cuasi bárbaras. Sólo, que Reyes, peleando en calzoncillos, desnudo hasta medio cuerpo, llevando una especie de sombrero en forma de cruz, y, el pecho lleno de crucifijos y amuletos, jinete sin silla, en un potro cuasi indomado, reviste por sus asesinatos, tal perfil de horror, que el Indio de Mita palidece ante él, a pesar de su salvaje ferocidad.", "[4] Fue entonces, que Juan Coronel, escribió para él, aquel libro de aventuras mentirosas, en que no hay de Reyes, sino la Mentira, porque todo lo demás, la prosa y la fantasía, era de aquel negro, traidor a la Libertad, cuya venalidad resultó superior a su mérito, y que fue siempre inferior a su infortunio. Nadie leyó el libro de Coronel, pero todos concurrieron a premiarlo...", "[5] Léanse a ese respecto, las recientes delaciones del Señor Diego Mendoza Pérez, ex-Ministro de Coccobolo en Washington, y, hecho a última hora su adversario.", "[6] A ese respecto, léase un libro, que los detectives colombianos de «Coccobolo» en New-York, publicaron por esos tiempos y titularon: «10 de Febrero». La estulticia de estos policías, ocultos bajo el nombre de otras funciones, dice más contra la dictadura que defienden, que lo que decir pudieran todos aquellos que la atacan. Nadie ha escrito un panfleto más sangriento contra su propio Amo... ¡He aquí cómo la Ineptitud puede servir a la Justicia! El «10 de Febrero» es la ejecución de Reyes hecha por sus mismos esclavos.", "[7] Leyendo la prensa colombiana de aquellos días, se siente vergüenza de haber nacido bajo aquel cielo que el delito insultó con tal descaro, y, vergüenza de haber manejado una pluma que otros han deshonrado con tanta infamia."]],
+  ["toria; tal fue el crimen... del Destino.", ["[1] Hablo de aquellos que ejercieron el Poder. Y, no nombro a Bolívar, porque su Dictadura, como su Gloria, no pertenecen solo a Venezuela. La dio a otros países, con el, brillo y el peso de su espada."]],
+  [" acababan de traicionar su último Amo...", ["[1] Esta escena y estas palabras, son de la más rigurosa exactitud histórica, y, figuran en el libro de Memorias del Escritor que las oyó."]],
+  ["Non tam vilis quam nulla.", ["[1] La virtud espartana de Jacinto López; las nobles rebeldías de Pedro César Dominici, y, los últimos gestos rehusadores de Zumeta, hacen creer aun en la existencia de la vieja alma venezolana. Permanecen erectos en la Noche. Sobreviven a la huída del Sol."]],
+]
+
+["trigo-del-frio-al-fuego"]
+# Wikisource, úplné: Prólogo (= autorovo věnování manželce Consuelo Seco) + kap. I–XXVI; počty slov všech 27 podstránek WS = zdroj.
+# Dialogové pomlčky jsou ve zdroji spojovníky „-¡No es ducha…“, „-responde maligno… burlo-.“ → „—“ (úvodní po mezeře/na začátku,
+# zavírací za slovem či interpunkcí před mezerou/interpunkcí, samostatná „ - “); složeniny (Port-Said, ala-cok, relojero-violinista) zůstávají.
+nahradit_vzor = [["^-\\s+(?=\\S)", "—"], ["(?<!\\S)-(?=\\S)", "—"], ["(?<=[\\w.!?…»])-(?=[\\s,.;:)]|$)", "—"], ["(?<=\\s)-(?=\\s)", "—"]]
+# pomlčka za „¡“ / „(“ a „!-me dice“ (4×); odstavec rozdělený zlomem strany (kap. XI, při spojení opraveno „queme“); OCR: „Ia“, „parame“
+nahradit = [
+  ["¡-Amigo! En la guerra", "—¡Amigo! En la guerra"],
+  ["¡-Burros de junto!", "—¡Burros de junto!"],
+  ["(-¡Adiós!", "(—¡Adiós!"],
+  ["querido!-me dice.", "querido! —me dice."],
+  ["abanicadas por Ia brisa", "abanicadas por la brisa"],
+  ["No me atrevo ni a parame ni a volverme", "No me atrevo ni a pararme ni a volverme"],
+  ["irse pronto reparada", "irse pronto reparada Lucía en aquella tarde que me llamaron sus horquillas la atención... La vi escamarse, llevarse la mano al pelo, atenta a mi fijeza..., darse cuenta quizás del peligro y hundirse las horquillas en los bucles... Cuando anocheció, bajó a cambiarse de peinado... Y no ha vuelto a ponérselas."],
+]
+smazat_odstavce = [
+  "Lucía en aquella tarde queme llamaron sus horquillas la atención... La vi escamarse, llevarse la mano al pelo, atenta a mi fijeza..., darse cuenta quizás del peligro y hundirse las horquillas en los bucles... Cuando anocheció, bajó a cambiarse de peinado... Y no ha vuelto a ponérselas.",
+]
+["trigo-del-frio-al-fuego".nazvy]
+"Prólogo" = "Dedicatoria"

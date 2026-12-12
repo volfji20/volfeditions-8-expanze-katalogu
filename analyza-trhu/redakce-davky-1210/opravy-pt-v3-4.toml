@@ -1,0 +1,171 @@
+# Návrhy oprav zdrojů pt, dávka pt-v3-4 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/pt/opravy.toml (čte opravy_zdroju.py).
+# Ověřeno simulací main() (pryc_cisla_stran, pryc_paticky, cisti_knihu, poznamky_pg, presun_poznamky) nad data/cache/zdroje-surove/<slug>.json;
+# nic neuloženo do zdroje/. Pozor: u carvalho a brandao se současné zdroje/<slug>.json liší od simulace už bez oprav
+# (novější presun_poznamky přesune bloky „NOTAS DE RODAPÉ“ k jejich kapitolám) – po přegenerování se to srovná samo.
+# nahradit_vzor se nepoužívá (slučuje bílé znaky a rozbil by verše); jen přesné „nahradit“ (str.replace ve všech odstavcích).
+
+["rangel-vida-ociosa"]
+# Wikisource „Vida Ociosa (2ª edição)“, OCR Google Books. Předmluva „Prologo dispensavel“ = Hilário Tácito (José Maria de Toledo
+# Malta, 1885–1951) → volná, zůstává. Konec knihy „Fim“ pryč.
+smazat_odstavce = ["Fim", "ciana. Dá-lhe tal tratamento, por terem esse parentesco.)"]
+nahradit = [
+  # zbytky vodoznaku Google Books vlepené do textu
+  ["Din lizes by Google — Era um pintinho", "— Era um pintinho"],
+  ["by Google Dg lizes by De regresso", "De regresso"],
+  # odstavec rozdělený zlomem strany uprostřed slova „Mar-/ciana“ (druhá část pak smazat_odstavce)
+  ["(A \"prima” é siá Mar-", "(A \"prima” é siá Marciana. Dá-lhe tal tratamento, por terem esse parentesco.)"],
+  # Wikisource zapisuje apostrof i přízvuk znakem „՚“ (arménský apostrof U+055A; v běžných fontech chybí):
+  # „E՚ / A՚ / O՚“ = velké É / À / Ó (staré „E'“), „bambu՚, urucu՚“ = bambú, urucú, jinak apostrof (d՚agua, Minh՚alma)
+  ["bambu՚", "bambú"],
+  ["urucu՚", "urucú"],
+  ["E՚", "É"],
+  ["A՚", "À"],
+  ["O՚", "Ó"],
+  ["՚", "’"],
+  # chyby OCR
+  ["quietarrão̟ com", "quietarrão, com"],  # kombinující znak místo čárky
+  ["incumbidos de.colher", "incumbidos de colher"],
+  ["Cenvenci-me", "Convenci-me"],
+  ["Eugueu-se", "Ergueu-se"],
+  ["ex-futuro-cuhado", "ex-futuro-cunhado"],
+  ["significa esfe rebate", "significa esse rebate"],
+  ["horrori- zado", "horrorizado"],
+  ["é o. eterno", "é o eterno"],
+  ["agitava-se , cahia", "agitava-se, cahia"],
+  ["Sentia¸ urgente", "Sentia urgente"],
+  ["nas palminhas, como . um bem", "nas palminhas, como um bem"],
+  ["seu bisavÔ,", "seu bisavô,"],
+  ["preoccupou--se Americo", "preoccupou-se Americo"],
+  ["á vista do leitor,, nalgum", "á vista do leitor, nalgum"],
+  ["promptos para a defesa -- registro", "promptos para a defesa — registro"],  # „--“ místo pomlčky
+  ["prevaricador e comprado -- uma", "prevaricador e comprado — uma"],
+]
+
+["branco-os-brilhantes-do-brasileiro"]
+# Wikisource (pravopis modernizovaný). Kap. XXX obsahuje na konci i „Conclusão“ (odst. „Conclusão“ + 15 odst.) a „Epílogo“;
+# stažení je pak zopakovalo jako samostatné kapitoly „Conclusão“ (totožná) a „EPILOGO“ (týž text ve starém pravopise, s „fim“)
+# → duplicitní kapitoly pryč, z odstavců v kap. XXX udělat nadpisy (zůstává modernizovaná verze, jednotná s celou knihou).
+vyhodit_kapitoly = "^(Conclusão|EPILOGO)$"
+vlozit_nadpis = [["Conclusão", "Conclusão"], ["Epílogo", "Epílogo"]]  # oba řetězce v knize jen jako samostatné odstavce v kap. XXX
+nahradit = [
+  # 16 odstavců rozdělených zlomem strany uprostřed věty (Wikisource) → spojit s následujícím (ten pak smazat_odstavce);
+  # v kap. XXIV současně „dos brilhante de um“ → „dos brilhantes de um“
+  [" do mesmo preço, dizendo que o", " do mesmo preço, dizendo que o comprara a um joalheiro espanhol. Não obstante, insistiam em afirmar que as duas últimas pedras tinham já sido deles; sem todavia desconfiarem de roubo. Acontecendo, porém, que oito dias antes, uma mulher com jeito de criada, a mesma que primeiro lá tinha ido, lhes levasse uma pulseira, para se engastarem pedras falsas no encaixe de outras já desencravadas, a desconfiança inclinou-se logo para roubo. Ficou a pulseira, e depressa reconheceram que era de sua casa, e daí a suspeita de que os brilhantes comprados lhe houvessem pertencido. Os dois maiores ainda existiam soltos. Ajustaram-os nos engastes: frisavam perfeitamente. Recordaram com mais seguras probabilidades, e convieram na presunção que a pulseira era parte das jóias do noivado comprados pelo Sr. Barrosas, seis anos antes. E, na incerteza, deliberaram prudentemente reter a mulher, quando ela viesse buscar o bracelete, certos de que, a ser a jóia do Sr. Fialho, por força se praticara roubo, sendo improvável que um sujeito notoriamente rico mandasse vender brilhantes e repor minas novas na pulseira de sua esposa..."],
+  ["e de direitos entre espírito e", "e de direitos entre espírito e espírito, entre osso e osso. Chegado o gênero humano a essa extremidade, acabou-se este Globo, que me parece ser o mais ordinário de todos."],
+  ["i eu; há de ir, que seu marido", "i eu; há de ir, que seu marido é quem governa na senhora. — \"Não vou\" teimou ela. Então que quer a senhora fazer, se seu homem a deixar, sem que comer, nem que beber, nem casa? — \"Trabalharei para viver; e, se morrer de fome, Deus me dará o céu, porque morrerei honrada e inocente\". Foi o que ela me disse, e nós quedamos a olhar uns p'ros outros. Disse-lhe então o amigo Atanásio que dissesse a quem deu o dinheiro, se estava honrada e inocente."],
+  ["e que só me sinto aliviado com", "e que só me sinto aliviado com papas de linhaça; pois ela mandava-me pôr as cataplasmas pelo galego! Diga-me se uma boa esposa consente que alguém ponha as cataplasmas em seu marido!... Um homem, quando anda pelos cinqüenta, precisa ser afagado, não é verdade?... É p’ra isso que eu me casei com uma rapariga pobre, apesar de ser fidalga, formando tenção de a deixar rica. Imagine você que ela nunca me fez um carinho. À minha beira estava sempre triste com a noite. Nunca se ria de chalaça que eu lhe dissesse; e depois que eu me deitava ficava ela duas horas a costurar, mais duas horas a rezar, e via-se mesmo que me aborrecia. Aqui tem você a razão por que eu trouxe da minha terra duas raparigas boas e bonitas que me amam com todo o afeto e choram quando se passam três dias sem eu lá ir."],
+  ["ão distinguireis entre a filha", "ão distinguireis entre a filha extremosa e consorte desvelada. Acariciava-o e respeitava-o como a pai. Não sabemos que grau marcava a temperatura do seu amor de esposa: o certo é que José Maria, golpeado de reveses no seu negócio, dizia que Deus o compensava sem medida, premiando-o com o oiro do coração de sua mulher, em exemplo de paciência, suprema riqueza do pobre, moeda sagrada com que se negoceia o céu."],
+  ["as inocentes. Enviava ela duas", "as inocentes. Enviava ela duas folhinhas no formato das suas Esperanças, e pedia que fossem reunidas às outras. O dizer deste suplemento era já triste e queixoso: chamava-lhes ela aos pensamentos; Esperanças que fenecem. Se Francisco não estivesse presente, a irmã esconderia os papelinhos e iria pedir misericordiosamente à fidalga que se esquecesse de seu irmão, e empregasse amor onde lhe fosse permitido esperar felicidades."],
+  [" não podia consagrar ao divino", " não podia consagrar ao divino esposo a virgindade do coração. Sem impedimento da mortalha, Soror Cassilda desforrou-se, bem que não saísse da classe, e da sua ordem, honra lhe seja; que os seus amados tinham sido todos frades beneditinos. Sem embargo, o ódio inveterado a Maria d’Antas foi semente maldita, que bracejou árvore, onde as aves infernais fizeram ninho. Cumpria à desditosa filha da pecadora tragar-lhe os frutos."],
+  ["ma freira, mais desprendida de", "ma freira, mais desprendida de respeitos e preconceitos, se afoitava a argüir de cruel a inválida consoladora dos extintos frades, Cassilda respondia que não aceitava como sobrinha a mulher que seu irmão não considerava filha. Esta razão passava com foros de discreta e ajuizada."],
+  ["outras. Leu a primeira, em que", "outras. Leu a primeira, em que sua tia relatava os pormenores da fuga, caluniando a sobrinha a ponto de referir que os seus criados a tinham arrancado dos braços do filho do sacristão. Que seria daquela alma, a não se guindar do purgatório alçapremada por quatro mil missas a 240 réis!"],
+  ["deslaçam e rompem os liames de", "deslaçam e rompem os liames de certas crenças e esperanças; porém, como à vida se fazem mister outros, opera-se uma renovação de vínculos que nos atam a outras preocupações. Nas índoles feminis são por via de regra tais renovações mais temporãs, em razão de operarem nelas as lágrimas em maior cópia. E se me não engano, há aí coração de senhora que pode frutificar colheitas variadas cada ano, duas, três e mais, consoante a regra de lágrimas. E uma aleivosia que o mundo ignaro lhes assaca de versatilidade não é mais que ilusões que se afogam e renovos que desabrocham assim que as lágrimas se estancam."],
+  ["tro ou cinco contos de réis. O", "tro ou cinco contos de réis. O seu amigo Hermenegildo que se pague do que me deu, e, se alguns vinténs sobejarem, que compre uma corda e que se enforque."],
+  ["nhã não hão de inquietar o bem", "nhã não hão de inquietar o bem de hoje! Até agora o que eu esperava era isto... esta paz, esta doçura de viver, sem parentes, sem ninguém, senão com as pessoas que sacrifiquei, e me querem bem, apesar de tudo, não é verdade?"],
+  ["costumes contemporâneos, etc.\"", "costumes contemporâneos, etc.\" leu Ângela a carta, interrompendo-se com impulsos de riso no derradeiro período."],
+  ["ua esposa, é a quem de direito", "ua esposa, é a quem de direito me cumpre pagar. Falta a indicação das testemunhas. Permita-me que eu chame três dos seus vizinhos, aos quais o Sr. Fialho lerá esta quitação, e perante os quais me fará a mercê de assinar, contada a quantia que deixo para ser examinada."],
+  ["her de Fialho. O cirurgião era", "her de Fialho. O cirurgião era alvo da injúria, cuspida nas costas, por seus próprios colegas. Era simples o libelo infamatório: acusavam-no de se ter formado à custa dos brilhantes de um brasileiro, roubados por sua mulher."],
+  ["idraçadas. A horta supria mais", "idraçadas. A horta supria mais substancialmente a falta de jardim, e em vez de musgos e trepadeiras floridas, verdejavam as couves galegas e trepavam florentes os feijões carrapatos — espetáculo bucólico de que muito se deliciava Vitorina, recordando a casinha rural de seus pais."],
+  # chyby přepisu
+  ["já morava nos eu solar", "já morava no seu solar"],
+  ["se se marido a quisesse", "se seu marido a quisesse"],
+  ["Deste este momento, senti", "Desde este momento, senti"],
+  ["fez espanto nos lojista vizinhos", "fez espanto nos lojistas vizinhos"],
+  ["perguntado-lhe se o pai", "perguntando-lhe se o pai"],
+  ["com a dúvida a coração de Ângela", "com a dúvida o coração de Ângela"],
+  ["Recebeu Joana a Segunda carta", "Recebeu Joana a segunda carta"],
+  ["— Acho que sim. não me faltou", "— Acho que sim. Não me faltou"],
+  ["com vntajosíssima oferta", "com vantajosíssima oferta"],
+  ["(E descendo a voz, continuou) :", "(E descendo a voz, continuou):"],
+  ["dois piparotes na orelhas", "dois piparotes nas orelhas"],
+  ["quabrantada de insultos", "quebrantada de insultos"],
+  ["o melhor colherdeiro da herança", "o melhor co-herdeiro da herança"],
+  ["tranziu-se de horror", "transiu-se de horror"],
+  ["— remoneou Joaquim", "— resmoneou Joaquim"],
+  ["presentes ao agresso confessor", "presentes ao egresso confessor"],  # jinde v knize „Só um egresso“
+  ["Joanhinha?", "Joaninha?"],
+  # Epílogo (modernizovaná verze): opraveno podle staré verze z kapitoly EPILOGO („respiram e medram“, „administrador … do concelho“)
+  ["ainda respiram a medram", "ainda respiram e medram"],
+  ["administrados substituto do conselho", "administrador substituto do concelho"],
+]
+smazat_odstavce = [
+  "comprara a um joalheiro espanhol. Não obstante, insistiam em afirmar que as duas últimas pedras tinham já sido deles; sem todavia desconfiarem de roubo. Acontecendo, porém, que oito dias antes, uma mulher com jeito de criada, a mesma que primeiro lá tinha ido, lhes levasse uma pulseira, para se engastarem pedras falsas no encaixe de outras já desencravadas, a desconfiança inclinou-se logo para roubo. Ficou a pulseira, e depressa reconheceram que era de sua casa, e daí a suspeita de que os brilhantes comprados lhe houvessem pertencido. Os dois maiores ainda existiam soltos. Ajustaram-os nos engastes: frisavam perfeitamente. Recordaram com mais seguras probabilidades, e convieram na presunção que a pulseira era parte das jóias do noivado comprados pelo Sr. Barrosas, seis anos antes. E, na incerteza, deliberaram prudentemente reter a mulher, quando ela viesse buscar o bracelete, certos de que, a ser a jóia do Sr. Fialho, por força se praticara roubo, sendo improvável que um sujeito notoriamente rico mandasse vender brilhantes e repor minas novas na pulseira de sua esposa...",
+  "espírito, entre osso e osso. Chegado o gênero humano a essa extremidade, acabou-se este Globo, que me parece ser o mais ordinário de todos.",
+  "é quem governa na senhora. — \"Não vou\" teimou ela. Então que quer a senhora fazer, se seu homem a deixar, sem que comer, nem que beber, nem casa? — \"Trabalharei para viver; e, se morrer de fome, Deus me dará o céu, porque morrerei honrada e inocente\". Foi o que ela me disse, e nós quedamos a olhar uns p'ros outros. Disse-lhe então o amigo Atanásio que dissesse a quem deu o dinheiro, se estava honrada e inocente.",
+  "papas de linhaça; pois ela mandava-me pôr as cataplasmas pelo galego! Diga-me se uma boa esposa consente que alguém ponha as cataplasmas em seu marido!... Um homem, quando anda pelos cinqüenta, precisa ser afagado, não é verdade?... É p\u0092ra isso que eu me casei com uma rapariga pobre, apesar de ser fidalga, formando tenção de a deixar rica. Imagine você que ela nunca me fez um carinho. À minha beira estava sempre triste com a noite. Nunca se ria de chalaça que eu lhe dissesse; e depois que eu me deitava ficava ela duas horas a costurar, mais duas horas a rezar, e via-se mesmo que me aborrecia. Aqui tem você a razão por que eu trouxe da minha terra duas raparigas boas e bonitas que me amam com todo o afeto e choram quando se passam três dias sem eu lá ir.",
+  "extremosa e consorte desvelada. Acariciava-o e respeitava-o como a pai. Não sabemos que grau marcava a temperatura do seu amor de esposa: o certo é que José Maria, golpeado de reveses no seu negócio, dizia que Deus o compensava sem medida, premiando-o com o oiro do coração de sua mulher, em exemplo de paciência, suprema riqueza do pobre, moeda sagrada com que se negoceia o céu.",
+  "folhinhas no formato das suas Esperanças, e pedia que fossem reunidas às outras. O dizer deste suplemento era já triste e queixoso: chamava-lhes ela aos pensamentos; Esperanças que fenecem. Se Francisco não estivesse presente, a irmã esconderia os papelinhos e iria pedir misericordiosamente à fidalga que se esquecesse de seu irmão, e empregasse amor onde lhe fosse permitido esperar felicidades.",
+  "esposo a virgindade do coração. Sem impedimento da mortalha, Soror Cassilda desforrou-se, bem que não saísse da classe, e da sua ordem, honra lhe seja; que os seus amados tinham sido todos frades beneditinos. Sem embargo, o ódio inveterado a Maria d\u0092Antas foi semente maldita, que bracejou árvore, onde as aves infernais fizeram ninho. Cumpria à desditosa filha da pecadora tragar-lhe os frutos.",
+  "respeitos e preconceitos, se afoitava a argüir de cruel a inválida consoladora dos extintos frades, Cassilda respondia que não aceitava como sobrinha a mulher que seu irmão não considerava filha. Esta razão passava com foros de discreta e ajuizada.",
+  "sua tia relatava os pormenores da fuga, caluniando a sobrinha a ponto de referir que os seus criados a tinham arrancado dos braços do filho do sacristão. Que seria daquela alma, a não se guindar do purgatório alçapremada por quatro mil missas a 240 réis!",
+  "certas crenças e esperanças; porém, como à vida se fazem mister outros, opera-se uma renovação de vínculos que nos atam a outras preocupações. Nas índoles feminis são por via de regra tais renovações mais temporãs, em razão de operarem nelas as lágrimas em maior cópia. E se me não engano, há aí coração de senhora que pode frutificar colheitas variadas cada ano, duas, três e mais, consoante a regra de lágrimas. E uma aleivosia que o mundo ignaro lhes assaca de versatilidade não é mais que ilusões que se afogam e renovos que desabrocham assim que as lágrimas se estancam.",
+  "seu amigo Hermenegildo que se pague do que me deu, e, se alguns vinténs sobejarem, que compre uma corda e que se enforque.",
+  "de hoje! Até agora o que eu esperava era isto... esta paz, esta doçura de viver, sem parentes, sem ninguém, senão com as pessoas que sacrifiquei, e me querem bem, apesar de tudo, não é verdade?",
+  "leu Ângela a carta, interrompendo-se com impulsos de riso no derradeiro período.",
+  "me cumpre pagar. Falta a indicação das testemunhas. Permita-me que eu chame três dos seus vizinhos, aos quais o Sr. Fialho lerá esta quitação, e perante os quais me fará a mercê de assinar, contada a quantia que deixo para ser examinada.",
+  "alvo da injúria, cuspida nas costas, por seus próprios colegas. Era simples o libelo infamatório: acusavam-no de se ter formado à custa dos brilhante de um brasileiro, roubados por sua mulher.",
+  "substancialmente a falta de jardim, e em vez de musgos e trepadeiras floridas, verdejavam as couves galegas e trepavam florentes os feijões carrapatos — espetáculo bucólico de que muito se deliciava Vitorina, recordando a casinha rural de seus pais.",
+]
+
+["carvalho-cenas-do-seculo-xviii-em-portugal"]
+# PG 70672. „DA AUTORA:“ = seznam autorčiných děl + titulní list, tiráž a výhrada práv nakladatele → pryč; „FIM“ na konci pryč.
+# Poznámky pod čarou [1]–[96] jsou autorčiny (citace pramenů) a zůstávají (presun_poznamky je dá na konec kapitol).
+vyhodit_kapitoly = "^DA AUTORA:$"
+nahradit = [
+  # odstavec rozdělený zlomem strany uprostřed věty (kap. II)
+  ["oral, nem física, e usando com", "oral, nem física, e usando com facilidade e graça a fraseologia peculiar do seu tempo em que a filosofia intervem a propósito de tudo. Contamos por inteiro a anedota por não ser inteiramente conforme à que se conta no prefácio das obras poéticas da marquesa de Alorna, e por esta última versão ter sido inalterávelmente repetida por todos os biógrafos que se teem ocupado da nossa poetisa[26]."],
+  # kap. III: věta rozdělená do tří odstavců (jména ze satirických písní vysazená zvlášť) → jeden odstavec
+  ["ao som do violão nacional as sátiras populares em que figuravam", "ao som do violão nacional as sátiras populares em que figuravam Marquês, Mendonça e Mansilha[74], os poderosos de ontem, hoje vituperados e cuspidos sem dó."],
+  ["conseguiu definitivamante amordaçar", "conseguiu definitivamente amordaçar"],
+  ["Beckfor mais de uma vez", "Beckford mais de uma vez"],
+]
+smazat_odstavce = [
+  "FIM",
+  "facilidade e graça a fraseologia peculiar do seu tempo em que a filosofia intervem a propósito de tudo. Contamos por inteiro a anedota por não ser inteiramente conforme à que se conta no prefácio das obras poéticas da marquesa de Alorna, e por esta última versão ter sido inalterávelmente repetida por todos os biógrafos que se teem ocupado da nossa poetisa[26].",
+  "Marquês, Mendonça e Mansilha[74].",
+  "os poderosos de ontem, hoje vituperados e cuspidos sem dó.",
+]
+
+["brandao-pero-da-covilha"]
+# PG 32296. „CONVERSA PREAMBULAR“ = předmluva José Fernandes Costa (1848–1920) → volná, zůstává; „ADVERTENCIA“ = autor.
+# Poznámka přepisovatele PG na konci pryč. Autorovy „NOTAS“ A–J (10 drobných kapitol „NOTAS – A“, „B“ … „J“) sloučit
+# do jedné kapitoly „Notas“; odkazy na strany tištěného vydání („PAG. 3.—“) v e-knize nefungují → pryč (každá poznámka
+# začíná citovaným heslem «…»).
+vyhodit_kapitoly = "^Notas de transcrição:$"
+nazvy_poradi = {"15" = "Notas"}
+sloucit = [16, 17, 18, 19, 20, 21, 22, 23, 24]
+nahradit = [
+  ["PAG. 3.—«", "«"],
+  ["PAG. 26.—«", "«"],
+  ["PAG. 33.—«", "«"],
+  ["PAG. 47.—«", "«"],
+  ["PAG. 69.—«", "«"],
+  ["PAG. 90.—«", "«"],
+  ["PAG. 100.—«", "«"],
+  ["PAG. 154.—«", "«"],
+  ["PAG. 155.—«", "«"],  # poznámky I a J
+  ["que julgassse indispensaveis", "que julgasse indispensaveis"],
+]
+
+["vasconcelos-a-saudade-portuguesa"]
+# ZDROJ NEÚPLNÝ – hlavní oprava je nové stažení, ne tento záznam: stahni.py ztratil všechny poznámky pod čarou
+# (PG 79776 má na konci každé kapitoly blok „FOOTNOTES:“, 168 poznámek, cca 10 000 slov = asi 40 % knihy; v textu zůstaly
+# jen značky [1]–[168]) a nadpis „FOOTNOTES:“ přilepil k názvu další kapitoly. Po opraveném stažení tento záznam zkontrolovat.
+# Pro současné stažení: seznam děl autorky + titulní list na začátku pryč, poznámka přepisovatele PG („Notas“) pryč,
+# názvy kapitol bez „FOOTNOTES: – “, neviditelné znaky U+2060 (word joiner) kolem značek poznámek pryč.
+zacatek = "Um estudioso do reino vizinho"
+vyhodit_kapitoly = "^Notas$"
+nahradit = [["⁠", ""]]
+
+["vasconcelos-a-saudade-portuguesa".nazvy]
+"A SAUDADE PORTUGUESA – DA AUTORA" = "A Saudade Portuguesa"
+"FOOTNOTES: – I" = "I"
+"FOOTNOTES: – II" = "II"
+"FOOTNOTES: – III" = "III"
+"FOOTNOTES: – IV" = "IV"
+"FOOTNOTES: – V" = "V"
+"FOOTNOTES: – VI" = "VI"
+"FOOTNOTES: – VII" = "VII"
+"FOOTNOTES: – VIII – Regresso aos versos: Saudade minha ¿quando vos veria?" = "VIII – Regresso aos versos: Saudade minha ¿quando vos veria?"
+"FOOTNOTES: – IX" = "IX"
+"FOOTNOTES: – POST-SCRIPTUM" = "Post-scriptum"

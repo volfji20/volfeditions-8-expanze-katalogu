@@ -1,0 +1,136 @@
+# Návrhy oprav zdrojů es, dávka es-v3-1 (redaktor, 11. 12. 2026). Formát jako analyza-trhu/es/opravy.toml (čte opravy_zdroju.py).
+# Ověřeno simulací na kopii data/cache/zdroje-surove/<slug>.json (postup jako main() v opravy_zdroju.py, nic neuloženo do zdroje/).
+# rey-paginas-sevillanas: bez oprav (automatické čištění stačí; Carta-prólogo José Gestoso y Pérez † 1917 zůstává).
+
+["dario-parisiana"]
+# PG 53930: iniciály kapitol (obrázky „drop-cap“) se staly samostatným odstavcem s jedním písmenem (25×), text pod nimi je celý
+smazat_vzor = ["^[A-ZÁÉÍÓÚÑ]$"]
+# PG ztratil ligaturu œ ve francouzských citátech (cœur, œils-de-bœuf, Ouvre-moi z Písně písní); „re renante“ = překlep PG za «revenante»
+# (bez kontextu nelze, „cur“ je i uvnitř slov „curso“ apod.)
+nahradit = [
+  ["la «re renante» del poema", "la «revenante» del poema"],
+  ["Les ils-de-buf, sous le larmier", "Les œils-de-bœuf, sous le larmier"],
+  ["jusqu’á mon cur le venin", "jusqu’á mon cœur le venin"],
+  ["Dans ce cur expirant", "Dans ce cœur expirant"],
+  ["mais mon cur veille", "mais mon cœur veille"],
+  ["Il frappe: uvre moi,", "Il frappe: Ouvre-moi,"],
+  ["bon petit cur", "bon petit cœur"],
+  ["mets ton cur près du mien", "mets ton cœur près du mien"],
+  ["tout le cur d’une amie", "tout le cœur d’une amie"],
+]
+
+["groussac-del-plata-al-niagara"]
+# titulní list 1897 (nakladatel a rok) a patitul na konci Prefacio pryč; motto z La Fontaina zůstává a připojí se k věnování (sloucit 1).
+# Nadpisy kapitol: ve zdroji jen čísla („I“, „II“, „XII“ + samostatná kapitola s jedním odstavcem „SALT LAKE CITY“, pak díl „II“);
+# názvy podle Índice originálu, řádky nadpisů (pch1/pch2) jako odstavce pryč; souhrny „LA SERENA.—CALDERA…“ zůstávají pod nadpisem.
+# Části XII–XIX (prázdné nadpisy + díl) sloučit do jedné kapitoly.
+smazat_odstavce = [
+  "BUENOS AIRES", "ADMINISTRACIÓN DE LA BIBLIOTECA", "79, PERÚ, 79", "1897", "DEL PLATA AL NIÁGARA",
+  "CHILE", "LA ESTRUCTURA NACIONAL", "EXPERIMENTOS Y COMPROBANTES", "DE VALPARAÍSO Á LIMA", "LIMA", "DE LIMA Á COLÓN",
+  "DE COLÓN Á VERACRUZ", "DE VERACRUZ Á MÉJICO", "MÉJICO", "DEMOCRACIAS AMERICANAS", "CALIFORNIA", "SALT LAKE CITY",
+  "EL MORMONISMO", "CHICAGO", "OJEADA RETROSPECTIVA AL KALEIDOSCOPIO", "LA CIVILIZACIÓN DEL OESTE", "LA CIUDAD Y LA EXPOSICIÓN",
+  "WASHINGTON", "EL DISTRITO FEDERAL", "EL CAPITOLIO—MOUNT VERNON", "EL MASSACHUSETTS", "LA VIDA SOCIAL", "BOSTON Y CAMBRIDGE",
+  "LA ÚLTIMA EXCURSIÓN",
+]
+sloucit = [1, 16, 18, 20, 22, 24, 26, 28, 30]
+
+["groussac-del-plata-al-niagara".nazvy_poradi]
+"0" = "A CARLOS PELLEGRINI"
+"3" = "I. Chile: La estructura nacional"
+"4" = "II. Chile: Experimentos y comprobantes"
+"5" = "III. De Valparaíso á Lima"
+"6" = "IV. Lima"
+"7" = "IV. Lima (II)"
+"8" = "V. De Lima á Colón"
+"9" = "VI. De Colón á Veracruz"
+"10" = "VII. De Veracruz á Méjico"
+"11" = "VIII. Méjico"
+"12" = "IX. Democracias americanas"
+"13" = "X. California"
+"14" = "XI. Salt Lake City"
+"15" = "XII. Salt Lake City: El mormonismo"
+"17" = "XIII. Chicago: Ojeada retrospectiva al kaleidoscopio"
+"19" = "XIV. Chicago: La civilización del Oeste"
+"21" = "XV. Chicago: La ciudad y la exposición"
+"23" = "XVI. Washington: El distrito federal"
+"25" = "XVII. Washington: El Capitolio. Mount Vernon"
+"27" = "XVIII. El Massachusetts: La vida social"
+"29" = "XIX. El Massachusetts: Boston y Cambridge"
+"31" = "XX. La última excursión"
+"32" = "APÉNDICE"
+"33" = "NOTAS"
+
+["merou-estudios-americanos"]
+# kap. 0 = nepodepsaný medailon autora od nakladatele „La Cultura Argentina“ (1916, autor neznámý → pryč) + titulní list;
+# „Nota“ = poznámka přepisovatele PG. Úvod Eugenia Díaze Romera († 1927) zůstává, jen název a patitul na jeho konci.
+vyhodit_kapitoly = "^(ESTUDIOS AMERICANOS – MARTÍN GARCÍA MÉROU|Nota)$"
+# tabulky (kap. IV dvě, kap. X jedna) rozpadlé na buňky po odstavcích (111 odst.) → řádek tabulky = odstavec podle PG HTML
+# (částky v dolarech „110 »“ = 110,00; prázdné buňky „—“, které stažení ztratilo, doplněny)
+vlozit_odstavce = [
+  ["Costo de vida y educación en Amherst", [ "Concepto: Barata | Económ. | Liberal | Costosa", "Enseñanza: 110,00 | 110,00 | 110,00 | 110,00", "Libros: 8,00 | 15,00 | 20,00 | 35,00", "Alojamiento: 12,00 | 30,00 | 75,00 | 200,00", "Combustible y alumbrado: 11,00 | 15,00 | 25,00 | 40,00", "Pensión: 111,00 | 129,50 | 148,00 | 222,00", "Mueblaje (promed. anual): 10,00 | 15,00 | 30,00 | 40,00", "Ropa: 50,00 | 70,00 | 150,00 | 200,00", "Lavado: 10,00 | 15,00 | 25,00 | 40,00", "Cuotas de sociedad: — | 20,00 | 20,00 | 20,00", "Utiles de escritorio: 5,00 | 10,00 | 15,00 | 20,00", "Subscripciones: — | 5,00 | 20,00 | 40,00", "Varios: 30,00 | 35,00 | 50,00 | 60,00", "Total: 357,00 | 469,50 | 688,00 | 1027,00" ]],
+  ["Presupuesto para el Colegio de Agricultura", [ "Concepto: Barato | Moderado | Amplio", "Enseñanza: 80,00 | 80,00 | 80,00", "Libros y útiles de escritorio: 8,00 | 12,00 | 20,00", "Alojamiento: 24,00 | 36,00 | 48,00", "Mueblaje (promedio anual): 8,00 | 15,00 | 25,00", "Pensión: 90,00 | 108,00 | 126,00", "Combustible y alumbrado: 11,00 | 15,00 | 25,00", "Lavado: 10,00 | 15,00 | 25,00", "Ropa: 30,00 | 60,00 | 100,00", "Traje militar: (15,75) | (15,75) | (15,74)", "Matrículas y cuotas: 3,00 | 8,00 | 15,00", "Subscripciones: — | 5,00 | 10,00", "Varios: 15,00 | 25,00 | 40,00", "Curso de estudies en la Universidad de Boston: — | 10,00 | 10,00", "Derechos de Laboratorio: (30,00) | (30,00) | (30,00)", "Total: 279,00 | 389,00 | 524,00" ]],
+  ["recogidos en los tres años últimos:", [ "Especies: huevos recogidos en 1897 | en 1896 | en 1895 | aumento sobre 1895", "Bacalao: 180.000.000 | 140.000.000 | 140.000.000 | 40.000.000", "Rodaballo: 80.000.000 | 11.000.000 | 9.263.000 | 70.787.000", "Langosta: 128.000.000 | 105.000.000 | 82.000.000 | 46.000.000", "Alosa: 203.000.000 | 148.000.000 | 118.000.000 | 85.000.000", "Trucha de Lago: 16.000.000 | 16.000.000 | 16.000.000 | —", "White Fish: 200.000.000 | 125.000.000 | 234.000.000 | —", "Salmón del Atlántico: 2.000.000 | 2.800.000 | 983.000 | 1.817.000", "— de agua dulce: 1.000.000 | 324.000 | 100.000 | 900.000", "— de California: 75.000.000 | 37.000.000 | 10.000.000 | 65.000.000" ]],
+]
+smazat_odstavce = [
+  "Estudios Americanos", "Barata", "Económ.", "Liberal", "Costosa", "Enseñanza",
+  "110 »", "Libros", "8 »", "15 »", "20 »", "35 »",
+  "Alojamiento", "12 »", "30 »", "75 »", "200 »", "Combustible y alumbrado",
+  "11 »", "25 »", "40 »", "Pensión", "111 »", "129 50",
+  "148 »", "222 »", "Mueblaje (promed. anual)", "10 »", "Ropa", "50 »",
+  "70 »", "150 »", "Lavado", "Cuotas de sociedad", "Utiles de escritorio", "5 »",
+  "Subscripciones", "Varios", "60 »", "357 »", "469 50", "688 »",
+  "1027 »", "Barato", "Moderado", "Amplio", "80 »", "Libros y útiles de escritorio",
+  "24 »", "36 »", "48 »", "Mueblaje (promedio anual)", "90 »", "108 »",
+  "126 »", "100 »", "Traje militar", "(15 75)", "(15 74)", "Matrículas y cuotas",
+  "3 »", "Curso de estudies en la Universidad de Boston", "Derechos de Laboratorio", "(30 »)", "279 »", "389 »",
+  "524 »", "ESPECIES", "HUEVOS RECOGIDOS", "AUMENTO SOBRE 1895", "en 1897", "en 1896",
+  "en 1895", "Bacalao", "180.000.000", "140.000.000", "40.000.000", "Rodaballo",
+  "80.000.000", "11.000.000", "9.263.000", "70.787.000", "Langosta", "128.000.000",
+  "105.000.000", "82.000.000", "46.000.000", "Alosa", "203.000.000", "148.000.000",
+  "118.000.000", "85.000.000", "Trucha de Lago", "16.000.000", "White Fish", "200.000.000",
+  "125.000.000", "234.000.000", "Salmón del Atlántico", "2.000.000", "2.800.000", "983.000",
+  "1.817.000", "— de agua dulce", "1.000.000", "324.000", "100.000", "900.000",
+  "— de California", "75.000.000", "37.000.000", "10.000.000", "65.000.000",
+]
+
+["merou-estudios-americanos".nazvy]
+"MARTÍN GARCÍA MÉROU" = "INTRODUCCIÓN"  # úvod Eugenia Díaze Romera
+"NOTAS AL PIE:" = "NOTAS AL CAPÍTULO VIII"  # poznámky [1]–[10] patří jen ke kap. VIII
+
+["fabra-cuentos-ilustrados"]
+# popisky ilustrací ve zdroji nejsou (PG je má jen jako alt); jediná „ilustrace“ s textem je inzerát v „La locura del anarquismo“,
+# který text výslovně uvádí („del siguiente anuncio:“) → doplnit z alt PG (překlep „dirigirise“ opraven)
+# tabulky v „El triunfo de la igualdad“ (3) a „El monstruo“ rozpadlé na buňky → řádek tabulky = odstavec
+vlozit_odstavce = [
+  ["del siguiente anuncio:", ["Señoritas que deseen contraer matrimonio. — Se necesitan quince de diez y seis a treinta años. — Condiciones craneoscópicas que se exigen: Circunferencia mínima, 56 centímetros; diámetro, 19; altura, 15; distancia de parietal a parietal, 15. Para más detalles, dirigirse al DOCTOR OCCIPUCIO. — Isla de Yap (Carolinas Occidentales)"]],
+  ["se elevan a las siguientes cifras:", [ "(Pesetas)", "Península: 802.876.886", "Cuba: 179.301.248", "Filipinas: 81.079.367", "Puerto Rico: 19.323.072", "Fernando Poo: 373.420", "Total: 1.082.453.993" ]],
+  ["de sus dominios de Ultramar es la siguiente:", [ "(Habitantes)", "Península, islas adyacentes y posesiones de la costa septentrional de África: 16.625.860", "Filipinas: 5.561.232", "Cuba: 1.449.182", "Puerto Rico: 754.313", "Posesiones del Golfo de Guinea: 35.000", "Total habitantes: 24.425.587" ]],
+  ["representan los siguientes intereses anuales:", [ "(Pesetas)", "Intereses de la renta al 3 por 100, reconocida al Gobierno de Dinamarca: 97.500", "Idem de la deuda perpetua al 4 por 100 exterior: 78.846.040", "Idem del 2 por 100 exterior: 6.529.135", "Anualidad del empréstito Rothschild: 3.750.000", "Idem del anticipo Fould: 2.575.000", "3 por 100 exterior no convertido: 900.000", "Total: 92.697.675" ]],
+  ["al fisco las siguientes cantidades:", [ "Derechos reales por la compra del solar, que costó 10.000 pesetas (3 por 100): 300", "Transmisiones de dominio de la casa, tasada en 100.000 pesetas: Al heredar el hijo (1 por 100): 1.000", "Idem la esposa de este (3 por 100): 3.000", "Idem el hermano de la anterior, que era además sobrina de don Santiago (4 por 100): 4.000", "Idem un sobrino carnal del último testador (5 por 100): 5.000", "Idem un primo hermano del precedente (6 por 100): 6.000", "Idem la criada (9 por 100, entre extraños): 9.000", "Idem el alma de la criada (8 por 100, según la ley de 5 de agosto de 1893): 8.000", "Total: 36.300", "Además el 1½ de premio de liquidación de las diferentes transmisiones (que percibe el Estado en las capitales de provincia): 544", "Total por derechos reales: 36.844", "Contribución territorial, con el gravamen correspondiente y el recargo del Ensanche, durante el tiempo que don Santiago y su familia disfrutaron de la casa: 24.096", "Total devengado por la Hacienda: 60.940" ]],
+]
+smazat_odstavce = [
+  "Pesetas", "Península.", "802.876.886", "Cuba.", "179.301.248", "Filipinas.",
+  "81.079.367", "Puerto Rico.", "19.323.072", "Fernando Poo.", "373.420", "Total.",
+  "1.082.453.993", "Habitantes", "Península, islas adyacentes y posesiones de la costa septentrional de África.", "16.625.860", "5.561.232", "1.449.182",
+  "754.313", "Posesiones del Golfo de Guinea.", "35.000", "Total habitantes.", "24.425.587", "Intereses de la renta al 3 por 100, reconocida al Gobierno de Dinamarca.",
+  "97.500", "Idem de la deuda perpetua al 4 por 100 exterior.", "78.846.040", "Idem del 2 por 100 exterior.", "6.529.135", "Anualidad del empréstito Rothschild.",
+  "3.750.000", "Idem del anticipo Fould.", "2.575.000", "3 por 100 exterior no convertido.", "900.000", "92.697.675",
+  "Derechos reales por la compra del solar, que costó 10.000 pesetas (3 por 100)", "300", "Transmisiones de dominio de la casa, tasada en 100.000 pesetas: Al heredar el hijo (1 por 100)", "1.000", "Idem la esposa de este (3 por 100)", "3.000",
+  "Idem el hermano de la anterior, que era además sobrina de don Santiago (4 por 100)", "4.000", "Idem un sobrino carnal del último testador (5 por 100)", "5.000", "Idem un primo hermano del precedente (6 por 100)", "6.000",
+  "Idem la criada (9 por 100, entre extraños)", "9.000", "Idem el alma de la criada (8 por 100, según la ley de 5 de agosto de 1893)", "8.000", "36.300", "Además el 1½ de premio de liquidación de las diferentes transmisiones (que percibe el Estado en las capitales de provincia)",
+  "544", "Total por derechos reales.", "36.844", "Contribución territorial, con el gravamen correspondiente y el recargo del Ensanche, durante el tiempo que don Santiago y su familia disfrutaron de la casa", "24.096", "Total devengado por la Hacienda.",
+  "60.940",
+]
+# „Cuatro siglos de buen gobierno“: nadpis + podtitul jako samostatná kapitola před každým dílem I a II → sloučit s dílem
+sloucit = [13, 15]
+
+["fabra-cuentos-ilustrados".nazvy_poradi]
+"12" = "CUATRO SIGLOS DE BUEN GOBIERNO – I"
+"14" = "CUATRO SIGLOS DE BUEN GOBIERNO – II"
+
+["salaverria-el-poema-de-la-pampa"]
+# kap. 0 = odkaz PG „AL ÍNDICE“, titulní list, seznam děl autora (reklama Calleja); kap. 1 = titulní list s copyrightem a tiskárnou
+vyhodit_kapitoly = "^(El poema de la Pampa: .*|EL POEMA DE LA PAMPA)$"
+
+["salaverria-el-poema-de-la-pampa".nazvy]
+"CAPÍTULO IV El Escenario de Martín Fierro EVOCACIÓN QUIJOTESCA" = "CAPÍTULO IV El Escenario de Martín Fierro. Evocación quijotesca"
