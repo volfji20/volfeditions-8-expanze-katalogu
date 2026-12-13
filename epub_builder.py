@@ -893,6 +893,34 @@ def build_epub(
                 spine.append("pruvodce.xhtml")
                 toc_entries.append((1, sec_title, f"pruvodce.xhtml#{hid}"))
 
+    # 7b. Doporučení 4 dalších knih ve stejném jazyce (Apple Books odkazy)
+    css_text = CSS
+    try:
+        import importlib.util
+        _dop_path = ZDE.parent / "4.5-automatize-nahravani-knih" / "doporuceni.py"
+        if _dop_path.is_file():
+            _spec = importlib.util.spec_from_file_location("_volf_doporuceni_exp", _dop_path)
+            if _spec and _spec.loader:
+                _dop = importlib.util.module_from_spec(_spec)
+                sys.modules[_spec.name] = _dop
+                _spec.loader.exec_module(_dop)
+                if _dop.SKLAD_DB.is_file():
+                    _recs = _dop.vyber_doporuceni(
+                        trh,
+                        nazev=title,
+                        autori=authors,
+                        zanry=first_present(src, "genres", "zanry", default=[]) or [],
+                        ucet="jiujirka",
+                    )
+                    if _recs:
+                        _toc_lbl = _dop.TEXTY_DOPORUCENI.get(trh, _dop.TEXTY_DOPORUCENI["en"])["toc_label"]
+                        pages["doporuceni.xhtml"] = _dop.render_doporuceni_xhtml(lang, _recs, css_href="styl.css")
+                        spine.append("doporuceni.xhtml")
+                        toc_entries.append((1, _toc_lbl, "doporuceni.xhtml#h-doporuceni"))
+                        css_text = CSS + "\n" + _dop.DOPORUCENI_CSS
+    except Exception:
+        pass
+
     if not toc_entries:
         toc_entries = [(1, title, first_body_file or "titul.xhtml")]
 
@@ -1031,7 +1059,7 @@ def build_epub(
         zf.writestr("META-INF/container.xml", container_xml.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
         zf.writestr("EPUB/package.opf", opf.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
         zf.writestr("EPUB/toc.ncx", ncx.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
-        zf.writestr("EPUB/styl.css", CSS.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
+        zf.writestr("EPUB/styl.css", css_text.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
         zf.write(cover_path, "EPUB/images/cover.jpg", compress_type=zipfile.ZIP_STORED)
         for fname in spine:
             zf.writestr(f"EPUB/{fname}", pages[fname].encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)

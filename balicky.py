@@ -467,6 +467,26 @@ def metadata_xml(
         f'        <subject{" primary=\"true\"" if i == 0 else ""} scheme="bisac">{escape(kod)}</subject>\n'
         for i, kod in enumerate(kody)
     )
+    keywords_xml = ""
+    try:
+        _meta_dir = str(ZDE.parent / "4.5-automatize-nahravani-knih")
+        if _meta_dir not in sys.path:
+            sys.path.insert(0, _meta_dir)
+        from metadata_obohat import keywords_for_book, thema_codes, xml_keywords, xml_subjects_thema
+        _meta_k = {
+            "nazev": title,
+            "puvodni_nazev": str(first_present(src, "original_title", "puvodni_nazev", default="") or ""),
+            "autori": authors,
+            "zanry": first_present(src, "genres", "zanry", "genre", "zanr", default=[]) or [],
+            "rokOriginalu": parse_int(first_present(src, "original_year", "pub_year", "rok_originalu", "year")),
+            "bisac": kody,
+            "thema": first_present(redakce or {}, "thema") or first_present(src, "thema"),
+            "keywords": first_present(redakce or {}, "keywords") or first_present(src, "keywords"),
+        }
+        subjects += xml_subjects_thema(thema_codes(_meta_k, kody), indent="        ", primary_first=True)
+        keywords_xml = xml_keywords(keywords_for_book(_meta_k, trh, kody), indent="      ")
+    except Exception:
+        pass
 
     audience_xml = ""
     if any(kod.startswith(("JUV", "JNF")) for kod in kody):
@@ -514,6 +534,7 @@ def metadata_xml(
         f"      <publisher>{escape(imprint)}</publisher>\n"
         f"      <publication_date>{pub_date}</publication_date>\n"
         f"      <products>\n{products}      </products>\n"
+        f"{keywords_xml}"
         f"    </metadata>\n"
         f"    <assets>\n{asset_xml('full', epub)}{asset_xml('artwork', obalka)}    </assets>\n"
         f"  </book>\n"
